@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="b202701012100">
+<meta name="build" content="b202701012158">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src * data: blob:; connect-src 'self' https://api.github.com https://upload.wikimedia.org https://commons.wikimedia.org https://*.wikipedia.org https://api.open-meteo.com https://open.er-api.com https://valhalla1.openstreetmap.de https://router.project-osrm.org https://nominatim.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://*.tile.opentopomap.org https://server.arcgisonline.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Türkiye 2027</title>
@@ -696,6 +696,51 @@ h1{letter-spacing:-.02em} h2{letter-spacing:-.015em}
 .upmodal h2{margin:0 0 4px}.upmodal .ver{display:flex;gap:8px;align-items:baseline;margin-bottom:10px}.upmodal ul{margin:6px 0 0;padding-left:18px}
 @media (min-width:900px){.syncbar{max-width:1080px;margin-left:auto;margin-right:auto}.keypad{grid-template-columns:repeat(3,64px)}.keypad button{width:64px;height:64px}}
 .anom.ok{border-left-color:var(--good)}
+/* ===== Package 04 · Live Trip ===== */
+.lt-head{position:relative;border-radius:22px;padding:14px 16px;color:#fff;background:linear-gradient(150deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow-2);overflow:hidden;border-left:6px solid var(--dc)}
+.lt-head .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.lt-clock{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.lt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lt-head .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.lt-head .chip.warn{background:rgba(255,170,60,.28)}
+.lt-deadline{margin-top:10px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px}
+.lt-now,.lt-next{margin-top:10px}
+.lt-now{border-left:5px solid var(--dc)}.lt-now.done{border-left-color:var(--good)}
+.lt-next{border-left:5px solid color-mix(in srgb,var(--dc) 45%,transparent)}
+.lt-now .eyebrow,.lt-next .eyebrow,.lt-home .eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lt-now h3,.lt-next h3{margin:4px 0 2px;font-size:19px;line-height:1.2}
+.lt-next .chip.late{background:color-mix(in srgb,var(--crit) 16%,var(--surface-2));color:var(--crit)}
+.lt-next .chip.est{background:var(--ice-soft)}.lt-next .chip.soon{background:color-mix(in srgb,var(--warn) 22%,var(--surface-2))}.lt-next .chip.faintchip{opacity:.75}
+.lt-go{flex:1 1 auto;min-height:48px;font-size:15px}
+.lt-actions{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.lt-actions button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:11px;font-weight:700;color:var(--text);min-height:60px}
+.lt-actions button .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2)}
+.lt-actions button .ic svg{width:17px;height:17px}.lt-actions button.more .ic{background:var(--ice-soft)}
+.lt-list{padding:6px 8px}
+.lt-row{display:grid;grid-template-columns:52px 1fr auto 30px;gap:8px;align-items:center;padding:9px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.lt-row:last-child{border-bottom:0}
+.lt-row .t{font-weight:800;font-size:13px}.lt-row .t small{display:block;font-size:9.5px;color:var(--muted);font-weight:600}
+.lt-row .b{min-width:0}.lt-row .b b{display:block;font-size:13.5px;line-height:1.25}
+.lt-row.done .b b{text-decoration:line-through;opacity:.6}.lt-row.skip .b{opacity:.55}
+.lt-row.current{background:color-mix(in srgb,var(--emerald) 10%,transparent);border-radius:12px}
+.lt-row.missed .t{color:var(--copper)}
+.lt-row .chk{width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;background:var(--surface)}
+.lt-row .chk.on{background:var(--good);border-color:var(--good);color:#fff}
+.lt-sync{margin-top:10px}
+.lt-home,.lt-home *{text-decoration:none}.lt-home{display:block;margin-top:10px;border-left:5px solid var(--dc,var(--glacier-deep))}
+.lt-home h3{margin:2px 0;font-size:17px}.lt-home .chev{color:var(--faint)}
+.lt-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.lt-photos figure{position:relative;margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.lt-photos img{width:100%;height:100%;object-fit:cover}
+.lt-photos button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.simbar{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(6px + var(--sat)) 14px 6px;background:#8E5CE6;color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.simbar button{background:#fff;color:#4b2aa0;border-radius:10px;padding:6px 12px;font-weight:800}
+html.sim .topbar{top:36px}html.sim #app{padding-top:36px}
+.toast button{margin-left:10px;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:4px 10px;font-weight:800}
+.act .actions [data-noteopen].has{border-color:var(--glacier-deep)}
+.act.skipped{opacity:.72}
+@media(min-width:700px){.lt-clock{font-size:54px}}
+@media(max-width:360px){.lt-actions{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -707,6 +752,11 @@ h1{letter-spacing:-.02em} h2{letter-spacing:-.015em}
   <section class="view" id="v-home" data-title="Accueil">
     <div class="topbar"><div class="ttl">Türkiye 2027 🇹🇷</div><claude-share></claude-share><button class="iconbtn" id="themeBtn" aria-label="Changer de thème"></button><a class="iconbtn" href="#settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
     <div class="page" id="pg-home"></div>
+  </section>
+
+  <section class="view" id="v-today" data-title="Ma journée" data-parent="#home">
+    <div class="topbar"><a class="back" href="#home" aria-label="Accueil classique">‹</a><div class="ttl" id="ltTtl">Ma journée</div><a class="iconbtn" href="#program" aria-label="Programme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
+    <div class="page" id="pg-today"></div>
   </section>
 
   <!-- PROGRAMME -->
@@ -1737,8 +1787,9 @@ RENDER.program=function(){
 /* ===================== PACKAGE 02 · EXPÉRIENCE VISUELLE PREMIUM =====================
    Icônes vectorielles, écran de lancement, neige, visionneuse, photos, tableau de bord, frise, programme 3 modes,
    fiches hôtels, budget graphique, centre de diagnostic, mises à jour. Toutes les valeurs viennent de la source unique (PACK + legs). */
-const APP_VERSION="3.1.2";
+const APP_VERSION="3.2.0";
 const CHANGELOG=[
+  {v:"3.2.0",d:"2027-01-01",items:["Package 04 — Live Trip · « Ma journée en direct » : jour du voyage et étape calculés selon l'heure locale de chaque étape (pays de départ / destination), fuseau affiché, recalcul à chaque ouverture","En-tête : Jx/7, date, heure, météo datée (actualisée / enregistrée / normales), position si autorisée, prochaine échéance ; activité en cours, prochaine étape, heure de départ conseillée, retard / avance, parking, bouton Naviguer (jamais pour un vol ; téléphérique → gare inférieure)","Actions en un geste : Terminer, Reporter (aperçu de l'effet sur les étapes suivantes), Ignorer, Dépense, Note · menu Plus : ajouter une activité, photo locale explicite, retour à l'hôtel, retrouver ma voiture · Annuler après chaque changement de statut","Bouton « Note » sur chaque carte du Programme (même note que « Détails pratiques »), indicateur de note existante","Carte du jour repliable, progression, budget du jour prévu / dépensé / restant, état de synchronisation et modifications en attente, mode hors ligne","Simulation J1→J7 à n'importe quelle heure, bandeau « Simulation » et bouton Quitter : état cloné, aucune écriture (coffre, budget, données), horloge de l'appareil inchangée","Pendant le séjour, l'application s'ouvre sur « Ma journée » (accueil classique accessible) ; avant : compte à rebours + « Simuler une journée » ; après : bilan"]},
   {v:"3.1.2",d:"2027-01-01",items:["Correctif : la création du coffre appelait l'API GitHub avec une barre oblique finale (/repos/…/turkiye-2027-carnet/), ce que GitHub refuse (404) alors que le test de connexion passait","Création du coffre en 7 étapes nommées avec relecture du fichier écrit ; en cas d'échec : étape, méthode HTTP, chemin, statut et message GitHub affichés (jamais le jeton), rapport copiable","Test de connexion : écriture réelle, relecture et suppression d'un fichier temporaire, puis appel interne identique à celui de la création","Distinction 404 dépôt / 404 fichier absent ; gestion explicite des réponses 200, 201, 404, 409 et 422"]},
   {v:"3.1.1",d:"2027-01-01",items:["Correctif iPhone : les requêtes vers api.github.com ne passent plus par le service worker (erreur « FetchEvent.respondWith … Load failed » à la création du coffre)","Bouton « Tester la connexion GitHub » : service worker, réseau, authentification, dépôt, permissions Contents lecture/écriture, coffre existant","Détection d'une création partielle du coffre avant toute nouvelle tentative","Messages d'erreur classés : réseau, authentification, permissions, service worker","System Health : détection d'un ancien service worker encore actif"]},
   {v:"3.1",d:"2027-01-01",items:["Synchronisation chiffrée iPhone ↔ Mac via un coffre privé : AES-256-GCM sur l'appareil, programme publié chiffré vers la clé publique du coffre (ECDH P-256), aucun secret dans l'application publique","Fusion enregistrement par enregistrement, détection des conflits et des doublons, file d'attente hors ligne, reprise au retour du réseau, toutes les 5 min quand l'app est ouverte","Sync Center : états, dernière synchronisation, modifications en attente, historique des versions restaurables, appareils, renouvellement du jeton, suspension, diagnostic","Sauvegardes locales automatiques avant chaque opération sensible, tableau des sauvegardes (vérifier, comparer, télécharger, restaurer)","Offline Travel Mode : préparation des ressources autorisées, disponibilité hors ligne détaillée, schéma des déplacements embarqué avec GPS et distance restante","Verrouillage par code PIN, déverrouillage Face ID / Touch ID quand disponible, verrouillage automatique","System Health : score de santé sur 100 avec méthode de calcul, anomalies détaillées (gravité, cause, impact, correction)","Fenêtre de mise à jour (nouveautés, corrections, « Mettre à jour maintenant » / « Plus tard ») sans interruption d'une saisie","Protection contre les versions anciennes : un carnet plus ancien ou vide ne remplace jamais le programme installé","Sécurité : politique de sécurité du contenu (CSP), empreintes d'intégrité des bibliothèques externes, jeton et clés protégés au repos"]},
@@ -1971,8 +2022,8 @@ const moveRow=l=>{const B=refPos(l.to);const nav=l.mode==="car"?gdrive(B):l.mode
 function actCard2(a,i,n,acts,cur){
   const done=!!S.done[a.id];const isMove=MOVE_TYPES.includes(a.type);const hasPhoto=!isMove;
   const legs=legsInto(acts,i,n);const legChips=isMove?legs.map(l=>`<span class="chip">${MODE[l.mode]?.ic||""} ${l.min!=null?mins(l.min):mins(a.dur)}${l.km!=null?" · "+(l.mode==="plane"?fmtN(l.km)+" km":km(l.km)):""}${l.src==="est"?" <span class='tag-est'>est.</span>":""}</span>`).join(""):"";
-  const st=done?`<span class="pill st-done">Réalisée</span>`:cur===a.id?`<span class="pill" style="background:var(--emerald-soft);color:var(--emerald)">En cours</span>`:"";
-  return `<article class="act ${done?"done":""} ${OPEN.has(a.id)?"open":""} ${isMove?"compact-move":""} ${cur===a.id?"current":""}" style="--dc:${dayColor(n)}" id="act-${esc(a.id)}">
+  const skp=typeof isSkipped==="function"&&isSkipped(a.id);const st=done?`<span class="pill st-done">Réalisée</span>`:skp?`<span class="pill" style="background:var(--surface-2);color:var(--muted)">Ignorée</span>`:cur===a.id?`<span class="pill" style="background:var(--emerald-soft);color:var(--emerald)">En cours</span>`:"";
+  return `<article class="act ${done?"done":""} ${skp?"skipped":""} ${OPEN.has(a.id)?"open":""} ${isMove?"compact-move":""} ${cur===a.id?"current":""}" style="--dc:${dayColor(n)}" id="act-${esc(a.id)}">
     <div class="node">${a.type==="hotel"||a.type==="food"?I(TYPE_ICON[a.type]):`<span>${i+1}</span>`}</div>
     ${hasPhoto?`<div class="photo"><div class="ill">${I(TYPE_ICON[a.type]||"pin")}</div>${photoImg(a.photo,a.title)}<span class="time">${esc(a.start)}${a.end?" – "+esc(a.end):""}</span>${a.price?`<span class="price">${money(a.price)}${a.est?" <span class='tag-est'>est.</span>":""}</span>`:""}</div>`:""}
     <div class="body">
@@ -1986,7 +2037,7 @@ function actCard2(a,i,n,acts,cur){
         <div class="note"><label for="note-${esc(a.id)}">Note personnelle</label><textarea id="note-${esc(a.id)}" data-note="${esc(a.id)}" placeholder="Vos impressions, une adresse, un horaire…">${esc(S.notes[a.id]||"")}</textarea></div>
         <div class="edit-tools"><button data-move="${esc(a.id)}" data-dir="-1" aria-label="Monter" ${i===0?"disabled":""}>${ICONS.up}</button><button data-move="${esc(a.id)}" data-dir="1" aria-label="Descendre" ${i===acts.length-1?"disabled":""}>${ICONS.down}</button><button data-edit="${esc(a.id)}" aria-label="Modifier">${ICONS.pen}</button><button data-del="${esc(a.id)}" aria-label="Supprimer" style="color:var(--crit)">${ICONS.trash}</button></div>
       </div>
-      <div class="actions"><a class="btn sm" href="${gmaps(a.q)}" target="_blank" rel="noopener">${I("nav")} Naviguer</a><button class="btn sm ghost" data-fiche="${esc(a.id)}">${I("pin")} Fiche</button>${a.book?`<a class="btn sm outline" href="${esc(a.book)}" target="_blank" rel="noopener">Réserver / infos</a>`:""}</div>
+      <div class="actions"><a class="btn sm" href="${gmaps(a.q)}" target="_blank" rel="noopener">${I("nav")} Naviguer</a><button class="btn sm ghost" data-fiche="${esc(a.id)}">${I("pin")} Fiche</button><button class="btn sm outline ${S.notes[a.id]?"has":""}" data-noteopen="${esc(a.id)}" aria-label="Note personnelle">${I("doc")} Note${S.notes[a.id]?" •":""}</button>${a.book?`<a class="btn sm outline" href="${esc(a.book)}" target="_blank" rel="noopener">Réserver / infos</a>`:""}</div>
     </div></article>`;
 }
 function timelineHTML(n,acts,cur){return `<div class="tl">${acts.map((a,i)=>legsInto(acts,i,n).filter(l=>!MOVE_TYPES.includes(a.type)||l.mode==="cable").map(moveRow).join("")+actCard2(a,i,n,acts,cur)).join("")}${(()=>{const back=dayLegs(n).find(l=>l.implicit);return back?`<div class="move"><span class="mi">${I("bed")}</span><span>Retour à l'hôtel · ${back.min!=null?mins(back.min):"—"} · ${km(back.km)}</span><span class="ln"></span><a href="${gdrive(refPos(back.to))}" target="_blank" rel="noopener">Naviguer</a></div>`:"";})()}</div>`;}
@@ -2028,6 +2079,7 @@ RENDER.program=function(){
     const pm=t.closest("[data-pmode]");if(pm){S.ui.pmode=pm.dataset.pmode;save();RENDER.program();return;}
     if(t.closest("[data-godaymap]")){S.ui.mapSel=String(n);save();return;}
     const im=t.closest("[data-imm]");if(im){immersiveSheet(n,+im.dataset.imm);return;}
+    const no=t.closest("[data-noteopen]");if(no){openNoteSheet(no.dataset.noteopen);return;}
     const fi=t.closest("[data-fiche]");if(fi&&!t.closest(".chk,a,button:not([data-fiche])")){openPlaceSheet(fi.dataset.fiche);return;}
     const chk=t.closest("[data-done]");if(chk){const id=chk.dataset.done;S.done[id]=!S.done[id];save();RENDER.program();toast(S.done[id]?"Activité réalisée":"Activité à faire");return;}
     const tg=t.closest("[data-toggle]");if(tg){const card=tg.closest(".act");const id=card.id.replace(/^act-/,"");card.classList.toggle("open");if(card.classList.contains("open"))OPEN.add(id);else OPEN.delete(id);return;}
@@ -2848,6 +2900,243 @@ const _boot_p03=boot;boot=function(h){_boot_p03(h);if(!PACK)return;
   if(!SY.lastAutoBk||Date.now()-SY.lastAutoBk>24*3600e3)setTimeout(()=>localBackup("Sauvegarde quotidienne","auto",{onlyIfChanged:true}),3000);
   loadSecrets().then(()=>{renderSyncBadge();if(syncConfigured()&&SY.cfg.auto&&!SY.cfg.paused&&navigator.onLine)setTimeout(()=>syncNow("ouverture",{silent:true}),1800);});
   const _st=syncState();if(_st==="offline"&&pendingPaths().length)setTimeout(()=>toast(`Hors ligne : ${pendingPaths().length} modification(s) en attente d'envoi`),2500);};
+</script>
+<script>
+/* ===================== PACKAGE 04 · LIVE TRIP — « MA JOURNÉE EN DIRECT » =====================
+   Moteur temps réel multi-fuseaux (pays de départ / destination, déduits du carnet), écran « Ma journée », actions rapides avec
+   annulation, report avec aperçu, notes unifiées, photos locales explicites, simulation J1→J7 totalement isolée.
+   Règles : aucune valeur inventée (tout vient du carnet, des trajets et des saisies) ; trajet prévu ≠ estimation
+   depuis ma position ; jamais de tracé présenté comme du trafic en direct ; pas de navigation routière pour un vol
+   ou le téléphérique (on navigue vers la gare inférieure). */
+VIEWS.push("today");
+if(!REC_MAPS.includes("skip"))REC_MAPS.push("skip");        /* activités ignorées : synchronisées comme les coches */
+/* fuseaux déduits du carnet : destination = TRIP.tz ; pays de départ = décalage de l'heure de départ (zone à décalage fixe Etc/GMT±h, valable pour la durée du séjour) */
+let TZ_TR=null,TZ_MA=null,TZ_OFF=null,TZ_LABEL=null,HOME_OFF=null,TRIP_OFF=null;
+const offOf=iso=>{const m=/([+-])(\d\d):?(\d\d)$/.exec(iso||"");return m?`${m[1]}${m[2]}:${m[3]}`:null;};
+const etcZone=off=>{const h=parseInt(off.slice(0,3),10);return h===0?"Etc/UTC":"Etc/GMT"+(h>0?"-"+h:"+"+(-h));};
+const tzCity=tz=>(String(tz).split("/").pop()||tz).replace(/_/g," ");
+function ltInit(){if(TZ_TR||typeof TRIP==="undefined"||!TRIP)return;TZ_TR=TRIP.tz||Intl.DateTimeFormat().resolvedOptions().timeZone;HOME_OFF=offOf(TRIP.departISO)||"+00:00";TRIP_OFF=offOf(TRIP.returnISO)||"+03:00";TZ_MA=etcZone(HOME_OFF);TZ_OFF={[TZ_TR]:TRIP_OFF,[TZ_MA]:HOME_OFF};TZ_LABEL={[TZ_TR]:"heure locale · "+tzCity(TZ_TR),[TZ_MA]:"heure du pays de départ (UTC"+HOME_OFF.replace(/:00$/,"")+")"};}
+const SIM={on:false,dayN:null,t0:0,base:0,real:null,realJSON:null};
+const LT={timer:null,geoDenied:false,lastRender:0};
+const skipMap=()=>S.skip||(S.skip={});
+/* ---------- temps ---------- */
+function ltNow(){return SIM.on?new Date(SIM.base+(Date.now()-SIM.t0)):new Date();}
+const actTZ=a=>{ltInit();return (a&&a.coords&&a.coords[1]<0)?TZ_MA:TZ_TR;};
+function zoned(date,hhmm,tz){ltInit();return new Date(`${date}T${hhmm||"00:00"}:00${TZ_OFF[tz]||"+03:00"}`);}
+/* bornes absolues d'une activité : un vol commence dans le fuseau de départ (activité précédente) et finit dans celui d'arrivée */
+function actBounds(a,acts){const d=DAYS[a.day-1]?.date;if(!d)return null;const i=(acts||dayActs(a.day)).findIndex(x=>x.id===a.id);const prev=i>0?(acts||dayActs(a.day))[i-1]:null;
+  const endTZ=actTZ(a);const startTZ=(a.transport==="plane"&&prev)?actTZ(prev):endTZ;
+  const st=zoned(d,a.start,startTZ);let en=a.end?zoned(d,a.end,endTZ):new Date(st.getTime()+(+a.dur||60)*60000);if(en<=st)en=new Date(st.getTime()+(+a.dur||60)*60000);return{st,en,startTZ,endTZ};}
+function tripPhase(now){ltInit();now=now||ltNow();const dep=new Date(TRIP.departISO),end=new Date(TRIP.endISO);return now<dep?"before":now>end?"after":"during";}
+function ltFlights(){const out=[];DAYS.forEach(d=>dayActs(d.n).forEach(a=>{if(a.transport==="plane")out.push(a);}));return out;}
+/* segments de vol : soit l'étape « vol » change elle-même de fuseau (départ dans le fuseau d'origine, arrivée dans celui de destination),
+   soit elle se termine au décollage et l'étape suivante (arrivée) est dans l'autre fuseau : le vol va alors de la fin de l'une au début de l'autre */
+function flightSegments(){const segs=[];ltFlights().forEach(f=>{const acts=dayActs(f.day);const b=actBounds(f,acts);if(b.startTZ!==b.endTZ){segs.push({st:b.st,en:b.en,from:b.startTZ,to:b.endTZ,f});return;}
+  const i=acts.findIndex(x=>x.id===f.id);const nx=acts[i+1];if(nx&&actTZ(nx)!==actTZ(f)){const bn=actBounds(nx,acts);segs.push({st:b.en,en:bn.st>b.en?bn.st:new Date(b.en.getTime()+60000),from:actTZ(f),to:actTZ(nx),f});}});return segs;}
+function ltZone(now){ltInit();now=now||ltNow();const segs=flightSegments();if(!segs.length)return{tz:TZ_TR,inFlight:false};
+  if(now<segs[0].st)return{tz:segs[0].from,inFlight:false};let tz=segs[0].from;
+  for(const sg of segs){if(now>=sg.st&&now<sg.en)return{tz:sg.to,inFlight:true,flight:sg.f,from:sg.from};if(now>=sg.en)tz=sg.to;}
+  return{tz,inFlight:false};}
+const fmtT=(d,tz)=>d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tz});
+const dateIn=(d,tz)=>d.toLocaleDateString("sv-SE",{timeZone:tz});
+function ltDayN(now){now=now||ltNow();const z=ltZone(now);const ds=dateIn(now,z.tz);const d=DAYS.find(x=>x.date===ds);return d?d.n:null;}
+const deviceTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||"?";
+const minsBetween=(a,b)=>Math.round((b-a)/60000);
+/* ---------- modèle de la journée ---------- */
+const isSkipped=id=>!!skipMap()[id];
+function ltDay(n,now){now=now||ltNow();const acts=dayActs(n);const B=acts.map(a=>actBounds(a,acts));
+  const rows=acts.map((a,i)=>{const b=B[i];const done=!!S.done[a.id],skip=isSkipped(a.id);let k="upcoming";if(done)k="done";else if(skip)k="skip";else if(now>=b.st&&now<b.en)k="current";else if(now>=b.en)k="missed";return{a,i,st:b.st,en:b.en,startTZ:b.startTZ,endTZ:b.endTZ,k};});
+  const cur=rows.find(r=>r.k==="current")||null;
+  const next=rows.find(r=>(r.k==="upcoming")&&(!cur||r.i>cur.i))||rows.find(r=>r.k==="missed"&&(!cur||r.i>cur.i)&&false)||null;
+  const missed=rows.filter(r=>r.k==="missed");const doneN=rows.filter(r=>r.k==="done").length,skipN=rows.filter(r=>r.k==="skip").length;
+  const remaining=rows.filter(r=>r.k==="upcoming"||r.k==="current"||r.k==="missed");
+  const last=rows[rows.length-1];const dayOver=!cur&&!next&&(!last||now>=last.en||remaining.length===0);
+  return{n,acts,rows,cur,next,missed,doneN,skipN,total:rows.length,dayOver,hotel:nightHotel(n),date:DAYS[n-1].date};}
+/* trajet prévu vers une étape + conseil de départ (tampon : stationnement / marche) */
+function legPlan(day,row,now){if(!row)return null;const legs=legsInto(day.acts,row.i,day.n).filter(l=>l.mode!=="plane");const travel=legs.reduce((s,l)=>s+(+l.min||0),0);const kmv=legs.reduce((s,l)=>s+(+l.km||0),0);const mode=legs[0]?.mode||null;
+  const isMove=MOVE_TYPES.includes(row.a.type);/* étape « route / transfert » : le trajet EST l'étape, on part à son heure de début */
+  const buffer=isMove||!legs.length?0:mode==="car"?10:mode==="cable"?10:mode==="walk"?3:5;const leaveAt=isMove?row.st:new Date(row.st.getTime()-(travel+buffer)*60000);const late=minsBetween(leaveAt,now);
+  const planArr=isMove?row.en:row.st;const eta=late>0?new Date(now.getTime()+travel*60000):planArr;const delta=minsBetween(planArr,eta);
+  const pk=parkingFor(row.a);const est=legs.some(l=>l.src==="est");
+  return{legs,travel,km:kmv,mode,buffer,leaveAt,late,eta,delta,pk,est,isMove,planArr,toBase:!!legs.find(l=>String(l.to).endsWith("#base"))};}
+/* estimation depuis ma position : à vol d'oiseau × 1,3, vitesse moyenne prudente, hors trafic et hors neige */
+function fromMe(row){if(!GEO.pos||Date.now()-GEO.t>10*60e3)return null;const p=actPos(row.a)||(Array.isArray(row.a.cableFrom)?row.a.cableFrom:null);if(!p)return null;const d=hav(GEO.pos,p)*1.3;const walk=d<1.2;const min=Math.round(d/(walk?4.5:40)*60);return{km:d,min,walk,acc:GEO.acc,age:Math.round((Date.now()-GEO.t)/60000)};}
+/* cible de navigation (jamais pour un vol ; téléphérique → gare inférieure) */
+function navTarget(row,day){if(!row)return null;const a=row.a;if(a.transport==="plane"||a.type==="flight")return{kind:"flight"};
+  if(Array.isArray(a.cableFrom))return{kind:"car",pos:a.cableFrom,label:"Naviguer vers la gare du téléphérique",url:gdrive(a.cableFrom),alt:amaps(a.cableFrom.join(","))};
+  const pos=actPos(a);if(!pos)return a.q?{kind:"q",label:"Naviguer",url:gmaps(a.q),alt:amaps(a.q)}:null;
+  const legs=legsInto(day.acts,row.i,day.n);const walk=legs.length?legs[legs.length-1].mode==="walk":false;
+  return{kind:walk?"walk":"car",pos,label:walk?"Y aller à pied":"Naviguer",url:walk?gwalk(pos):gdrive(pos),alt:walk?awalk(pos):amaps(pos.join(","))};}
+function hotelReturn(day){const h=day.hotel;if(!h||!h.coords)return null;const back=dayLegs(day.n).find(l=>l.implicit&&l.toHotel===h.id)||null;return{h,leg:back,url:gdrive(h.coords),alt:amaps(h.coords.join(","))};}
+/* météo datée du lieu du jour : actualisée (< 3 h) · enregistrée · normales (estimation) */
+function ltWeather(n){const d=DAYS[n-1];const spots=PACK.weather?.spots||[];const ref=(nightHotel(n)||{}).coords||d.coords;const near=spots.length?spots.map(s=>({s,d:ref?hav(ref,[s.lat,s.lon]):0})).sort((x,y)=>x.d-y.d)[0].s:null;const spot=near?.key||"main";const w=wxFor(spot,d.date);const lab=near?.label||spot;
+  if(w){const age=WX?.t?Date.now()-WX.t:Infinity;return{txt:`${WMO(w.code)} ${w.hi}° / ${w.lo}°${w.snow>0.5?" · ❄ "+fmtN(w.snow,0)+" cm":w.pop>40?" · ☔ "+w.pop+" %":""}`,src:`Open-Meteo · ${esc(lab)} · ${age<3*3600e3?"actualisé":"enregistré"} ${new Date(WX.t).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`,kind:age<3*3600e3?"live":"stored"};}
+  const c=(typeof CLIMO!=="undefined"&&CLIMO[spot])||null;return c?{txt:`${c.ic||"🌡️"} ${c.hi}° / ${c.lo}° moy.`,src:"normales de saison · estimation, pas une prévision",kind:"est"}:{txt:"—",src:"météo indisponible",kind:"none"};}
+function dayBudget(n){const planned=daySummary(n).budget;const date=DAYS[n-1].date;const sp=S.expenses.filter(e=>+e.day===n||(!+e.day&&e.date===date)).reduce((s,e)=>s+toTRY(e.amount,e.cur),0);return{planned,spent:sp,left:planned-sp};}
+/* ---------- rendu ---------- */
+const ltStatusPill=k=>k==="done"?`<span class="pill st-done">Réalisée</span>`:k==="skip"?`<span class="pill" style="background:var(--surface-2);color:var(--muted)">Ignorée</span>`:k==="current"?`<span class="pill" style="background:var(--emerald-soft);color:var(--emerald)">En cours</span>`:k==="missed"?`<span class="pill st-organize">Non pointée</span>`:"";
+function ltHeader(day,now){const z=ltZone(now);const w=ltWeather(day.n);const dev=deviceTZ();const sameOff=(()=>{try{return fmtT(now,dev)===fmtT(now,z.tz);}catch(e){return true;}})();
+  const focus=day.cur||day.next;const lp=focus&&!day.cur?legPlan(day,day.next,now):day.next?legPlan(day,day.next,now):null;
+  let deadline="";if(day.dayOver)deadline=day.hotel?`Journée terminée · nuit : ${esc(hotelName(day.hotel))}`:"Journée terminée";
+  else if(day.cur&&(day.cur.a.transport==="plane"))deadline=`✈️ En vol · arrivée prévue <b class="num">${fmtT(day.cur.en,day.cur.endTZ)}</b> (${esc(day.cur.endTZ===TZ_TR?"heure locale":"heure d'arrivée")})`;
+  else if(day.cur&&day.next&&day.next.a.transport==="plane")deadline=`✈️ Vol à <b class="num">${fmtT(day.next.st,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
+  else if(day.cur&&day.next&&lp)deadline=`Départ conseillé <b class="num">${fmtT(lp.leaveAt,z.tz)}</b> vers ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
+  else if(day.next&&lp)deadline=lp.travel?`Partir à <b class="num">${fmtT(lp.leaveAt,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))} à ${fmtT(day.next.st,z.tz)}`:`Prochaine étape <b class="num">${fmtT(day.next.st,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
+  const f2=FLIGHTS&&FLIGHTS[1];const flightWarn=day.n===DAYS.length&&f2&&/confirm/i.test((f2.note||"")+(PACK.returnPlan?.flight||""))?`<span class="chip warn">✈️ ${esc(f2.no)} ${esc(f2.dep)} · à confirmer sur le billet</span>`:"";
+  const geo=GEO.pos&&Date.now()-GEO.t<10*60e3?`<button class="chip" data-lt="loc">📍 ± ${Math.round(GEO.acc||0)} m · il y a ${Math.round((Date.now()-GEO.t)/60000)} min</button>`:LT.geoDenied?`<span class="chip" title="Navigation par destination disponible">📍 position refusée</span>`:`<button class="chip" data-lt="loc">📍 Ma position</button>`;
+  return `<div class="lt-head" style="--dc:${dayColor(day.n)}">
+    <div class="row between"><div class="eyebrow">J${day.n}/${DAYS.length} · ${esc(fmtDate(day.date,{weekday:"long",day:"numeric",month:"long"}))}</div><span class="xs">${z.inFlight?"✈️ en vol · ":""}${esc(TZ_LABEL[z.tz]||z.tz)}</span></div>
+    <div class="row between" style="align-items:flex-end;margin-top:2px"><div class="lt-clock num" id="ltClock">${fmtT(now,z.tz)}</div><div style="text-align:right"><div class="small" style="font-weight:800">${w.txt}</div><div class="xs" style="opacity:.85">${w.src}</div></div></div>
+    <div class="lt-chips">${geo}${!sameOff?`<span class="chip">⌚ appareil : ${esc(dev)} (${fmtT(now,dev)})</span>`:dev!==z.tz?`<span class="chip">⌚ ${esc(dev)} · même heure</span>`:""}${flightWarn}</div>
+    <div class="lt-deadline">${deadline||"—"}</div></div>`;}
+function ltMoveChips(lp,row,now,tz){if(!lp)return"";const parts=[];if(lp.legs.length){parts.push(`<span class="chip">${MODE[lp.mode]?.ic||""} ${lp.mode==="car"?"Voiture":lp.mode==="walk"?"À pied":lp.mode==="cable"?"Téléphérique":lp.mode} · ${km(lp.km)} · ${mins(lp.travel)}${lp.est?" <span class='tag-est'>est.</span>":""}</span>`);
+    parts.push(lp.delta>0?`<span class="chip late">Retard : arrivée ≈ ${fmtT(lp.eta,tz)} (+${lp.delta} min sur ${fmtT(lp.planArr,tz)})</span>`:lp.late>0?`<span class="chip soon">Partez maintenant · arrivée ≈ ${fmtT(lp.eta,tz)} (marge ${-lp.delta} min)</span>`:`<span class="chip">Départ ${fmtT(lp.leaveAt,tz)}${-lp.late>0?" · dans "+mins(-lp.late):" · maintenant"} · arrivée prévue ${fmtT(lp.planArr,tz)}</span>`);
+    if(lp.buffer)parts.push(`<span class="chip faintchip">tampon ${lp.buffer} min (${lp.mode==="car"?"stationnement":lp.mode==="cable"?"billets / file":"marge"})</span>`);}
+  else parts.push(`<span class="chip">Sur place · début ${fmtT(row.st,tz)}${minsBetween(now,row.st)>0?" · dans "+mins(minsBetween(now,row.st)):""}</span>`);
+  if(lp.pk)parts.push(`<span class="chip">🅿️ ${esc(lp.pk.name.slice(0,34))}</span>`);
+  const fm=fromMe(row);if(fm)parts.push(`<span class="chip est">📍 depuis ma position : ≈ ${km(fm.km)} · ${mins(fm.min)} ${fm.walk?"à pied":"en voiture"} <small>(vol d'oiseau ×1,3 · hors trafic)</small></span>`);
+  return `<div class="lt-chips">${parts.join("")}</div><div class="xs faint">Trajet prévu : distances et durées du carnet (routes réelles, hors trafic et neige)${fm?" · l'estimation « depuis ma position » n'est pas un calcul d'itinéraire":""}.</div>`;}
+function ltMain(day,now){const z=ltZone(now);const tz=z.tz;
+  if(day.dayOver){const hr=hotelReturn(day);return `<div class="card lt-now done"><div class="eyebrow">Journée terminée</div><h3>${day.doneN}/${day.total} étapes réalisées${day.skipN?` · ${day.skipN} ignorée${day.skipN>1?"s":""}`:""}</h3>
+      ${hr?`<p class="small muted">Nuit au <b>${esc(hotelName(hr.h))}</b>${hr.leg?` · ${km(hr.leg.km)} · ${mins(hr.leg.min)} en voiture`:""}.</p><div class="btnrow"><a class="btn" href="${hr.url}" target="_blank" rel="noopener">${I("bed")} Retour à l'hôtel</a><a class="btn ghost" href="${hr.alt}" target="_blank" rel="noopener">Plans</a></div>`:`<p class="small muted">${day.n===DAYS.length?"Bon retour ! Le bilan du voyage est sur l'accueil.":"Pas de nuit prévue à cette étape."}</p>`}
+      ${day.missed.length?`<p class="small" style="margin-top:8px">${day.missed.length} étape${day.missed.length>1?"s":""} non pointée${day.missed.length>1?"s":""} : marquez-les réalisées ou ignorées ci-dessous.</p>`:""}</div>`;}
+  const cur=day.cur,nx=day.next;let html="";
+  if(cur){const left=minsBetween(now,cur.en);html+=`<div class="card lt-now" style="--dc:${dayColor(day.n)}"><div class="row between"><span class="eyebrow">En cours · ${fmtT(cur.st,tz)} – ${fmtT(cur.en,tz)}</span><span class="xs num" style="font-weight:800">${left>0?"reste "+mins(left):"se termine"}</span></div>
+      <h3>${esc(cur.a.title)}</h3><div class="small muted">${esc(cur.a.place||"")}</div>${cur.a.tips?`<p class="small" style="margin:6px 0 0">${esc(cur.a.tips.slice(0,160))}${cur.a.tips.length>160?"…":""}</p>`:""}
+      <div class="btnrow"><button class="btn sm" data-lt="done" data-id="${esc(cur.a.id)}">${I("check")} Terminer</button><button class="btn sm ghost" data-lt="fiche" data-id="${esc(cur.a.id)}">${I("pin")} Fiche</button><button class="btn sm ghost" data-lt="note" data-id="${esc(cur.a.id)}">${I("doc")} Note${S.notes[cur.a.id]?" •":""}</button></div></div>`;}
+  if(nx){const lp=legPlan(day,nx,now);const nt=navTarget(nx,day);const free=!cur&&lp?minsBetween(now,lp.leaveAt):null;
+    html+=`<div class="card lt-next" style="--dc:${dayColor(day.n)}"><div class="row between"><span class="eyebrow">${cur?"Ensuite":"Prochaine étape"} · ${fmtT(nx.st,tz)}${nx.a.end?" – "+fmtT(nx.en,tz):""}</span>${free!=null&&free>0&&!cur?`<span class="pill" style="background:var(--ice-soft);color:var(--glacier-deep)">Temps libre · ${mins(free)} avant de partir</span>`:""}</div>
+      <h3>${esc(nx.a.title)}</h3><div class="small muted">${esc(nx.a.place||"")}</div>${ltMoveChips(lp,nx,now,tz)}
+      ${nt&&nt.kind==="flight"?`<div class="notice info" style="margin-top:8px"><span class="ic">✈️</span><span><b>Vol : pas de navigation routière.</b> Suivez l'enregistrement, la sécurité et la porte indiquée au terminal. ${esc((FLIGHTS.find(f=>(nx.a.title||"").includes(f.no))||{}).airport||"")}</span></div><div class="btnrow"><button class="btn" data-lt="fiche" data-id="${esc(nx.a.id)}">${I("ticket")} Détails du vol</button></div>`
+      :nt?`<div class="btnrow"><a class="btn lt-go" href="${nt.url}" target="_blank" rel="noopener">${I("nav")} ${esc(nt.label)}</a><a class="btn ghost" href="${nt.alt}" target="_blank" rel="noopener">Plans</a><button class="btn ghost" data-lt="fiche" data-id="${esc(nx.a.id)}">Fiche</button></div>`
+      :`<div class="btnrow"><button class="btn ghost" data-lt="fiche" data-id="${esc(nx.a.id)}">Fiche</button></div>`}
+      ${cur&&lp&&lp.legs.length&&cur.en>lp.leaveAt?`<p class="xs" style="color:var(--copper);font-weight:700;margin-top:6px">Pour arriver à l'heure, partez avant la fin de l'activité en cours (${fmtT(lp.leaveAt,tz)}).</p>`:""}</div>`;}
+  return html;}
+function ltActions(day){const target=day.cur||day.next||day.missed[0]||null;if(!target)return"";const id=target.a.id;
+  return `<div class="lt-actions" data-for="${esc(id)}"><div class="xs muted" style="grid-column:1/-1">Actions pour : <b>${esc(target.a.title.slice(0,48))}</b></div>
+    <button data-lt="done" data-id="${esc(id)}"><span class="ic">${I("check")}</span>Terminer</button>
+    <button data-lt="postpone" data-id="${esc(id)}"><span class="ic">${I("clock")}</span>Reporter</button>
+    <button data-lt="skip" data-id="${esc(id)}"><span class="ic">${I("x")}</span>Ignorer</button>
+    <button data-lt="expense"><span class="ic">${I("wallet")}</span>Dépense</button>
+    <button data-lt="note" data-id="${esc(id)}"><span class="ic">${I("doc")}</span>Note${S.notes[id]?" •":""}</button>
+    <button data-lt="more" class="more"><span class="ic">${I("list")}</span>Plus</button></div>`;}
+function ltList(day,now){const tz=ltZone(now).tz;return `<div class="card tight lt-list">${day.rows.map(r=>`<div class="lt-row ${r.k}" data-lt="fiche" data-id="${esc(r.a.id)}"><div class="t num">${fmtT(r.st,r.startTZ)}${r.startTZ!==tz?`<small>${TZ_OFF[r.startTZ]}</small>`:""}</div><div class="b"><b>${MOVE_TYPES.includes(r.a.type)?`<span class="typeic">${I(TYPE_ICON[r.a.type]||"pin")}</span> `:""}${esc(r.a.title)}</b><div class="xs muted">${esc((r.a.place||"").split(",")[0])} · ${mins(r.a.dur)}${S.notes[r.a.id]?" · 📝":""}</div></div>${ltStatusPill(r.k)||""}<button class="chk ${r.k==="done"?"on":""}" data-lt="toggle" data-id="${esc(r.a.id)}" aria-label="Réalisée">${r.k==="done"?I("check"):""}</button></div>`).join("")}</div>`;}
+function ltSyncCard(){const on=navigator.onLine;let s="";if(typeof syncState==="function"&&syncConfigured()){const st=syncState();const[ic,label]=SYNC_STATES[st];const pend=pendingPaths().length;s=`${ic} ${label} · dernière réussie ${agoText(SY.lastOk)}${pend?` · <b>${pend}</b> en attente`:""}`;}else s="Synchronisation non configurée";
+  return `<div class="card tight lt-sync"><div class="row between"><span class="small">${on?"🟢 En ligne":"⚪ Hors ligne"} · ${s}</span>${syncConfigured()?`<button class="btn sm ghost" data-lt="sync" ${on?"":"disabled"}>Synchroniser</button>`:""}</div>${on?"":`<div class="xs muted" style="margin-top:6px">Sans réseau : programme, coordonnées, schémas et vos saisies restent disponibles ; météo, fond de carte et itinéraires en ligne ne sont pas actualisés. L'envoi reprend automatiquement au retour du réseau, application ouverte.</div>`}</div>`;}
+function ltMapCard(day){const open=!!S.ui.ltMap;return `<div class="card tight"><div class="row between"><h3 style="margin:0;font-size:15px">Carte du jour</h3><button class="btn sm ghost" data-lt="map">${open?"Replier":"Afficher"}</button></div>${open?`<div class="map minimap" id="ltMapBox" style="margin-top:8px"><div id="ltMap" style="height:100%"></div><div class="notiles-banner">Fond de carte indisponible hors ligne · tracés et étapes affichés</div></div><div class="btnrow" style="margin-top:8px"><a class="btn sm outline" href="${dayRouteUrl(day.acts,day.n)}" target="_blank" rel="noopener">${I("nav")} Itinéraire du jour (voiture)</a><a class="btn sm ghost" href="#map" data-ltmapgo="${day.n}">${I("map")} Grande carte</a></div>`:""}</div>`;}
+function ltStats(day){const b=dayBudget(day.n);const pct=day.total?Math.round(day.doneN/day.total*100):0;return `<div class="card tight"><div class="row between small"><span>${day.doneN}/${day.total} réalisées${day.skipN?` · ${day.skipN} ignorée${day.skipN>1?"s":""}`:""}</span><b class="num">${pct} %</b></div><div class="progress good" style="margin:6px 0 10px"><i style="width:${pct}%"></i></div>
+  <div class="grid3"><div class="stat"><div class="v num">${money(b.planned)}</div><div class="l">Prévu</div></div><div class="stat"><div class="v num">${money(b.spent)}</div><div class="l">Dépensé</div></div><div class="stat" style="${b.left<0?"outline:2px solid var(--crit)":""}"><div class="v num">${money(b.left)}</div><div class="l">Restant</div></div></div><div class="xs faint" style="margin-top:6px">Prévu = prix des étapes du jour (carnet, « est. » inclus) · dépensé = vos saisies datées de ce jour.</div></div>`;}
+RENDER.today=function(){ltInit();const root=$("#pg-today");if(!root)return;const now=ltNow();const ph=tripPhase(now);let n=SIM.on?SIM.dayN:ltDayN(now);
+  if(!n){root.innerHTML=`<div class="card"><h3>${ph==="before"?"Le voyage n'a pas commencé":"Le voyage est terminé"}</h3><p class="small muted">« Ma journée » s'active automatiquement du ${fmtDate(TRIP.start,{day:"numeric",month:"long"})} au ${fmtDate(TRIP.end,{day:"numeric",month:"long"})}, selon l'heure locale de chaque étape. Vous pouvez la découvrir dès maintenant avec une simulation.</p><div class="btnrow"><button class="btn" data-lt="simulate">${I("sparkle")} Simuler une journée</button><a class="btn ghost" href="#home">Accueil</a></div></div>`;bindToday(root,null);return;}
+  const day=ltDay(n,now);const ttl=$("#ltTtl");if(ttl)ttl.textContent=`Ma journée · J${n}`;
+  root.innerHTML=ltHeader(day,now)+ltMain(day,now)+ltActions(day)+ltStats(day)+ltMapCard(day)+ltSyncCard()+`<div class="sec"><h2 style="font-size:16px">Étapes du jour</h2><a href="#program" data-ltday="${n}">Programme</a></div>`+ltList(day,now)+`<p class="xs faint" style="text-align:center">Heures affichées dans le fuseau de chaque étape · recalcul à chaque ouverture et toutes les 30 s.${SIM.on?" · <b>Simulation</b> : rien n'est enregistré.":""}</p>`;
+  bindToday(root,day);if(S.ui.ltMap)setTimeout(()=>{try{buildMap("ltMap",{days:[n],compact:true,showParkings:true});}catch(e){}},60);
+  clearInterval(LT.timer);LT.timer=setInterval(()=>{if(location.hash!=="#today"){clearInterval(LT.timer);return;}const c=$("#ltClock");const z=ltZone(ltNow());if(c)c.textContent=fmtT(ltNow(),z.tz);if(Date.now()-LT.lastRender>5*60e3||boundaryCrossed(day))RENDER.today();},30000);LT.lastRender=Date.now();
+  if(!WX||Date.now()-WX.t>3*3600e3)fetchWeather().then(w=>{if(w&&location.hash==="#today")RENDER.today();});};
+function boundaryCrossed(day){const now=ltNow();const d2=ltDay(day.n,now);return (d2.cur?.a.id||null)!==(day.cur?.a.id||null)||(d2.next?.a.id||null)!==(day.next?.a.id||null);}
+/* ---------- interactions ---------- */
+function ltToast(msg,undo){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button id="toastUndo">Annuler</button>`:""}`;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),undo?6500:2200);const b=$("#toastUndo");if(b)b.onclick=()=>{t.classList.remove("show");undo();};}
+function setDone(id,val){const was={done:!!S.done[id],skip:isSkipped(id)};if(val){S.done[id]=true;delete skipMap()[id];}else delete S.done[id];save();return()=>{if(was.done)S.done[id]=true;else delete S.done[id];if(was.skip)skipMap()[id]=true;save();rerenderAll();};}
+function setSkip(id){const was={done:!!S.done[id],skip:isSkipped(id)};skipMap()[id]=true;delete S.done[id];save();return()=>{delete skipMap()[id];if(was.done)S.done[id]=true;save();rerenderAll();};}
+function rerenderAll(){if(location.hash==="#today")RENDER.today();else if(location.hash==="#program")RENDER.program();else if(location.hash==="#home")RENDER.home();}
+function bindToday(root,day){root.onclick=async e=>{const t=e.target;const b=t.closest("[data-lt]");const dg=t.closest("[data-ltday],[data-ltmapgo]");if(dg){if(dg.dataset.ltday){S.ui.day=+dg.dataset.ltday;}if(dg.dataset.ltmapgo){S.ui.mapSel=String(dg.dataset.ltmapgo);}save();return;}
+  if(!b)return;const k=b.dataset.lt,id=b.dataset.id;const a=id?getAct(id):null;
+  if(k==="simulate")return openSimSheet();
+  if(k==="loc"){const p=await ltLocate();RENDER.today();return;}
+  if(k==="fiche"){if(t.closest(".chk"))return;return openPlaceSheet(id);}
+  if(k==="toggle"){const on=!!S.done[id];const undo=setDone(id,!on);RENDER.today();ltToast(on?"Étape à faire":"Étape réalisée",undo);return;}
+  if(k==="done"){const undo=setDone(id,true);RENDER.today();ltToast(`« ${a.title.slice(0,30)} » réalisée`,undo);return;}
+  if(k==="skip"){confirmSheet("Ignorer cette étape ?",`« ${a.title} » sera marquée ignorée : elle ne compte pas comme réalisée et reste dans le programme. Annulation possible juste après.`,()=>{const undo=setSkip(id);RENDER.today();ltToast("Étape ignorée",undo);},"Ignorer");return;}
+  if(k==="postpone")return openPostpone(id,day);
+  if(k==="expense"){const keep=S.ui.day;S.ui.day=day?day.n:S.ui.day;openExpense();S.ui.day=keep;const f=$("#expForm");if(f){const prev=f.onsubmit;f.onsubmit=ev=>{prev(ev);if(location.hash==="#today")RENDER.today();};}return;}
+  if(k==="note")return openNoteSheet(id);
+  if(k==="more")return openMoreSheet(day);
+  if(k==="map"){S.ui.ltMap=!S.ui.ltMap;save();RENDER.today();return;}
+  if(k==="sync"){if(typeof syncNow==="function"){toast("Synchronisation…");await syncNow("Ma journée");RENDER.today();}return;}
+};}
+function ltLocate(){return new Promise(res=>{if(!navigator.geolocation){LT.geoDenied=true;toast("Géolocalisation non disponible");return res(null);}
+  navigator.geolocation.getCurrentPosition(p=>{GEO.pos=[p.coords.latitude,p.coords.longitude];GEO.acc=p.coords.accuracy;GEO.t=Date.now();LT.geoDenied=false;res(GEO.pos);},err=>{if(err.code===1){LT.geoDenied=true;toast("Position refusée : navigation par destination et trajet planifié restent disponibles");}else toast("Position introuvable pour l'instant");res(null);},{enableHighAccuracy:true,timeout:12000,maximumAge:20000});});}
+/* ---- menu secondaire ---- */
+function openMoreSheet(day){const n=day?day.n:(S.ui.day||1);const hr=day?hotelReturn(day):null;
+  openSheet(`<h2>Plus d'actions · J${n}</h2><div class="navgrid" id="ltMore">
+    <button data-m="add">➕<span>Ajouter une activité<small>dans la journée J${n}</small></span></button>
+    <button data-m="photo">📷<span>Photo<small>ajout local explicite</small></span></button>
+    ${hr?`<a href="${hr.url}" target="_blank" rel="noopener">🛏️<span>Retour à l'hôtel<small>${esc(hotelName(hr.h))}${hr.leg?" · "+mins(hr.leg.min):""}</small></span></a>`:`<button disabled>🛏️<span>Retour à l'hôtel<small>pas de nuit prévue</small></span></button>`}
+    <button data-m="carfind" ${S.car?.coords?"":"disabled"}>🚘<span>Retrouver ma voiture<small>${S.car?.coords?"position enregistrée":"aucune position"}</small></span></button>
+    <button data-m="carsave">💾<span>Enregistrer ma voiture</span></button>
+    <a href="#program" data-m="prog">📅<span>Programme complet</span></a>
+    ${SIM.on?`<button data-m="quit">⏹<span>Quitter la simulation</span></button>`:`<button data-m="sim">🎛<span>Simuler une journée</span></button>`}
+  </div><div class="btnrow" style="margin-top:10px"><button class="btn ghost" id="cancelSheet">Fermer</button></div>`);
+  $("#cancelSheet").onclick=closeSheet;$("#ltMore").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const m=b.dataset.m;
+    if(m==="prog"){S.ui.day=n;save();closeSheet();return;}closeSheet();
+    if(m==="add")return openActEditor(null,n);if(m==="photo")return openPhotoSheet(day);if(m==="carfind"||m==="carsave")return navAction(m,n,()=>RENDER.today());if(m==="sim")return openSimSheet();if(m==="quit")return quitSim();};}
+/* ---- report avec aperçu de l'effet ---- */
+function openPostpone(id,day){const a=getAct(id);const n=a.day;const tz=ltZone(ltNow()).tz;const rt0=recomputedTimes(n);
+  const preview=(mut)=>{const bak={over:JSON.stringify(S.over),order:JSON.stringify(S.order)};try{mut();const rt=recomputedTimes(n);return rt.map((r,i)=>({id:r.id,before:rt0[i]?.id===r.id?rt0[i].start:null,after:r.start}));}finally{S.over=JSON.parse(bak.over);S.order=JSON.parse(bak.order);}};
+  const shiftBy=m=>()=>{const st=tmin(a.start)??9*60;const o=Object.assign({},cleanOverride(S.over[id])||{});o.start=mtxt(st+m);if(a.end){o.end=mtxt((tmin(a.end)??st+(+a.dur||60))+m);}S.over[id]=o;S.order[n]=dayActs(n).map(x=>x.id).sort((p,q)=>(tmin(getAct(p).start)||0)-(tmin(getAct(q).start)||0));};
+  const opts=[[30,"+30 min"],[60,"+1 h"],[120,"+2 h"]];
+  const rows=(pv)=>pv.filter(x=>x.before!=null&&x.after!==x.before).map(x=>{const b=getAct(x.id);return `<div class="xs">${esc(b.title.slice(0,40))} : <b class="num">${mtxt(x.before)} → ${mtxt(x.after)}</b> (${x.after>x.before?"+":""}${x.after-x.before} min)</div>`;}).join("")||`<div class="xs muted">Aucune autre étape décalée (horaires recalculés : chaque étape commence au plus tôt à la fin de la précédente + trajet).</div>`;
+  const tomorrow=n<DAYS.length?DAYS[n]:null;
+  openSheet(`<h2>Reporter « ${esc(a.title.slice(0,40))} »</h2><p class="small muted">Prévu ${esc(a.start)}${a.end?" – "+esc(a.end):""}. Choisissez un report ; l'effet sur les étapes suivantes s'affiche avant confirmation.</p>
+    <div class="segmented" id="ppOpts">${opts.map(([m,l],i)=>`<button data-pp="${m}" class="${i===0?"on":""}">${l}</button>`).join("")}${tomorrow?`<button data-pp="tomorrow">Demain (J${tomorrow.n})</button>`:""}</div>
+    <div id="ppPreview" class="card tight" style="margin-top:10px;background:var(--surface-2)"></div>
+    <div class="btnrow" style="margin-top:10px"><button class="btn" id="ppOk">Confirmer le report</button><button class="btn ghost" id="cancelSheet">Annuler</button></div>`);
+  let sel=30;const render=()=>{const box=$("#ppPreview");if(sel==="tomorrow"){box.innerHTML=`<div class="small"><b>Demain J${tomorrow.n}</b> · ${esc(fmtDate(tomorrow.date,{weekday:"long",day:"numeric"}))} à ${esc(a.start)} (même heure).</div><div class="xs muted" style="margin-top:4px">L'étape est retirée d'aujourd'hui et ajoutée en copie dans le programme de demain (note et coche conservées sur la copie). Les autres étapes d'aujourd'hui ne bougent pas. Annulation possible juste après.</div>`;return;}
+    const pv=preview(shiftBy(+sel));const me=pv.find(x=>x.id===id);box.innerHTML=`<div class="small"><b>Nouvel horaire</b> : <span class="num">${mtxt(me.after)}</span></div><div style="margin-top:6px"><b class="xs">Effet sur les étapes suivantes</b>${rows(pv.filter(x=>x.id!==id))}</div>`;};
+  render();$("#ppOpts").onclick=e=>{const b=e.target.closest("[data-pp]");if(!b)return;$$("#ppOpts button").forEach(x=>x.classList.toggle("on",x===b));sel=b.dataset.pp==="tomorrow"?"tomorrow":+b.dataset.pp;render();};
+  $("#cancelSheet").onclick=closeSheet;
+  $("#ppOk").onclick=()=>{const bak={over:JSON.stringify(S.over),order:JSON.stringify(S.order),custom:JSON.stringify(S.custom),hidden:JSON.stringify(S.hidden),notes:JSON.stringify(S.notes)};
+    if(sel==="tomorrow"){const nid="c"+uid();const copy=Object.assign({},a,{id:nid,day:tomorrow.n,from:id,desc:(a.desc||"")+" (reportée depuis J"+n+")"});delete copy.photos;S.custom.push(copy);if(S.notes[id])S.notes[nid]=S.notes[id];S.hidden[id]=true;if(S.order[tomorrow.n])S.order[tomorrow.n].push(nid);}
+    else shiftBy(+sel)();
+    save();closeSheet();rerenderAll();ltToast(sel==="tomorrow"?`Reportée à demain (J${tomorrow.n})`:`Reportée à ${mtxt((tmin(a.start)??540)+ +sel)}`,()=>{S.over=JSON.parse(bak.over);S.order=JSON.parse(bak.order);S.custom=JSON.parse(bak.custom);S.hidden=JSON.parse(bak.hidden);S.notes=JSON.parse(bak.notes);save();rerenderAll();});};}
+/* ---- note personnelle : source unique S.notes[id], même champ que « Détails pratiques » ---- */
+function openNoteSheet(id){const a=getAct(id);if(!a)return;openSheet(`<h2>Note · ${esc(a.title.slice(0,40))}</h2><p class="xs muted">J${a.day} · ${esc(a.start)} · même note que « Détails pratiques » du Programme.</p><div class="form"><div><label for="ltNote">Note personnelle</label><textarea id="ltNote" rows="5" placeholder="Vos impressions, une adresse, un horaire…">${esc(S.notes[id]||"")}</textarea></div>
+  <div id="ltPhotos"></div><div class="btnrow"><button class="btn" id="ltNoteOk">Enregistrer</button><button class="btn ghost" id="ltPhotoAdd">📷 Photo (local)</button><button class="btn ghost" id="cancelSheet">Fermer</button></div></div>`);
+  const ta=$("#ltNote");const commit=()=>{const v=ta.value;if(v.trim())S.notes[id]=v;else delete S.notes[id];save();const card=document.querySelector(`[data-note="${CSS.escape(id)}"]`);if(card)card.value=v;};
+  ta.oninput=commit;$("#ltNoteOk").onclick=()=>{commit();closeSheet();rerenderAll();toast("Note enregistrée");};$("#cancelSheet").onclick=()=>{closeSheet();rerenderAll();};$("#ltPhotoAdd").onclick=()=>openPhotoSheet({n:a.day},id);renderPhotoList(id);}
+/* ---- photos : stockage local explicite (IndexedDB), jamais synchronisées avant le Package 11 ---- */
+const MDB={db:null};function mediaDB(){return new Promise((res,rej)=>{if(MDB.db)return res(MDB.db);const q=indexedDB.open("tr2027-media",1);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains("photos"))db.createObjectStore("photos",{keyPath:"id"}).createIndex("act","act");};q.onsuccess=()=>{MDB.db=q.result;res(MDB.db);};q.onerror=()=>rej(q.error);});}
+async function mediaList(act){try{const db=await mediaDB();return await new Promise((res,rej)=>{const tx=db.transaction("photos");const st=tx.objectStore("photos");const q=act?st.index("act").getAll(act):st.getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error);});}catch(e){return[];}}
+async function mediaPut(rec){const db=await mediaDB();return new Promise((res,rej)=>{const tx=db.transaction("photos","readwrite");tx.objectStore("photos").put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function mediaDel(id){const db=await mediaDB();return new Promise((res,rej)=>{const tx=db.transaction("photos","readwrite");tx.objectStore("photos").delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+function shrinkImage(file,max=1280,q=.82){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res({dataUrl:c.toDataURL("image/jpeg",q),w:c.width,h:c.height});};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("image illisible"));};im.src=url;});}
+async function renderPhotoList(act){const box=$("#ltPhotos");if(!box)return;const list=await mediaList(act);box.innerHTML=list.length?`<div class="lt-photos">${list.map(p=>`<figure><img src="${p.data}" alt="${esc(p.caption||"")}"><button data-pdel="${esc(p.id)}" aria-label="Supprimer">✕</button></figure>`).join("")}</div><div class="xs muted">${list.length} photo${list.length>1?"s":""} · enregistrée${list.length>1?"s":""} <b>sur cet appareil uniquement</b> (IndexedDB), non synchronisée${list.length>1?"s":""}, absente${list.length>1?"s":""} du coffre et des sauvegardes JSON jusqu'au Package 11.</div>`:"";
+  box.onclick=async e=>{const d=e.target.closest("[data-pdel]");if(!d)return;await mediaDel(d.dataset.pdel);renderPhotoList(act);toast("Photo supprimée de l'appareil");};}
+function openPhotoSheet(day,actId){if(SIM.on){toast("Simulation : ajout de photo désactivé (rien n'est enregistré)");return;}const n=day?.n||S.ui.day||1;const acts=dayActs(n);
+  openSheet(`<h2>Ajouter une photo (local)</h2><div class="notice info" style="margin-bottom:10px"><span class="ic">ℹ️</span><span><b>Enregistrée sur cet appareil uniquement.</b> Réduite à 1280 px, stockée dans la base locale de l'application ; elle n'est ni synchronisée, ni incluse dans le coffre ou les sauvegardes JSON (album et sauvegarde des photos : Package 11).</span></div>
+    <div class="form"><div><label for="phAct">Étape</label><select id="phAct">${acts.map(a=>`<option value="${esc(a.id)}" ${a.id===actId?"selected":""}>${esc(a.start)} · ${esc(a.title.slice(0,40))}</option>`).join("")}</select></div><div><label for="phCap">Légende (facultative)</label><input id="phCap" maxlength="80"></div><div><label for="phFile">Photo</label><input id="phFile" type="file" accept="image/*"></div><div id="phInfo" class="xs muted"></div>
+    <div class="btnrow"><button class="btn" id="phOk" disabled>Enregistrer sur l'appareil</button><button class="btn ghost" id="cancelSheet">Annuler</button></div></div>`);
+  $("#cancelSheet").onclick=closeSheet;let img=null;$("#phFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{img=await shrinkImage(f);$("#phInfo").textContent=`${img.w}×${img.h} px · ≈ ${fmtSize?fmtSize(Math.round(img.dataUrl.length*0.75)):Math.round(img.dataUrl.length*0.75/1024)+" ko"} après réduction`;$("#phOk").disabled=false;}catch(err){$("#phInfo").textContent="Image illisible.";}};
+  $("#phOk").onclick=async()=>{if(!img)return;const act=$("#phAct").value;try{await mediaPut({id:"p"+uid(),act,caption:$("#phCap").value.trim(),at:new Date().toISOString(),data:img.dataUrl,w:img.w,h:img.h});closeSheet();toast("Photo enregistrée sur cet appareil (non synchronisée)");if(actId)openNoteSheet(actId);}catch(e){toast("Espace insuffisant ou stockage refusé : photo non enregistrée");}};}
+/* ---- simulation : état cloné, aucune écriture (localStorage, coffre, budget réel) ---- */
+function openSimSheet(){ltInit();const z=(n)=>actTZ(dayActs(n)[0]||{});openSheet(`<h2>Simuler une journée</h2><p class="small muted">Choisissez le jour et l'heure : l'écran « Ma journée » se comporte comme à cet instant, l'horloge avance normalement. <b>Toutes les modifications faites en simulation sont jetées</b> : rien n'est écrit dans le coffre, le budget réel ou vos données.</p>
+  <div class="form"><div><label for="simDay">Jour</label><select id="simDay">${DAYS.map(d=>`<option value="${d.n}" ${d.n===3?"selected":""}>J${d.n} · ${esc(fmtDate(d.date,{weekday:"long",day:"numeric"}))} · ${esc(d.title.slice(0,40))}</option>`).join("")}</select></div><div><label for="simTime">Heure locale de la première étape du jour</label><input id="simTime" type="time" value="08:15"></div><div class="xs muted" id="simTz">${esc(TZ_LABEL[z(3)])}</div>
+  <div class="btnrow"><button class="btn" id="simGo">Démarrer la simulation</button><button class="btn ghost" id="cancelSheet">Annuler</button></div></div>`);
+  $("#cancelSheet").onclick=closeSheet;$("#simDay").onchange=()=>{$("#simTz").textContent=TZ_LABEL[z(+$("#simDay").value)];};
+  $("#simGo").onclick=()=>{const n=+$("#simDay").value;const t=$("#simTime").value||"08:15";closeSheet();startSim(n,t);};}
+function startSim(n,hhmm){if(SIM.on)quitSim(true);SIM.real=S;SIM.realJSON=JSON.stringify(S);S=JSON.parse(SIM.realJSON);SIM.on=true;SIM.dayN=n;const tz=actTZ(dayActs(n)[0]||{});SIM.base=zoned(DAYS[n-1].date,hhmm,tz).getTime();SIM.t0=Date.now();
+  let bar=$("#simBar");if(!bar){bar=document.createElement("div");bar.id="simBar";bar.className="simbar";document.body.appendChild(bar);}
+  bar.innerHTML=`<span>🎛 Simulation · J${n} · <b class="num" id="simClock">${fmtT(ltNow(),tz)}</b> · ${esc(tz===TZ_TR?tzCity(tz):"UTC"+HOME_OFF.replace(/:00$/,""))}</span><button id="simQuit">Quitter</button>`;document.documentElement.classList.add("sim");$("#simQuit").onclick=()=>quitSim();
+  clearInterval(SIM.timer);SIM.timer=setInterval(()=>{const c=$("#simClock");if(c)c.textContent=fmtT(ltNow(),ltZone(ltNow()).tz);},15000);
+  go("today");toast(`Simulation J${n} · ${hhmm} — rien n'est enregistré`);}
+function quitSim(silent){if(!SIM.on)return;S=SIM.real;SIM.on=false;SIM.real=null;clearInterval(SIM.timer);const bar=$("#simBar");if(bar)bar.remove();document.documentElement.classList.remove("sim");if(!silent){route();toast("Simulation terminée : état réel inchangé");}}
+/* garde-fous : en simulation, aucune écriture ni synchronisation */
+const _save_p04=save;save=function(){if(SIM.on)return;_save_p04();};
+if(typeof syncTrack==="function"){const _st_p04=syncTrack;syncTrack=function(f){if(SIM.on)return 0;return _st_p04(f);};}
+if(typeof syncNow==="function"){const _sn_p04=syncNow;syncNow=function(r,o){if(SIM.on)return Promise.resolve({skipped:"simulation"});return _sn_p04(r,o);};}
+if(typeof scheduleSync==="function"){const _ss_p04=scheduleSync;scheduleSync=function(r,d){if(SIM.on)return;return _ss_p04(r,d);};}
+/* ---------- accueil : carte Live Trip (avant / pendant / après) ---------- */
+function liveCardHTML(){ltInit();const now=ltNow();const ph=tripPhase(now);
+  if(ph==="before")return `<a class="card lt-home before" href="#today" data-ltopen><div class="row between"><div><div class="eyebrow">Ma journée en direct</div><h3>Pendant le voyage, l'app s'ouvre sur votre journée</h3><div class="small muted">Étape en cours, prochaine étape, heure de départ conseillée, bouton Naviguer, budget du jour.</div></div><span class="chev">${I("chevR")}</span></div><div class="btnrow" style="margin-top:10px"><button class="btn sm" data-ltsim>${I("sparkle")} Simuler une journée</button></div></a>`;
+  if(ph==="during"){const n=ltDayN(now);if(!n)return"";const day=ltDay(n,now);const z=ltZone(now);const f=day.cur||day.next;return `<a class="card lt-home during" href="#today" style="--dc:${dayColor(n)}"><div class="row between"><div style="min-width:0"><div class="eyebrow">Ma journée · J${n}/${DAYS.length} · ${fmtT(now,z.tz)}</div><h3 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f?esc(f.a.title):"Journée terminée"}</h3><div class="small muted">${f?(day.cur?"en cours":"prochaine étape · "+fmtT(f.st,z.tz)):day.hotel?"Nuit : "+esc(hotelName(day.hotel)):""} · ${day.doneN}/${day.total} réalisées</div></div><span class="chev">${I("chevR")}</span></div></a>`;}
+  const acts=allActs();const doneN=acts.filter(a=>S.done[a.id]).length;const spent=S.expenses.reduce((s,e)=>s+toTRY(e.amount,e.cur),0);const plan=BUDGET_CATS.reduce((s,c)=>s+planTRY(c),0);const T=tripTotals();
+  return `<div class="card lt-home after"><div class="eyebrow">Bilan du voyage</div><h3>${doneN}/${acts.length} étapes réalisées</h3><div class="grid3" style="margin-top:8px"><div class="stat"><div class="v num">${money(spent)}</div><div class="l">Dépensé</div></div><div class="stat"><div class="v num">${money(plan-spent)}</div><div class="l">${plan-spent>=0?"Sous le budget":"Au-dessus"}</div></div><div class="stat"><div class="v num">${km(T.dist)}</div><div class="l">Parcourus</div></div></div><div class="btnrow" style="margin-top:10px"><a class="btn sm ghost" href="#program">Programme</a><a class="btn sm ghost" href="#budget">Budget</a><a class="btn sm ghost" href="#today">Ma journée</a></div></div>`;}
+const _home_p04=RENDER.home;RENDER.home=async function(){await _home_p04();const root=$("#pg-home");if(!root||root.querySelector(".lt-home"))return;const hero=root.querySelector(".hero");if(hero)hero.insertAdjacentHTML("afterend",liveCardHTML());
+  const prev=root.onclick;root.onclick=e=>{const s=e.target.closest("[data-ltsim]");if(s){e.preventDefault();openSimSheet();return;}if(prev)prev(e);};};
+/* ouverture par défaut pendant le séjour (une fois par session, retour à l'accueil classique toujours possible) */
+const _boot_p04=boot;boot=function(h){_boot_p04(h);if(!PACK||!S)return;try{if(tripPhase()==="during"&&S.ui.liveDefault!==false&&!sessionStorage.getItem("tr2027_lt_seen")&&(!location.hash||location.hash==="#home")){sessionStorage.setItem("tr2027_lt_seen","1");go("today");}}catch(e){}};
+/* notification « Ma journée » pendant le séjour */
+if(typeof buildNotifs==="function"){const _bn_p04=buildNotifs;buildNotifs=function(){const out=_bn_p04();try{const now=ltNow();if(tripPhase(now)==="during"){const n=ltDayN(now);if(n){const day=ltDay(n,now);if(day.missed.length)out.unshift({id:"lt-missed-"+n+"-"+day.missed.length,g:"confirm",ic:"clock",t:`${day.missed.length} étape${day.missed.length>1?"s":""} de J${n} non pointée${day.missed.length>1?"s":""}`,s:day.missed.map(r=>r.a.title.slice(0,30)).join(" · "),href:"#today"});}}}catch(e){}return out;};}
 </script>
 <script>
 if(window.claude?.hot?.ready)window.claude.hot.ready(d=>boot(d));else boot(window.claude?.hot?.data);
