@@ -5,7 +5,7 @@
      (elles vivent dans localStorage, jamais dans ce cache).
    - version.json n'est jamais mis en cache : il sert à détecter une nouvelle version.
    - BUILD est changé à chaque publication par deploy.sh : l'ancien cache est alors supprimé. */
-const BUILD = "tr2027-b202701012228";
+const BUILD = "tr2027-b202701012254";
 const CACHE = BUILD;
 const RT = BUILD + "-rt";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-180.png", "./icon-512.png", "./icon-512-maskable.png"];
