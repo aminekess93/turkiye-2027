@@ -3,11 +3,12 @@
    - Les pages HTML passent d'abord par le réseau : une nouvelle version publiée est donc
      récupérée dès la prochaine ouverture en ligne, sans rien toucher aux données
      (elles vivent dans localStorage, jamais dans ce cache).
+   - version.json n'est jamais mis en cache : il sert à détecter une nouvelle version.
    - BUILD est changé à chaque publication par deploy.sh : l'ancien cache est alors supprimé. */
-const BUILD = "tr2027-b202701011522";
+const BUILD = "tr2027-b202701011636";
 const CACHE = BUILD;
 const RT = BUILD + "-rt";
-const CORE = ["./", "./index.html", "./manifest.json", "./icon-180.png", "./icon-512.png"];
+const CORE = ["./", "./index.html", "./manifest.json", "./icon-180.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -22,18 +23,23 @@ self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipW
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
+  const sameOrigin = url.origin === location.origin;
 
-  // Données externes (météo, taux, photos, tuiles) : réseau d'abord ; tuiles et photos gardées en secours.
+  // Détection de version : réseau uniquement.
+  if (sameOrigin && url.pathname.endsWith("/version.json")) { e.respondWith(fetch(e.request)); return; }
+
+  // Calcul d'itinéraires et géocodage : réseau uniquement.
   if (/valhalla|project-osrm|nominatim/.test(url.host)) { e.respondWith(fetch(e.request)); return; }
-  if (/open-meteo|er-api|wikipedia|openstreetmap|cartocdn|opentopomap|arcgisonline/.test(url.host)) {|er-api|wikipedia|openstreetmap/.test(url.host)) {
+
+  // Météo, taux, photos (Wikipédia / Wikimedia Commons) et tuiles : réseau d'abord ; photos et tuiles gardées en secours.
+  if (/open-meteo|er-api|wikipedia|wikimedia|openstreetmap|cartocdn|opentopomap|arcgisonline/.test(url.host)) {
     e.respondWith(fetch(e.request).then(r => {
-      if (r.ok && /openstreetmap|wikipedia|cartocdn|opentopomap|arcgisonline/.test(url.host))|wikipedia/.test(url.host)) { const copy = r.clone(); caches.open(RT).then(c => c.put(e.request, copy)); }
+      if (r.ok && /wikipedia|wikimedia|openstreetmap|cartocdn|opentopomap|arcgisonline/.test(url.host)) { const copy = r.clone(); caches.open(RT).then(c => c.put(e.request, copy)); }
       return r;
     }).catch(() => caches.match(e.request)));
     return;
   }
 
-  const sameOrigin = url.origin === location.origin;
   const isPage = e.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
 
   // Pages de l'app : réseau d'abord (mises à jour immédiates), cache en secours (hors ligne).
