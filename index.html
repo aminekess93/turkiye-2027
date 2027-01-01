@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="b202701012158">
+<meta name="build" content="b202701012228">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src * data: blob:; connect-src 'self' https://api.github.com https://upload.wikimedia.org https://commons.wikimedia.org https://*.wikipedia.org https://api.open-meteo.com https://open.er-api.com https://valhalla1.openstreetmap.de https://router.project-osrm.org https://nominatim.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://*.tile.opentopomap.org https://server.arcgisonline.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Türkiye 2027</title>
@@ -265,7 +265,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:10px 0}
 .catrow .sub{font-size:11.5px;color:var(--muted)}
 .catrow .amt{text-align:right;font-weight:700;font-size:13.5px}
 .catrow .amt small{display:block;font-weight:600;color:var(--muted);font-size:11px}
-.exp{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:4px 8px;padding:9px 0;border-top:1px solid var(--line);align-items:center;cursor:pointer}.exp .kebab{width:34px;height:34px;border-radius:10px;background:var(--surface-2);font-size:20px;line-height:1;display:grid;place-items:center;color:var(--text)}.navgrid button.on{outline:2px solid var(--accent)}
 .exp:first-child{border-top:0}
 .exp .t{font-weight:600;font-size:14px}
 .exp .s{font-size:12px;color:var(--muted)}
@@ -741,6 +741,59 @@ html.sim .topbar{top:36px}html.sim #app{padding-top:36px}
 .act.skipped{opacity:.72}
 @media(min-width:700px){.lt-clock{font-size:54px}}
 @media(max-width:360px){.lt-actions{grid-template-columns:repeat(3,1fr)}}
+/* ===== Package 04.1 · Live Trip premium ===== */
+.lt-head.compact{padding:12px 14px}.lt-head.compact .lt-clock{font-size:40px;line-height:1}
+.lt-hero{position:relative;border-radius:24px;overflow:hidden;min-height:270px;margin-top:10px;background:var(--surface-2);box-shadow:0 10px 30px rgba(0,0,0,.22);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.lt-hero .ph{position:absolute;inset:0}.lt-hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.lt-hero .ph img.on{opacity:1}
+.lt-hero .ph .ill{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(150deg,color-mix(in srgb,var(--dc) 70%,#000),color-mix(in srgb,var(--dc) 25%,#000))}.lt-hero .ph .ill svg{width:76px;height:76px;opacity:.35;color:#fff}
+.lt-hero .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.3) 30%,rgba(5,12,24,.94) 100%)}
+.lt-hero .top{position:relative;padding:12px 12px 0;display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;z-index:2;margin-bottom:auto}
+.lt-hero .top .pill{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.lt-hero .pill.simtag{background:rgba(142,92,230,.88)}
+.lt-hero .body{position:relative;padding:14px 14px 12px;border-top:3px solid var(--st);z-index:1}
+.lt-hero .eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.lt-hero h2{margin:3px 0 2px;font-size:21px;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.lt-hero .small{opacity:.92}
+.lt-hero .nextline{margin-top:8px;font-size:13px;opacity:.95}.lt-hero .nextline .eyebrow{opacity:.7;margin-right:4px}
+.lt-hero .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.lt-hero .k{background:rgba(255,255,255,.1);border-radius:12px;padding:7px 8px;border-left:3px solid var(--st);min-width:0}
+.lt-hero .k .l{font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt-hero .k .v{font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap}.lt-hero .k .s{font-size:10.5px;opacity:.8;line-height:1.25}
+.lt-hero .k.st-ok{--st:var(--good)}.lt-hero .k.st-tight{--st:var(--warn)}.lt-hero .k.st-late{--st:#FF7A7A}.lt-hero .k.st-info{--st:var(--glacier)}
+.lt-hero .lt-chips{margin-top:8px}.lt-hero .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.16)}.lt-hero .chip.est{background:rgba(201,168,76,.28)}
+.lt-hero .warnline{color:#FFD27A;font-weight:700;margin-top:6px}
+.lt-hero .btnrow{margin-top:10px}.lt-hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+.lt-hero.st-late{--st:#FF7A7A}.lt-hero.st-tight{--st:var(--warn)}.lt-hero.st-ok{--st:var(--good)}.lt-hero.st-info{--st:var(--glacier)}
+.lt-hero.done{min-height:0;color:var(--text);background:var(--surface);box-shadow:none;border-left:5px solid var(--good)}
+.lt-assume{margin:6px 6px 0}.lt-assume summary{cursor:pointer;list-style:none}.lt-assume summary::-webkit-details-marker{display:none}.lt-assume summary::after{content:" ⓘ"}
+.simpanel{margin-top:10px;border:1px solid color-mix(in srgb,#8E5CE6 55%,transparent);background:color-mix(in srgb,#8E5CE6 10%,var(--surface))}
+.simrow{display:flex;gap:4px;align-items:center;justify-content:center;margin-top:6px}.simrow.wrap button{flex:1 1 0;padding:6px 2px;font-size:11px;line-height:1.15;min-width:0}
+.simrow button{padding:6px 7px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-weight:700;font-size:12.5px;font-family:inherit}
+.simrow button.on{background:#8E5CE6;color:#fff;border-color:#8E5CE6}.simrow .num{font-weight:800;font-size:17px;min-width:54px;text-align:center}
+.segmented.wrap{flex-wrap:wrap}.segmented.wrap button{flex:1 1 12%}
+.lt-tl{margin-top:10px}.lt-tl .progress{margin:6px 0 10px}
+.tl-leg{display:flex;align-items:center;gap:8px;padding:1px 0 1px 48px;font-size:11.5px;color:var(--muted);position:relative}
+.tl-leg span{background:var(--surface-2);border-radius:999px;padding:3px 9px;margin-left:12px;position:relative;z-index:1;border-left:3px solid var(--st,var(--line))}.tl-leg i{font-style:normal;color:var(--copper);font-weight:700}
+.tl-leg.st-ok{--st:var(--good)}.tl-leg.st-tight{--st:var(--warn);color:#b8862b;font-weight:700}.tl-leg.st-late{--st:var(--crit);color:var(--crit);font-weight:700}.tl-leg.st-info{--st:var(--accent)}.tl-leg.st-off{--st:var(--line)}
+.ltl{position:relative}.tl-item{display:grid;grid-template-columns:42px 16px minmax(0,1fr);gap:5px;align-items:stretch;padding:4px 0}
+.tl-time{text-align:right;font-size:11.5px;line-height:1.2;padding-top:7px}.tl-time b{display:block;font-size:13px}.tl-time span{display:block;color:var(--muted)}.tl-time small{display:block;font-size:10px;color:var(--faint)}
+.tl-node{position:relative}.tl-node::before{content:"";position:absolute;left:8px;top:-10px;bottom:-10px;border-left:2px solid color-mix(in srgb,var(--line) 85%,transparent)}
+.tl-item:first-child .tl-node::before{top:14px}.tl-item:last-child .tl-node::before{bottom:auto;height:14px}
+.tl-node::before{left:7px}.tl-node i{position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:50%;background:var(--st);border:2px solid var(--surface);display:grid;place-items:center;color:#fff;font-size:8px;font-style:normal;z-index:1}.tl-node i svg{width:10px;height:10px}
+.tl-card{display:grid;grid-template-columns:46px minmax(0,1fr) 28px;gap:7px;align-items:center;background:var(--surface-2);border-radius:14px;padding:6px;border-left:3px solid var(--st);min-width:0;cursor:pointer}
+.tl-item.k-current .tl-card{background:color-mix(in srgb,var(--accent) 14%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 50%,transparent)}
+.tl-item.next .tl-card{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--st) 55%,transparent)}
+.tl-item.k-done .tl-card,.tl-item.k-skip .tl-card{opacity:.6}
+.tl-item.k-closed .tl-card{box-shadow:0 0 0 2px color-mix(in srgb,var(--crit) 55%,transparent)}
+.tl-thumb{width:46px;height:46px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--dc,var(--accent)) 60%,#000),color-mix(in srgb,var(--dc,var(--accent)) 20%,#000))}
+.tl-thumb .ill{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:.75}.tl-thumb .ill svg{width:22px;height:22px}
+.tl-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.tl-thumb img.on{opacity:1}
+.tl-body{min-width:0}.tl-body b{font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tl-body .xs i{font-style:normal;color:var(--copper)}
+.tl-meta{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}.tl-meta .pill{padding:2px 7px;font-size:10.5px}
+.tl-act{display:flex;flex-direction:column;gap:6px;align-items:center}.tl-act .chk{width:26px;height:26px}.tl-act .navbtn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}.tl-act .navbtn svg{width:15px;height:15px}
+.lt-map .minimap.sm{height:150px;margin-top:8px}.lt-budget{margin-top:10px}
+html.nofx *,html.nofx *::before,html.nofx *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.nofx .card,html.nofx .lt-hero,html.nofx .hero,html.nofx .lt-head{box-shadow:none!important}html.nofx #snow{display:none!important}
+@media (min-width:700px){.lt-hero{min-height:340px}.lt-hero .kv{max-width:600px}.tl-item{grid-template-columns:60px 18px minmax(0,1fr)}.tl-card{grid-template-columns:60px minmax(0,1fr) 32px}.tl-thumb{width:60px;height:60px}}
+@media (max-width:360px){.lt-hero .kv{gap:4px}.lt-hero .k .v{font-size:13.5px}.simrow.wrap button{flex-basis:45%}}
 </style>
 </head>
 <body>
@@ -1310,7 +1363,7 @@ function openExpense(id){
    <div class="btnrow"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="cancelSheet">Annuler</button></div></form>`);
   $("#cancelSheet").onclick=closeSheet;
   $("#expForm").onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target);const o={title:fd.get("title").trim(),amount:parseFloat(fd.get("amount"))||0,cur:fd.get("cur"),cat:fd.get("cat"),day:+fd.get("day"),date:fd.get("date"),paid:fd.get("paid")==="1"};if(!o.amount){toast("Indiquez un montant");return;}
-    if(id)Object.assign(e,o);else S.expenses.push(Object.assign({id:"e"+uid()},o));save();closeSheet();if(location.hash==="#budget")RENDER.budget();toast(id?"Dépense modifiée":"Dépense ajoutée");};
+    if(id)Object.assign(e,o);else S.expenses.push(Object.assign({id:"e"+uid()},o));save();closeSheet();if(typeof expenseRefresh==="function")expenseRefresh();else if(location.hash==="#budget")RENDER.budget();toast(id?"Dépense modifiée":"Dépense ajoutée");};
 }
 
 /* ===================== PLUS ===================== */
@@ -1787,8 +1840,9 @@ RENDER.program=function(){
 /* ===================== PACKAGE 02 · EXPÉRIENCE VISUELLE PREMIUM =====================
    Icônes vectorielles, écran de lancement, neige, visionneuse, photos, tableau de bord, frise, programme 3 modes,
    fiches hôtels, budget graphique, centre de diagnostic, mises à jour. Toutes les valeurs viennent de la source unique (PACK + legs). */
-const APP_VERSION="3.2.0";
+const APP_VERSION="3.2.1";
 const CHANGELOG=[
+  {v:"3.2.1",d:"2027-01-01",t:"Package 04.1 — Live Trip corrigé et optimisé",items:["Moteur horaire unique : départ recommandé, départ réel/simulé, conduite, stationnement, marche depuis le parking, arrivée au parking, arrivée effective, marge ou retard — sans double comptage","Carte principale premium avec photo de l'étape en cours ou suivante, code couleur vert / orange / rouge / bleu / gris","Timeline verticale avec miniatures, horaires, durée, coût, trajets entre étapes, note, navigation directe","Mini-carte du trajet du jour avec agrandissement","Simulateur : jour, heure, ±15/30/60 min, étape suivante, retard, fermeture, météo défavorable, réinitialisation — données fictives, aucune écriture","Réglage « Effets décoratifs réduits » (neige, flous, ombres, transitions)"]},
   {v:"3.2.0",d:"2027-01-01",items:["Package 04 — Live Trip · « Ma journée en direct » : jour du voyage et étape calculés selon l'heure locale de chaque étape (pays de départ / destination), fuseau affiché, recalcul à chaque ouverture","En-tête : Jx/7, date, heure, météo datée (actualisée / enregistrée / normales), position si autorisée, prochaine échéance ; activité en cours, prochaine étape, heure de départ conseillée, retard / avance, parking, bouton Naviguer (jamais pour un vol ; téléphérique → gare inférieure)","Actions en un geste : Terminer, Reporter (aperçu de l'effet sur les étapes suivantes), Ignorer, Dépense, Note · menu Plus : ajouter une activité, photo locale explicite, retour à l'hôtel, retrouver ma voiture · Annuler après chaque changement de statut","Bouton « Note » sur chaque carte du Programme (même note que « Détails pratiques »), indicateur de note existante","Carte du jour repliable, progression, budget du jour prévu / dépensé / restant, état de synchronisation et modifications en attente, mode hors ligne","Simulation J1→J7 à n'importe quelle heure, bandeau « Simulation » et bouton Quitter : état cloné, aucune écriture (coffre, budget, données), horloge de l'appareil inchangée","Pendant le séjour, l'application s'ouvre sur « Ma journée » (accueil classique accessible) ; avant : compte à rebours + « Simuler une journée » ; après : bilan"]},
   {v:"3.1.2",d:"2027-01-01",items:["Correctif : la création du coffre appelait l'API GitHub avec une barre oblique finale (/repos/…/turkiye-2027-carnet/), ce que GitHub refuse (404) alors que le test de connexion passait","Création du coffre en 7 étapes nommées avec relecture du fichier écrit ; en cas d'échec : étape, méthode HTTP, chemin, statut et message GitHub affichés (jamais le jeton), rapport copiable","Test de connexion : écriture réelle, relecture et suppression d'un fichier temporaire, puis appel interne identique à celui de la création","Distinction 404 dépôt / 404 fichier absent ; gestion explicite des réponses 200, 201, 404, 409 et 422"]},
   {v:"3.1.1",d:"2027-01-01",items:["Correctif iPhone : les requêtes vers api.github.com ne passent plus par le service worker (erreur « FetchEvent.respondWith … Load failed » à la création du coffre)","Bouton « Tester la connexion GitHub » : service worker, réseau, authentification, dépôt, permissions Contents lecture/écriture, coffre existant","Détection d'une création partielle du coffre avant toute nouvelle tentative","Messages d'erreur classés : réseau, authentification, permissions, service worker","System Health : détection d'un ancien service worker encore actif"]},
@@ -2175,6 +2229,28 @@ function openHotelEditor(id){const h=hotelById(id);const e=hEdit(id);
 const APP_BUILD=(document.querySelector('meta[name="build"]')?.content)||"dev";
 const CURS=()=>Object.keys(CUR_SYMBOL);
 /* ---- budget ---- */
+/* ---- dépenses : menu ⋯ (modifier, dupliquer, payé / à payer, journée, catégorie, supprimer) ; chaque action passe par save() donc par la synchronisation chiffrée, suppressions comprises ---- */
+function expenseRefresh(){const h=location.hash||"#home";if(h==="#budget")RENDER.budget();else if(h==="#home")RENDER.home();else if(h==="#today"&&RENDER.today)RENDER.today();else if(h==="#program")RENDER.program();}
+function openExpenseMenu(id){const e=S.expenses.find(x=>x.id===id);if(!e)return;const c=BUDGET_CATS.find(x=>x.id===e.cat)||{name:"Autre"};
+  openSheet(`<h2>${esc(e.title||c.name)}</h2><p class="small muted">${fmtN(e.amount,2)} ${CUR_SYMBOL[e.cur]||e.cur} · ${esc(c.name)} · ${e.day?"J"+e.day:"Hors programme"} · ${esc(e.date||"")} · ${e.paid?"payé":"à payer"}</p>
+    <div class="navgrid" id="expMenu">
+      <button data-x="edit">✏️<span>Modifier<small>tous les champs</small></span></button>
+      <button data-x="dup">📋<span>Dupliquer<small>copie modifiable</small></span></button>
+      <button data-x="paid">✅<span>${e.paid?"Marquer « à payer »":"Marquer « payé »"}</span></button>
+      <button data-x="day">📅<span>Réaffecter à une journée<small>${e.day?"J"+e.day:"hors programme"}</small></span></button>
+      <button data-x="cat">🏷️<span>Changer la catégorie<small>${esc(c.name)}</small></span></button>
+      <button data-x="del" style="color:var(--crit)">🗑️<span>Supprimer<small>avec confirmation</small></span></button>
+    </div><div class="btnrow" style="margin-top:10px"><button class="btn ghost" id="cancelSheet">Fermer</button></div>`);
+  $("#cancelSheet").onclick=closeSheet;
+  $("#expMenu").onclick=ev=>{const b=ev.target.closest("[data-x]");if(!b)return;const x=b.dataset.x;
+    if(x==="edit"){closeSheet();openExpense(id);return;}
+    if(x==="dup"){const copy=Object.assign({},e,{id:"e"+uid(),title:(e.title||c.name)+" (copie)"});S.expenses.push(copy);save();closeSheet();expenseRefresh();toast("Dépense dupliquée");setTimeout(()=>openExpense(copy.id),150);return;}
+    if(x==="paid"){e.paid=!e.paid;save();closeSheet();expenseRefresh();toast(e.paid?"Marquée payée":"Marquée à payer");return;}
+    if(x==="day"){openSheet(`<h2>Réaffecter à une journée</h2><div class="form"><select id="expDay"><option value="0" ${!e.day?"selected":""}>Hors programme</option>${DAYS.map(d=>`<option value="${d.n}" ${+e.day===d.n?"selected":""}>J${d.n} · ${fmtDate(d.date,{weekday:"short",day:"numeric",month:"short"})} · ${esc(d.title.slice(0,28))}</option>`).join("")}</select><label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="expDayDate" checked> <span class="small">Aligner aussi la date sur la journée choisie</span></label><div class="btnrow"><button class="btn" id="expDayOk">Appliquer</button><button class="btn ghost" id="cancelSheet">Annuler</button></div></div>`);
+      $("#cancelSheet").onclick=closeSheet;$("#expDayOk").onclick=()=>{const n=+$("#expDay").value;e.day=n;if(n&&$("#expDayDate").checked)e.date=DAYS[n-1].date;save();closeSheet();expenseRefresh();toast(n?`Réaffectée à J${n}`:"Sortie du programme");};return;}
+    if(x==="cat"){openSheet(`<h2>Changer la catégorie</h2><div class="navgrid" id="expCat">${BUDGET_CATS.map(k=>`<button data-c="${k.id}" class="${k.id===e.cat?"on":""}">${catEmoji(k)}<span>${esc(k.name)}</span></button>`).join("")}</div><div class="btnrow" style="margin-top:10px"><button class="btn ghost" id="cancelSheet">Annuler</button></div>`);
+      $("#cancelSheet").onclick=closeSheet;$("#expCat").onclick=ev2=>{const k=ev2.target.closest("[data-c]");if(!k)return;e.cat=k.dataset.c;save();closeSheet();expenseRefresh();toast("Catégorie modifiée");};return;}
+    if(x==="del"){confirmSheet("Supprimer cette dépense ?",`« ${e.title||c.name} » · ${fmtN(e.amount,2)} ${CUR_SYMBOL[e.cur]||e.cur}. La suppression est synchronisée avec vos autres appareils. Annulation possible juste après.`,()=>{const bak=Object.assign({},e);const idx=S.expenses.indexOf(e);S.expenses=S.expenses.filter(x=>x.id!==id);save();expenseRefresh();const undo=()=>{S.expenses.splice(Math.min(idx,S.expenses.length),0,bak);save();expenseRefresh();};if(typeof ltToast==="function")ltToast("Dépense supprimée",undo);else toast("Dépense supprimée");},"Supprimer");return;}};}
 RENDER.budget=function(){
   const root=$("#pg-budget");
   const spentBy=c=>S.expenses.filter(e=>e.cat===c).reduce((s,e)=>s+toTRY(e.amount,e.cur),0);
@@ -2217,7 +2293,7 @@ RENDER.budget=function(){
     <div style="margin-top:6px">${BUDGET_CATS.map((c,i)=>{const sp=spentBy(c.id),pl=planTRY(c);return `<button class="catrow" style="width:100%;text-align:left" data-plan="${c.id}"><span class="ico">${catIcon(c)}</span><span><span class="nm">${esc(c.name)}</span>${c.note?`<div class="xs muted">${esc(c.note)}</div>`:""}<div class="progress" style="height:5px;margin-top:5px;width:90%"><i style="width:${Math.min(100,pl?sp/pl*100:0)}%;background:${sp>pl?"var(--crit)":cols[i]}"></i></div></span><span class="amt num">${money(sp)}<small>/ ${money(pl)}</small></span></button>`;}).join("")}</div></div>
 
   <div class="card"><div class="row between"><h3 style="margin:0">Dépenses</h3><button class="btn sm" id="addExp2">＋ Ajouter</button></div>
-    <div id="expList" style="margin-top:6px">${S.expenses.length?[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>{const c=BUDGET_CATS.find(x=>x.id===e.cat)||{icon:"coins",name:"Autre"};return `<div class="exp"><div><div class="t">${catIcon(c)} ${esc(e.title||c.name)}</div><div class="s">${esc(c.name)} · ${e.day?"J"+e.day:"Hors programme"} · ${esc(e.date||"")} · ${e.paid?'<span style="color:var(--paid);font-weight:700">payé</span>':'<span style="color:var(--serious);font-weight:700">à payer</span>'}</div></div><div class="a num">${fmtN(e.amount,2)} ${CUR_SYMBOL[e.cur]||e.cur}<div class="xs muted" style="font-weight:600">${e.cur!==S.base?"≈ "+money(toTRY(e.amount,e.cur)):""}</div></div><div class="edit-tools" style="margin:0"><button data-exp-edit="${e.id}" aria-label="Modifier">${ICONS.pen}</button><button data-exp-del="${e.id}" aria-label="Supprimer" style="color:var(--crit)">${ICONS.trash}</button></div></div>`;}).join(""):`<div class="empty">${I("wallet")}<div>Aucune dépense enregistrée.</div></div>`}</div></div>
+    <div id="expList" style="margin-top:6px">${S.expenses.length?[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>{const c=BUDGET_CATS.find(x=>x.id===e.cat)||{icon:"coins",name:"Autre"};return `<div class="exp" data-exp-open="${e.id}"><div><div class="t">${catIcon(c)} ${esc(e.title||c.name)}</div><div class="s">${esc(c.name)} · ${e.day?"J"+e.day:"Hors programme"} · ${esc(e.date||"")} · ${e.paid?'<span style="color:var(--paid);font-weight:700">payé</span>':'<span style="color:var(--serious);font-weight:700">à payer</span>'}</div></div><div class="a num">${fmtN(e.amount,2)} ${CUR_SYMBOL[e.cur]||e.cur}<div class="xs muted" style="font-weight:600">${e.cur!==S.base?"≈ "+money(toTRY(e.amount,e.cur)):""}</div></div><button class="kebab" data-exp-menu="${e.id}" aria-label="Actions sur la dépense">⋯</button></div>`;}).join(""):`<div class="empty">${I("wallet")}<div>Aucune dépense enregistrée.</div></div>`}</div></div>
 
   <div class="card"><div class="row between"><h3 style="margin:0">Taux de change</h3><button class="btn sm ghost" id="ratesOnline">Actualiser en ligne</button></div>
     <p class="xs muted" style="margin:4px 0 10px">1 unité = x livres turques (TRY). ${S.ratesUpdated?"Mis à jour : "+esc(S.ratesUpdated):esc(PACK.ratesNote||"Valeurs indicatives de départ : à actualiser.")}</p>
@@ -2227,7 +2303,9 @@ RENDER.budget=function(){
     const b=t.closest("[data-base]");if(b){S.base=b.dataset.base;save();RENDER.budget();return;}
     const gd=t.closest("[data-go-day]");if(gd){S.ui.day=+gd.dataset.goDay;save();go("program");return;}
     if(t.closest("#addExp2")){openExpense();return;}
+    const km_=t.closest("[data-exp-menu]");if(km_){openExpenseMenu(km_.dataset.expMenu);return;}
     const ed=t.closest("[data-exp-edit]");if(ed){openExpense(ed.dataset.expEdit);return;}
+    const op=t.closest("[data-exp-open]");if(op&&!t.closest("button,a,input,select")){openExpense(op.dataset.expOpen);return;}
     const dl=t.closest("[data-exp-del]");if(dl){confirmSheet("Supprimer cette dépense ?","Cette action est définitive.",()=>{S.expenses=S.expenses.filter(x=>x.id!==dl.dataset.expDel);save();RENDER.budget();toast("Dépense supprimée");},"Supprimer");return;}
     const pl=t.closest("[data-plan]");if(pl){openPlan(pl.dataset.plan);return;}
     if(t.closest("#ratesOnline")){refreshRates();}
@@ -2324,6 +2402,8 @@ RENDER.settings=function(){_settings();const root=$("#pg-settings");root.insertA
   const prev=root.onclick;root.onclick=e=>{const b=e.target.closest("[data-h]");if(b){healthAction(b.dataset.h);return;}prev&&prev(e);};
   const card=root.querySelector("#healthCard");const snowCard=document.createElement("div");snowCard.className="card";snowCard.innerHTML=`<h3>Animations</h3><div class="row between"><span class="small">Neige sur l'écran d'accueil</span><button class="btn sm ${snowEnabled()?"":"ghost"}" id="snowSet">${snowEnabled()?"Activée":"Désactivée"}</button></div><p class="xs muted" style="margin:6px 0 0">Désactivée automatiquement si « Réduire les animations » est activé sur l'appareil.</p>`;card.after(snowCard);
   snowCard.querySelector("#snowSet").onclick=()=>{S.ui.snow=!snowEnabled();save();snow(snowEnabled());RENDER.settings();};
+  const fxOff=S.ui.fx===false;snowCard.insertAdjacentHTML("beforeend",`<div class="row between" style="margin-top:8px"><span class="small">Effets décoratifs (flous, ombres, transitions)</span><button class="btn sm ${fxOff?"ghost":""}" id="fxSet">${fxOff?"Réduits":"Activés"}</button></div><p class="xs muted" style="margin:6px 0 0">« Réduits » coupe aussi la neige : utile si l'iPhone chauffe ou pour économiser la batterie pendant le voyage.</p>`);
+  snowCard.querySelector("#fxSet").onclick=()=>{S.ui.fx=S.ui.fx===false?true:false;if(S.ui.fx===false)S.ui.snow=false;save();if(typeof applyFx==="function")applyFx();snow(snowEnabled());RENDER.settings();};
   const foot=root.querySelector("p.faint");if(foot)foot.innerHTML=`Türkiye 2027 · v${APP_VERSION} · ${esc(APP_BUILD)} · données locales uniquement · <span id="savedAt"></span>`;
   fillHealthAsync();};
 /* ---- sauvegarde / import : horodatage ---- */
@@ -2916,7 +2996,7 @@ const offOf=iso=>{const m=/([+-])(\d\d):?(\d\d)$/.exec(iso||"");return m?`${m[1]
 const etcZone=off=>{const h=parseInt(off.slice(0,3),10);return h===0?"Etc/UTC":"Etc/GMT"+(h>0?"-"+h:"+"+(-h));};
 const tzCity=tz=>(String(tz).split("/").pop()||tz).replace(/_/g," ");
 function ltInit(){if(TZ_TR||typeof TRIP==="undefined"||!TRIP)return;TZ_TR=TRIP.tz||Intl.DateTimeFormat().resolvedOptions().timeZone;HOME_OFF=offOf(TRIP.departISO)||"+00:00";TRIP_OFF=offOf(TRIP.returnISO)||"+03:00";TZ_MA=etcZone(HOME_OFF);TZ_OFF={[TZ_TR]:TRIP_OFF,[TZ_MA]:HOME_OFF};TZ_LABEL={[TZ_TR]:"heure locale · "+tzCity(TZ_TR),[TZ_MA]:"heure du pays de départ (UTC"+HOME_OFF.replace(/:00$/,"")+")"};}
-const SIM={on:false,dayN:null,t0:0,base:0,real:null,realJSON:null};
+const SIM={on:false,dayN:null,t0:0,base:0,real:null,realJSON:null,delay:0,closed:{},weather:null,hhmm:null};
 const LT={timer:null,geoDenied:false,lastRender:0};
 const skipMap=()=>S.skip||(S.skip={});
 /* ---------- temps ---------- */
@@ -2945,20 +3025,40 @@ const minsBetween=(a,b)=>Math.round((b-a)/60000);
 /* ---------- modèle de la journée ---------- */
 const isSkipped=id=>!!skipMap()[id];
 function ltDay(n,now){now=now||ltNow();const acts=dayActs(n);const B=acts.map(a=>actBounds(a,acts));
-  const rows=acts.map((a,i)=>{const b=B[i];const done=!!S.done[a.id],skip=isSkipped(a.id);let k="upcoming";if(done)k="done";else if(skip)k="skip";else if(now>=b.st&&now<b.en)k="current";else if(now>=b.en)k="missed";return{a,i,st:b.st,en:b.en,startTZ:b.startTZ,endTZ:b.endTZ,k};});
+  const rows=acts.map((a,i)=>{const b=B[i];const done=!!S.done[a.id],skip=isSkipped(a.id);let k="upcoming";if(done)k="done";else if(skip)k="skip";else if(SIM.on&&SIM.closed[a.id])k="closed";else if(now>=b.st&&now<b.en)k="current";else if(now>=b.en)k="missed";return{a,i,st:b.st,en:b.en,startTZ:b.startTZ,endTZ:b.endTZ,k};});
   const cur=rows.find(r=>r.k==="current")||null;
   const next=rows.find(r=>(r.k==="upcoming")&&(!cur||r.i>cur.i))||rows.find(r=>r.k==="missed"&&(!cur||r.i>cur.i)&&false)||null;
   const missed=rows.filter(r=>r.k==="missed");const doneN=rows.filter(r=>r.k==="done").length,skipN=rows.filter(r=>r.k==="skip").length;
   const remaining=rows.filter(r=>r.k==="upcoming"||r.k==="current"||r.k==="missed");
   const last=rows[rows.length-1];const dayOver=!cur&&!next&&(!last||now>=last.en||remaining.length===0);
   return{n,acts,rows,cur,next,missed,doneN,skipN,total:rows.length,dayOver,hotel:nightHotel(n),date:DAYS[n-1].date};}
-/* trajet prévu vers une étape + conseil de départ (tampon : stationnement / marche) */
-function legPlan(day,row,now){if(!row)return null;const legs=legsInto(day.acts,row.i,day.n).filter(l=>l.mode!=="plane");const travel=legs.reduce((s,l)=>s+(+l.min||0),0);const kmv=legs.reduce((s,l)=>s+(+l.km||0),0);const mode=legs[0]?.mode||null;
-  const isMove=MOVE_TYPES.includes(row.a.type);/* étape « route / transfert » : le trajet EST l'étape, on part à son heure de début */
-  const buffer=isMove||!legs.length?0:mode==="car"?10:mode==="cable"?10:mode==="walk"?3:5;const leaveAt=isMove?row.st:new Date(row.st.getTime()-(travel+buffer)*60000);const late=minsBetween(leaveAt,now);
-  const planArr=isMove?row.en:row.st;const eta=late>0?new Date(now.getTime()+travel*60000):planArr;const delta=minsBetween(planArr,eta);
-  const pk=parkingFor(row.a);const est=legs.some(l=>l.src==="est");
-  return{legs,travel,km:kmv,mode,buffer,leaveAt,late,eta,delta,pk,est,isMove,planArr,toBase:!!legs.find(l=>String(l.to).endsWith("#base"))};}
+/* ===== MOTEUR HORAIRE UNIQUE (Package 04.1) =====
+   Une seule fonction, travelPlan(), calcule pour une étape : départ recommandé, départ réel/simulé, conduite, recherche de
+   stationnement, marche depuis le parking, préparation (billets/file), arrivée au parking, arrivée effective, marge ou retard.
+   Aucun double comptage : le tampon n'est plus ajouté d'un côté et oublié de l'autre. Hypothèses affichées telles quelles. */
+const PLAN_ASSUMPTIONS={parkSearch:10,parkHotel:3,cablePrep:10,walkKmh:4.5,minWalk:2,okMargin:10};
+const PLAN_ASSUMPTIONS_TXT="Hypothèses : recherche de stationnement 10 min (3 min à l'hôtel), marche parking → lieu calculée à vol d'oiseau ×1,3 à 4,5 km/h, file/billets téléphérique 10 min ; trajets = durées du carnet (routes réelles, hors trafic et neige).";
+function travelPlan(day,row,now,o){if(!row)return null;now=now||ltNow();o=o||{};const a=row.a;const legs=legsInto(day.acts,row.i,day.n).filter(l=>l.mode!=="plane");
+  const isMove=MOVE_TYPES.includes(a.type);const kmv=legs.reduce((s,l)=>s+(+l.km||0),0);let drive=legs.reduce((s,l)=>s+(+l.min||0),0);
+  const traffic=o.trafficPct?Math.round(drive*o.trafficPct/100):0;drive+=traffic;
+  const primary=legs[0]?.mode||null,lastMode=legs.length?legs[legs.length-1].mode:null;const carArr=legs.some(l=>l.mode==="car");
+  const dest=Array.isArray(a.cableFrom)?a.cableFrom:actPos(a);const toHotel=a.type==="hotel"||(!!day.hotel&&!!dest&&!!day.hotel.coords&&hav(dest,day.hotel.coords)<0.15);
+  const pk=parkingFor(a);const park=(isMove||!carArr)?0:toHotel?PLAN_ASSUMPTIONS.parkHotel:PLAN_ASSUMPTIONS.parkSearch;
+  let walkPk=0;if(carArr&&!isMove&&pk&&pk.coords&&dest){walkPk=Math.max(PLAN_ASSUMPTIONS.minWalk,Math.round(hav(pk.coords,dest)*1.3/PLAN_ASSUMPTIONS.walkKmh*60));}
+  const prep=(lastMode==="cable"&&!isMove)?PLAN_ASSUMPTIONS.cablePrep:0;const needed=drive+park+walkPk+prep;
+  const leaveRec=isMove?row.st:new Date(row.st.getTime()-needed*60000);
+  const delay=(o.delay!=null?o.delay:(SIM.on?SIM.delay:0))||0;const earliest=new Date(now.getTime()+delay*60000);
+  const leaveEff=new Date(Math.max(leaveRec.getTime(),earliest.getTime()));const departedLate=leaveEff>leaveRec;
+  const arrPark=new Date(leaveEff.getTime()+drive*60000);const arrEff=isMove?new Date(leaveEff.getTime()+(+a.dur||drive)*60000):new Date(arrPark.getTime()+(park+walkPk+prep)*60000);
+  const target=isMove?row.en:row.st;/* étape « route » : la marge se mesure sur l'étape qui suit le trajet */const after=isMove?(day.rows||[]).find(x=>x.i>row.i&&x.k!=="done"&&x.k!=="skip"&&x.a.transport!=="plane")||null:null;
+  const margin=isMove?(after?minsBetween(arrEff,after.st):minsBetween(arrEff,target)):legs.length?minsBetween(arrEff,target):minsBetween(earliest,row.st);
+  const leaveIn=minsBetween(now,leaveEff);const status=margin<0?"late":margin<PLAN_ASSUMPTIONS.okMargin?"tight":"ok";
+  return{legs,hasTravel:legs.length>0,drive,traffic,km:kmv,mode:primary,lastMode,park,walkPk,prep,needed,leaveRec,leaveEff,departedLate,delay,arrPark,arrEff,target,after,margin,leaveIn,status,pk,est:legs.some(l=>l.src==="est"),isMove,toHotel,
+    /* compatibilité avec le code du Package 04 */travel:drive,buffer:park+walkPk+prep,leaveAt:leaveRec,late:minsBetween(leaveRec,now),eta:arrEff,delta:-margin,planArr:target,toBase:!!legs.find(l=>String(l.to).endsWith("#base"))};}
+const legPlan=travelPlan;
+const ST_COL={ok:"var(--good)",tight:"var(--warn)",late:"var(--crit)",info:"var(--accent)",off:"var(--muted)"};
+const ST_TXT={ok:"confortable",tight:"marge réduite",late:"retard",info:"information",off:"terminée / ignorée"};
+function marginTxt(m){return m>=0?`marge ${m} min`:`retard ${-m} min`;}
 /* estimation depuis ma position : à vol d'oiseau × 1,3, vitesse moyenne prudente, hors trafic et hors neige */
 function fromMe(row){if(!GEO.pos||Date.now()-GEO.t>10*60e3)return null;const p=actPos(row.a)||(Array.isArray(row.a.cableFrom)?row.a.cableFrom:null);if(!p)return null;const d=hav(GEO.pos,p)*1.3;const walk=d<1.2;const min=Math.round(d/(walk?4.5:40)*60);return{km:d,min,walk,acc:GEO.acc,age:Math.round((Date.now()-GEO.t)/60000)};}
 /* cible de navigation (jamais pour un vol ; téléphérique → gare inférieure) */
@@ -2969,49 +3069,56 @@ function navTarget(row,day){if(!row)return null;const a=row.a;if(a.transport==="
   return{kind:walk?"walk":"car",pos,label:walk?"Y aller à pied":"Naviguer",url:walk?gwalk(pos):gdrive(pos),alt:walk?awalk(pos):amaps(pos.join(","))};}
 function hotelReturn(day){const h=day.hotel;if(!h||!h.coords)return null;const back=dayLegs(day.n).find(l=>l.implicit&&l.toHotel===h.id)||null;return{h,leg:back,url:gdrive(h.coords),alt:amaps(h.coords.join(","))};}
 /* météo datée du lieu du jour : actualisée (< 3 h) · enregistrée · normales (estimation) */
-function ltWeather(n){const d=DAYS[n-1];const spots=PACK.weather?.spots||[];const ref=(nightHotel(n)||{}).coords||d.coords;const near=spots.length?spots.map(s=>({s,d:ref?hav(ref,[s.lat,s.lon]):0})).sort((x,y)=>x.d-y.d)[0].s:null;const spot=near?.key||"main";const w=wxFor(spot,d.date);const lab=near?.label||spot;
+function ltWeather(n){if(SIM.on&&SIM.weather){const m={snow:"❄️ Neige forte · −4° / −9° · 25 cm",rain:"🌧️ Pluie soutenue · 8° / 4° · ☔ 90 %",fog:"🌫️ Brouillard dense · 2° / −1°",wind:"💨 Vent fort 70 km/h · 0° / −6°"}[SIM.weather];return{txt:m,src:"météo FICTIVE · simulation",kind:"sim",sim:SIM.weather};}const d=DAYS[n-1];const spots=PACK.weather?.spots||[];const ref=(nightHotel(n)||{}).coords||d.coords;const near=spots.length?spots.map(s=>({s,d:ref?hav(ref,[s.lat,s.lon]):0})).sort((x,y)=>x.d-y.d)[0].s:null;const spot=near?.key||"main";const w=wxFor(spot,d.date);const lab=near?.label||spot;
   if(w){const age=WX?.t?Date.now()-WX.t:Infinity;return{txt:`${WMO(w.code)} ${w.hi}° / ${w.lo}°${w.snow>0.5?" · ❄ "+fmtN(w.snow,0)+" cm":w.pop>40?" · ☔ "+w.pop+" %":""}`,src:`Open-Meteo · ${esc(lab)} · ${age<3*3600e3?"actualisé":"enregistré"} ${new Date(WX.t).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`,kind:age<3*3600e3?"live":"stored"};}
   const c=(typeof CLIMO!=="undefined"&&CLIMO[spot])||null;return c?{txt:`${c.ic||"🌡️"} ${c.hi}° / ${c.lo}° moy.`,src:"normales de saison · estimation, pas une prévision",kind:"est"}:{txt:"—",src:"météo indisponible",kind:"none"};}
 function dayBudget(n){const planned=daySummary(n).budget;const date=DAYS[n-1].date;const sp=S.expenses.filter(e=>+e.day===n||(!+e.day&&e.date===date)).reduce((s,e)=>s+toTRY(e.amount,e.cur),0);return{planned,spent:sp,left:planned-sp};}
-/* ---------- rendu ---------- */
-const ltStatusPill=k=>k==="done"?`<span class="pill st-done">Réalisée</span>`:k==="skip"?`<span class="pill" style="background:var(--surface-2);color:var(--muted)">Ignorée</span>`:k==="current"?`<span class="pill" style="background:var(--emerald-soft);color:var(--emerald)">En cours</span>`:k==="missed"?`<span class="pill st-organize">Non pointée</span>`:"";
+/* ---------- rendu (Package 04.1 : en-tête compact, carte premium avec photo, timeline, mini-carte) ---------- */
+const ltStatusPill=k=>k==="done"?`<span class="pill st-done">Réalisée</span>`:k==="skip"?`<span class="pill st-todo">Ignorée</span>`:k==="current"?`<span class="pill st-confirmed">En cours</span>`:k==="missed"?`<span class="pill st-organize">Non pointée</span>`:k==="closed"?`<span class="pill st-problem">Fermé · simulation</span>`:"";
 function ltHeader(day,now){const z=ltZone(now);const w=ltWeather(day.n);const dev=deviceTZ();const sameOff=(()=>{try{return fmtT(now,dev)===fmtT(now,z.tz);}catch(e){return true;}})();
-  const focus=day.cur||day.next;const lp=focus&&!day.cur?legPlan(day,day.next,now):day.next?legPlan(day,day.next,now):null;
+  const tp=day.next?travelPlan(day,day.next,now):null;
   let deadline="";if(day.dayOver)deadline=day.hotel?`Journée terminée · nuit : ${esc(hotelName(day.hotel))}`:"Journée terminée";
   else if(day.cur&&(day.cur.a.transport==="plane"))deadline=`✈️ En vol · arrivée prévue <b class="num">${fmtT(day.cur.en,day.cur.endTZ)}</b> (${esc(day.cur.endTZ===TZ_TR?"heure locale":"heure d'arrivée")})`;
-  else if(day.cur&&day.next&&day.next.a.transport==="plane")deadline=`✈️ Vol à <b class="num">${fmtT(day.next.st,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
-  else if(day.cur&&day.next&&lp)deadline=`Départ conseillé <b class="num">${fmtT(lp.leaveAt,z.tz)}</b> vers ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
-  else if(day.next&&lp)deadline=lp.travel?`Partir à <b class="num">${fmtT(lp.leaveAt,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))} à ${fmtT(day.next.st,z.tz)}`:`Prochaine étape <b class="num">${fmtT(day.next.st,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
+  else if(day.next&&day.next.a.transport==="plane")deadline=`✈️ Vol à <b class="num">${fmtT(day.next.st,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
+  else if(day.next&&tp&&(tp.hasTravel||tp.isMove))deadline=`${tp.status==="late"?"⚠️ ":""}Départ ${tp.departedLate?"au plus tôt":"recommandé"} <b class="num">${fmtT(tp.leaveEff,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,30))} · <span style="color:${tp.status==="late"?"#FFB3B3":tp.status==="tight"?"#FFD27A":"#9BE7C4"}">${marginTxt(tp.margin)}</span>`;
+  else if(day.next)deadline=`Prochaine étape <b class="num">${fmtT(day.next.st,z.tz)}</b> · ${esc(day.next.a.title.split(":")[0].slice(0,34))}`;
   const f2=FLIGHTS&&FLIGHTS[1];const flightWarn=day.n===DAYS.length&&f2&&/confirm/i.test((f2.note||"")+(PACK.returnPlan?.flight||""))?`<span class="chip warn">✈️ ${esc(f2.no)} ${esc(f2.dep)} · à confirmer sur le billet</span>`:"";
   const geo=GEO.pos&&Date.now()-GEO.t<10*60e3?`<button class="chip" data-lt="loc">📍 ± ${Math.round(GEO.acc||0)} m · il y a ${Math.round((Date.now()-GEO.t)/60000)} min</button>`:LT.geoDenied?`<span class="chip" title="Navigation par destination disponible">📍 position refusée</span>`:`<button class="chip" data-lt="loc">📍 Ma position</button>`;
-  return `<div class="lt-head" style="--dc:${dayColor(day.n)}">
+  return `<div class="lt-head compact" style="--dc:${dayColor(day.n)}">
     <div class="row between"><div class="eyebrow">J${day.n}/${DAYS.length} · ${esc(fmtDate(day.date,{weekday:"long",day:"numeric",month:"long"}))}</div><span class="xs">${z.inFlight?"✈️ en vol · ":""}${esc(TZ_LABEL[z.tz]||z.tz)}</span></div>
-    <div class="row between" style="align-items:flex-end;margin-top:2px"><div class="lt-clock num" id="ltClock">${fmtT(now,z.tz)}</div><div style="text-align:right"><div class="small" style="font-weight:800">${w.txt}</div><div class="xs" style="opacity:.85">${w.src}</div></div></div>
+    <div class="row between" style="align-items:flex-end;margin-top:2px"><div class="lt-clock num" id="ltClock">${fmtT(now,z.tz)}</div><div style="text-align:right;min-width:0"><div class="small" style="font-weight:800">${w.txt}</div><div class="xs" style="opacity:.85">${w.src}</div></div></div>
     <div class="lt-chips">${geo}${!sameOff?`<span class="chip">⌚ appareil : ${esc(dev)} (${fmtT(now,dev)})</span>`:dev!==z.tz?`<span class="chip">⌚ ${esc(dev)} · même heure</span>`:""}${flightWarn}</div>
     <div class="lt-deadline">${deadline||"—"}</div></div>`;}
-function ltMoveChips(lp,row,now,tz){if(!lp)return"";const parts=[];if(lp.legs.length){parts.push(`<span class="chip">${MODE[lp.mode]?.ic||""} ${lp.mode==="car"?"Voiture":lp.mode==="walk"?"À pied":lp.mode==="cable"?"Téléphérique":lp.mode} · ${km(lp.km)} · ${mins(lp.travel)}${lp.est?" <span class='tag-est'>est.</span>":""}</span>`);
-    parts.push(lp.delta>0?`<span class="chip late">Retard : arrivée ≈ ${fmtT(lp.eta,tz)} (+${lp.delta} min sur ${fmtT(lp.planArr,tz)})</span>`:lp.late>0?`<span class="chip soon">Partez maintenant · arrivée ≈ ${fmtT(lp.eta,tz)} (marge ${-lp.delta} min)</span>`:`<span class="chip">Départ ${fmtT(lp.leaveAt,tz)}${-lp.late>0?" · dans "+mins(-lp.late):" · maintenant"} · arrivée prévue ${fmtT(lp.planArr,tz)}</span>`);
-    if(lp.buffer)parts.push(`<span class="chip faintchip">tampon ${lp.buffer} min (${lp.mode==="car"?"stationnement":lp.mode==="cable"?"billets / file":"marge"})</span>`);}
-  else parts.push(`<span class="chip">Sur place · début ${fmtT(row.st,tz)}${minsBetween(now,row.st)>0?" · dans "+mins(minsBetween(now,row.st)):""}</span>`);
-  if(lp.pk)parts.push(`<span class="chip">🅿️ ${esc(lp.pk.name.slice(0,34))}</span>`);
-  const fm=fromMe(row);if(fm)parts.push(`<span class="chip est">📍 depuis ma position : ≈ ${km(fm.km)} · ${mins(fm.min)} ${fm.walk?"à pied":"en voiture"} <small>(vol d'oiseau ×1,3 · hors trafic)</small></span>`);
-  return `<div class="lt-chips">${parts.join("")}</div><div class="xs faint">Trajet prévu : distances et durées du carnet (routes réelles, hors trafic et neige)${fm?" · l'estimation « depuis ma position » n'est pas un calcul d'itinéraire":""}.</div>`;}
-function ltMain(day,now){const z=ltZone(now);const tz=z.tz;
-  if(day.dayOver){const hr=hotelReturn(day);return `<div class="card lt-now done"><div class="eyebrow">Journée terminée</div><h3>${day.doneN}/${day.total} étapes réalisées${day.skipN?` · ${day.skipN} ignorée${day.skipN>1?"s":""}`:""}</h3>
+function ltFigures(tp,tz){if(!tp)return[];const F=[];
+  if(tp.hasTravel||tp.isMove){F.push({l:"Départ",v:tp.leaveIn>0?`dans ${mins(tp.leaveIn)}`:"maintenant",s:`${fmtT(tp.leaveEff,tz)}${tp.departedLate?" · recommandé "+fmtT(tp.leaveRec,tz):""}`,st:tp.status});
+    F.push({l:"Arrivée estimée",v:fmtT(tp.arrEff,tz),s:`prévu ${fmtT(tp.target,tz)}`,st:tp.status});
+    F.push({l:tp.margin>=0?"Marge":"Retard",v:`${tp.margin>=0?"+":"−"}${Math.abs(tp.margin)} min`,s:tp.after?`avant ${tp.after.a.title.slice(0,18)}… ${fmtT(tp.after.st,tz)}`:ST_TXT[tp.status],st:tp.status});}
+  else F.push({l:"Début",v:fmtT(tp.target,tz),s:tp.margin>0?`dans ${mins(tp.margin)}`:tp.margin<0?`retard ${-tp.margin} min`:"maintenant",st:tp.status});
+  return F;}
+function ltDetailTxt(tp,tz){if(!tp||!(tp.hasTravel||tp.isMove))return"";return `${MODE[tp.mode]?.ic||"🚗"} ${km(tp.km)} · conduite ${mins(tp.drive)}${tp.traffic?` (dont +${tp.traffic} trafic simulé)`:""}${tp.park?` · stationnement ${tp.park} min`:""}${tp.walkPk?` · marche ${tp.walkPk} min`:""}${tp.prep?` · billets/file ${tp.prep} min`:""}${tp.hasTravel&&!tp.isMove?` · au parking ${fmtT(tp.arrPark,tz)} · sur place ${fmtT(tp.arrEff,tz)}`:""}${tp.est?" · est.":""}`;}
+function ltHero(day,now){const z=ltZone(now),tz=z.tz;
+  if(day.dayOver){const hr=hotelReturn(day);return `<div class="card lt-hero done" style="--st:var(--good)"><div class="eyebrow">Journée terminée</div><h3>${day.doneN}/${day.total} étapes réalisées${day.skipN?` · ${day.skipN} ignorée${day.skipN>1?"s":""}`:""}</h3>
       ${hr?`<p class="small muted">Nuit au <b>${esc(hotelName(hr.h))}</b>${hr.leg?` · ${km(hr.leg.km)} · ${mins(hr.leg.min)} en voiture`:""}.</p><div class="btnrow"><a class="btn" href="${hr.url}" target="_blank" rel="noopener">${I("bed")} Retour à l'hôtel</a><a class="btn ghost" href="${hr.alt}" target="_blank" rel="noopener">Plans</a></div>`:`<p class="small muted">${day.n===DAYS.length?"Bon retour ! Le bilan du voyage est sur l'accueil.":"Pas de nuit prévue à cette étape."}</p>`}
-      ${day.missed.length?`<p class="small" style="margin-top:8px">${day.missed.length} étape${day.missed.length>1?"s":""} non pointée${day.missed.length>1?"s":""} : marquez-les réalisées ou ignorées ci-dessous.</p>`:""}</div>`;}
-  const cur=day.cur,nx=day.next;let html="";
-  if(cur){const left=minsBetween(now,cur.en);html+=`<div class="card lt-now" style="--dc:${dayColor(day.n)}"><div class="row between"><span class="eyebrow">En cours · ${fmtT(cur.st,tz)} – ${fmtT(cur.en,tz)}</span><span class="xs num" style="font-weight:800">${left>0?"reste "+mins(left):"se termine"}</span></div>
-      <h3>${esc(cur.a.title)}</h3><div class="small muted">${esc(cur.a.place||"")}</div>${cur.a.tips?`<p class="small" style="margin:6px 0 0">${esc(cur.a.tips.slice(0,160))}${cur.a.tips.length>160?"…":""}</p>`:""}
-      <div class="btnrow"><button class="btn sm" data-lt="done" data-id="${esc(cur.a.id)}">${I("check")} Terminer</button><button class="btn sm ghost" data-lt="fiche" data-id="${esc(cur.a.id)}">${I("pin")} Fiche</button><button class="btn sm ghost" data-lt="note" data-id="${esc(cur.a.id)}">${I("doc")} Note${S.notes[cur.a.id]?" •":""}</button></div></div>`;}
-  if(nx){const lp=legPlan(day,nx,now);const nt=navTarget(nx,day);const free=!cur&&lp?minsBetween(now,lp.leaveAt):null;
-    html+=`<div class="card lt-next" style="--dc:${dayColor(day.n)}"><div class="row between"><span class="eyebrow">${cur?"Ensuite":"Prochaine étape"} · ${fmtT(nx.st,tz)}${nx.a.end?" – "+fmtT(nx.en,tz):""}</span>${free!=null&&free>0&&!cur?`<span class="pill" style="background:var(--ice-soft);color:var(--glacier-deep)">Temps libre · ${mins(free)} avant de partir</span>`:""}</div>
-      <h3>${esc(nx.a.title)}</h3><div class="small muted">${esc(nx.a.place||"")}</div>${ltMoveChips(lp,nx,now,tz)}
-      ${nt&&nt.kind==="flight"?`<div class="notice info" style="margin-top:8px"><span class="ic">✈️</span><span><b>Vol : pas de navigation routière.</b> Suivez l'enregistrement, la sécurité et la porte indiquée au terminal. ${esc((FLIGHTS.find(f=>(nx.a.title||"").includes(f.no))||{}).airport||"")}</span></div><div class="btnrow"><button class="btn" data-lt="fiche" data-id="${esc(nx.a.id)}">${I("ticket")} Détails du vol</button></div>`
-      :nt?`<div class="btnrow"><a class="btn lt-go" href="${nt.url}" target="_blank" rel="noopener">${I("nav")} ${esc(nt.label)}</a><a class="btn ghost" href="${nt.alt}" target="_blank" rel="noopener">Plans</a><button class="btn ghost" data-lt="fiche" data-id="${esc(nx.a.id)}">Fiche</button></div>`
-      :`<div class="btnrow"><button class="btn ghost" data-lt="fiche" data-id="${esc(nx.a.id)}">Fiche</button></div>`}
-      ${cur&&lp&&lp.legs.length&&cur.en>lp.leaveAt?`<p class="xs" style="color:var(--copper);font-weight:700;margin-top:6px">Pour arriver à l'heure, partez avant la fin de l'activité en cours (${fmtT(lp.leaveAt,tz)}).</p>`:""}</div>`;}
-  return html;}
+      ${day.missed.length?`<p class="small" style="margin-top:8px">${day.missed.length} étape${day.missed.length>1?"s":""} non pointée${day.missed.length>1?"s":""} : marquez-les réalisées ou ignorées dans la timeline.</p>`:""}</div>`;}
+  const cur=day.cur,nx=day.next;const focus=cur||nx;if(!focus)return"";
+  const tp=nx?travelPlan(day,nx,now):null;const nt=nx?navTarget(nx,day):null;const isFlight=!!(nt&&nt.kind==="flight");
+  const heroSt=tp?tp.status:"info";const w=ltWeather(day.n);const left=cur?minsBetween(now,cur.en):null;const free=!cur&&tp?minsBetween(now,tp.leaveEff):null;
+  const F=ltFigures(tp,tz);const detail=ltDetailTxt(tp,tz);const fm=nx?fromMe(nx):null;
+  const closed=nx&&SIM.on&&SIM.closed[nx.a.id];
+  return `<div class="lt-hero st-${heroSt}" style="--dc:${dayColor(day.n)};--st:${ST_COL[heroSt]}">
+    <div class="ph"><div class="ill">${I(TYPE_ICON[focus.a.type]||"pin")}</div>${photoImg(focus.a.photo||(day.hotel&&day.hotel.photo)||"",focus.a.title)}</div><div class="grad"></div>
+    <div class="top"><span class="pill">${cur?`En cours · reste ${mins(Math.max(0,left))}`:free!=null&&free>0?`Temps libre · ${mins(free)} avant de partir`:"Prochaine étape"}</span>${SIM.on?`<span class="pill simtag">Simulation · données fictives</span>`:""}</div>
+    <div class="body">
+      <div class="eyebrow">${fmtT(focus.st,tz)} – ${fmtT(focus.en,tz)} · ${esc(TYPE_LABEL[focus.a.type]||"")}</div>
+      <h2>${esc(focus.a.title)}</h2><div class="small">${esc(focus.a.place||"")}</div>
+      ${cur&&nx?`<div class="nextline"><span class="eyebrow">Ensuite</span> <b>${esc(nx.a.title.slice(0,46))}</b> · ${fmtT(nx.st,tz)}${closed?` · <span style="color:#FFB3B3">fermé (simulation)</span>`:""}</div>`:""}
+      ${F.length?`<div class="kv">${F.map(k=>`<div class="k st-${k.st}"><div class="l">${k.l}</div><div class="v num">${k.v}</div><div class="s">${esc(k.s)}</div></div>`).join("")}</div>`:""}
+      <div class="lt-chips">${detail?`<span class="chip">${detail}</span>`:""}${tp&&tp.pk?`<span class="chip">🅿️ ${esc(tp.pk.name.slice(0,30))}</span>`:""}<span class="chip">${w.txt}${w.kind==="est"?" · estimation":w.kind==="sim"?" · fictive":""}</span>${fm?`<span class="chip est">📍 depuis ma position ≈ ${km(fm.km)} · ${mins(fm.min)} ${fm.walk?"à pied":"en voiture"} (estimation)</span>`:""}</div>
+      ${cur&&tp&&tp.hasTravel&&cur.en>tp.leaveRec?`<div class="xs warnline">Pour arriver à l'heure, partez avant la fin de l'étape en cours (${fmtT(tp.leaveRec,tz)}).</div>`:""}
+      ${isFlight?`<div class="notice info" style="margin-top:8px"><span class="ic">✈️</span><span><b>Vol : pas de navigation routière.</b> Suivez l'enregistrement, la sécurité et la porte indiquée au terminal.</span></div>`:""}
+      <div class="btnrow">${nt&&!isFlight?`<a class="btn lt-go" href="${nt.url}" target="_blank" rel="noopener" data-lt="go">${I("nav")} ${esc(nt.label)}</a><a class="btn ghost" href="${nt.alt}" target="_blank" rel="noopener" data-lt="go">Plans</a>`:isFlight?`<button class="btn" data-lt="fiche" data-id="${esc(nx.a.id)}">${I("ticket")} Détails du vol</button>`:""}<button class="btn ghost" data-lt="fiche" data-id="${esc(focus.a.id)}">Fiche</button><button class="btn ghost" data-lt="note" data-id="${esc(focus.a.id)}">${I("doc")} Note${S.notes[focus.a.id]?" •":""}</button></div>
+    </div></div>
+    <details class="xs faint lt-assume"><summary>Trajet prévu = durées du carnet (hors trafic et neige) · hypothèses de calcul</summary>${PLAN_ASSUMPTIONS_TXT}${fm?" L'estimation « depuis ma position » n'est pas un calcul d'itinéraire.":""}</details>`;}
 function ltActions(day){const target=day.cur||day.next||day.missed[0]||null;if(!target)return"";const id=target.a.id;
   return `<div class="lt-actions" data-for="${esc(id)}"><div class="xs muted" style="grid-column:1/-1">Actions pour : <b>${esc(target.a.title.slice(0,48))}</b></div>
     <button data-lt="done" data-id="${esc(id)}"><span class="ic">${I("check")}</span>Terminer</button>
@@ -3020,19 +3127,39 @@ function ltActions(day){const target=day.cur||day.next||day.missed[0]||null;if(!
     <button data-lt="expense"><span class="ic">${I("wallet")}</span>Dépense</button>
     <button data-lt="note" data-id="${esc(id)}"><span class="ic">${I("doc")}</span>Note${S.notes[id]?" •":""}</button>
     <button data-lt="more" class="more"><span class="ic">${I("list")}</span>Plus</button></div>`;}
-function ltList(day,now){const tz=ltZone(now).tz;return `<div class="card tight lt-list">${day.rows.map(r=>`<div class="lt-row ${r.k}" data-lt="fiche" data-id="${esc(r.a.id)}"><div class="t num">${fmtT(r.st,r.startTZ)}${r.startTZ!==tz?`<small>${TZ_OFF[r.startTZ]}</small>`:""}</div><div class="b"><b>${MOVE_TYPES.includes(r.a.type)?`<span class="typeic">${I(TYPE_ICON[r.a.type]||"pin")}</span> `:""}${esc(r.a.title)}</b><div class="xs muted">${esc((r.a.place||"").split(",")[0])} · ${mins(r.a.dur)}${S.notes[r.a.id]?" · 📝":""}</div></div>${ltStatusPill(r.k)||""}<button class="chk ${r.k==="done"?"on":""}" data-lt="toggle" data-id="${esc(r.a.id)}" aria-label="Réalisée">${r.k==="done"?I("check"):""}</button></div>`).join("")}</div>`;}
+function ltTimeline(day,now){const tz=ltZone(now).tz;const pct=day.total?Math.round(day.doneN/day.total*100):0;
+  let html=`<div class="card tight lt-tl"><div class="row between small"><b>Étapes du jour</b><span class="num">${day.doneN}/${day.total} réalisées${day.skipN?` · ${day.skipN} ignorée${day.skipN>1?"s":""}`:""} · ${pct} %</span></div><div class="progress good"><i style="width:${pct}%"></i></div><div class="ltl">`;
+  day.rows.forEach((r,i)=>{const id=r.a.id;
+    if(i>0){const legs=legsInto(day.acts,r.i,day.n).filter(l=>l.mode!=="plane");
+      if(legs.length){const l=legs[0];const kmv=legs.reduce((s,x)=>s+(+x.km||0),0),mn=legs.reduce((s,x)=>s+(+x.min||0),0);let extra="",st="off";
+        if(day.next&&r.a.id===day.next.a.id){const tp=travelPlan(day,r,now);st=tp.status;extra=` · départ ${fmtT(tp.leaveEff,tz)} · ${marginTxt(tp.margin)}`;}else if(r.k==="upcoming")st="info";
+        html+=`<div class="tl-leg st-${st}"><span>${MODE[l.mode]?.ic||""} ${MODE[l.mode]?.l||l.mode} · ${km(kmv)} · ${mins(mn)}${legs.some(x=>x.src==="est")?" <i>est.</i>":""}${extra}</span></div>`;}
+      else if(r.a.transport==="plane")html+=`<div class="tl-leg st-info"><span>✈️ vol</span></div>`;
+      else html+=`<div class="tl-leg st-off"><span>sur place</span></div>`;}
+    const k=r.k;const isNext=!!(day.next&&day.next.a.id===id);const col=k==="done"||k==="skip"?"off":k==="current"?"info":k==="closed"?"late":k==="missed"?"tight":isNext?"info":"off";
+    const nt=navTarget(r,day);const cost=r.a.price?money(r.a.price)+(r.a.est?" <i>est.</i>":""):"";const pk=parkingFor(r.a);
+    html+=`<div class="tl-item k-${k} ${isNext?"next":""}" style="--st:${ST_COL[col]};--dc:${dayColor(day.n)}"><div class="tl-time num"><b>${fmtT(r.st,r.startTZ)}</b><span>${fmtT(r.en,r.endTZ)}</span><small>${mins(r.a.dur)}</small>${r.startTZ!==tz?`<small>${TZ_OFF[r.startTZ]}</small>`:""}</div><div class="tl-node"><i>${k==="done"?I("check"):k==="current"?"●":k==="closed"?"✕":""}</i></div>
+      <div class="tl-card" data-lt="fiche" data-id="${esc(id)}"><div class="tl-thumb"><div class="ill">${I(TYPE_ICON[r.a.type]||"pin")}</div>${MOVE_TYPES.includes(r.a.type)?"":photoImg(r.a.photo,r.a.title)}</div>
+        <div class="tl-body"><b>${esc(r.a.title)}</b><div class="xs muted">${esc((r.a.place||"").split(",")[0])}${cost?" · "+cost:""}</div><div class="tl-meta">${ltStatusPill(k)}${isNext&&k==="upcoming"?`<span class="pill st-todo">à suivre</span>`:""}${S.notes[id]?`<span class="pill st-todo">📝 note</span>`:""}${pk&&!MOVE_TYPES.includes(r.a.type)?`<span class="pill st-todo">🅿️</span>`:""}${r.a.transport==="plane"?`<span class="pill st-todo">✈️ ${(r.a.title.match(/AT\d{3}/)||[""])[0]}</span>`:""}</div></div>
+        <div class="tl-act"><button class="chk ${k==="done"?"on":""}" data-lt="toggle" data-id="${esc(id)}" aria-label="Réalisée">${k==="done"?I("check"):""}</button>${nt&&nt.kind!=="flight"&&k!=="done"&&k!=="skip"?`<a class="navbtn" href="${nt.url}" target="_blank" rel="noopener" data-lt="go" aria-label="Naviguer">${I("nav")}</a>`:""}</div></div></div>`;});
+  html+=`</div></div>`;return html;}
 function ltSyncCard(){const on=navigator.onLine;let s="";if(typeof syncState==="function"&&syncConfigured()){const st=syncState();const[ic,label]=SYNC_STATES[st];const pend=pendingPaths().length;s=`${ic} ${label} · dernière réussie ${agoText(SY.lastOk)}${pend?` · <b>${pend}</b> en attente`:""}`;}else s="Synchronisation non configurée";
   return `<div class="card tight lt-sync"><div class="row between"><span class="small">${on?"🟢 En ligne":"⚪ Hors ligne"} · ${s}</span>${syncConfigured()?`<button class="btn sm ghost" data-lt="sync" ${on?"":"disabled"}>Synchroniser</button>`:""}</div>${on?"":`<div class="xs muted" style="margin-top:6px">Sans réseau : programme, coordonnées, schémas et vos saisies restent disponibles ; météo, fond de carte et itinéraires en ligne ne sont pas actualisés. L'envoi reprend automatiquement au retour du réseau, application ouverte.</div>`}</div>`;}
-function ltMapCard(day){const open=!!S.ui.ltMap;return `<div class="card tight"><div class="row between"><h3 style="margin:0;font-size:15px">Carte du jour</h3><button class="btn sm ghost" data-lt="map">${open?"Replier":"Afficher"}</button></div>${open?`<div class="map minimap" id="ltMapBox" style="margin-top:8px"><div id="ltMap" style="height:100%"></div><div class="notiles-banner">Fond de carte indisponible hors ligne · tracés et étapes affichés</div></div><div class="btnrow" style="margin-top:8px"><a class="btn sm outline" href="${dayRouteUrl(day.acts,day.n)}" target="_blank" rel="noopener">${I("nav")} Itinéraire du jour (voiture)</a><a class="btn sm ghost" href="#map" data-ltmapgo="${day.n}">${I("map")} Grande carte</a></div>`:""}</div>`;}
-function ltStats(day){const b=dayBudget(day.n);const pct=day.total?Math.round(day.doneN/day.total*100):0;return `<div class="card tight"><div class="row between small"><span>${day.doneN}/${day.total} réalisées${day.skipN?` · ${day.skipN} ignorée${day.skipN>1?"s":""}`:""}</span><b class="num">${pct} %</b></div><div class="progress good" style="margin:6px 0 10px"><i style="width:${pct}%"></i></div>
-  <div class="grid3"><div class="stat"><div class="v num">${money(b.planned)}</div><div class="l">Prévu</div></div><div class="stat"><div class="v num">${money(b.spent)}</div><div class="l">Dépensé</div></div><div class="stat" style="${b.left<0?"outline:2px solid var(--crit)":""}"><div class="v num">${money(b.left)}</div><div class="l">Restant</div></div></div><div class="xs faint" style="margin-top:6px">Prévu = prix des étapes du jour (carnet, « est. » inclus) · dépensé = vos saisies datées de ce jour.</div></div>`;}
+function ltMapCard(day){const open=S.ui.ltMap!==false;return `<div class="card tight lt-map"><div class="row between"><h3 style="margin:0;font-size:15px">Trajet du jour</h3><div class="row" style="gap:6px"><button class="btn sm ghost" data-lt="map">${open?"Replier":"Afficher"}</button><a class="btn sm outline" href="#map" data-ltmapgo="${day.n}">${I("expand")} Agrandir</a></div></div>${open?`<div class="map minimap sm" id="ltMapBox"><div id="ltMap" style="height:100%"></div><div class="notiles-banner">Fond de carte indisponible hors ligne · tracés et étapes affichés</div></div><div class="xs faint" style="margin-top:6px">Tracés du carnet (routes réelles) · jamais une information de trafic en direct · <a href="${dayRouteUrl(day.acts,day.n)}" target="_blank" rel="noopener">itinéraire complet du jour</a></div>`:""}</div>`;}
+function ltStats(day){const b=dayBudget(day.n);return `<div class="card tight lt-budget"><div class="row between small"><b>Budget du jour</b><span class="xs muted">prévu · dépensé · restant</span></div><div class="grid3" style="margin-top:6px"><div class="stat"><div class="v num">${money(b.planned)}</div><div class="l">Prévu</div></div><div class="stat"><div class="v num">${money(b.spent)}</div><div class="l">Dépensé</div></div><div class="stat" style="${b.left<0?"outline:2px solid var(--crit)":""}"><div class="v num">${money(b.left)}</div><div class="l">Restant</div></div></div><div class="xs faint" style="margin-top:6px">Prévu = prix des étapes du jour (carnet, « est. » inclus) · dépensé = vos saisies datées de ce jour.</div></div>`;}
+/* ---- panneau de simulation (visible uniquement en simulation) ---- */
+function simPanel(){if(!SIM.on)return"";const tz=ltZone(ltNow()).tz;const wxL={snow:"❄️ Neige",rain:"🌧️ Pluie",fog:"🌫️ Brouillard",wind:"💨 Vent"};const nc=Object.keys(SIM.closed).length;
+  return `<div class="card tight simpanel"><div class="row between"><b class="xs">🎛 SIMULATION J${SIM.dayN} · données fictives, rien n'est enregistré</b></div>
+  <div class="simrow"><button data-sim="t:-60">−60</button><button data-sim="t:-30">−30</button><button data-sim="t:-15">−15</button><span class="num" id="simNow">${fmtT(ltNow(),tz)}</span><button data-sim="t:15">+15</button><button data-sim="t:30">+30</button><button data-sim="t:60">+60</button></div>
+  <div class="simrow wrap"><button data-sim="next" title="Étape suivante">⏭ Suivante</button><button data-sim="delay" class="${SIM.delay?"on":""}" title="Simuler un retard">⏱ ${SIM.delay?"+"+SIM.delay+" min":"Retard"}</button><button data-sim="close" class="${nc?"on":""}" title="Simuler une fermeture">🚫 ${nc?nc+" fermée"+(nc>1?"s":""):"Fermeture"}</button><button data-sim="wx" class="${SIM.weather?"on":""}" title="Météo défavorable">${SIM.weather?wxL[SIM.weather]:"🌤 Météo"}</button><button data-sim="pick" title="Jour / heure">📅 J/h</button><button data-sim="reset" title="Réinitialiser">↺</button></div></div>`;}
 RENDER.today=function(){ltInit();const root=$("#pg-today");if(!root)return;const now=ltNow();const ph=tripPhase(now);let n=SIM.on?SIM.dayN:ltDayN(now);
   if(!n){root.innerHTML=`<div class="card"><h3>${ph==="before"?"Le voyage n'a pas commencé":"Le voyage est terminé"}</h3><p class="small muted">« Ma journée » s'active automatiquement du ${fmtDate(TRIP.start,{day:"numeric",month:"long"})} au ${fmtDate(TRIP.end,{day:"numeric",month:"long"})}, selon l'heure locale de chaque étape. Vous pouvez la découvrir dès maintenant avec une simulation.</p><div class="btnrow"><button class="btn" data-lt="simulate">${I("sparkle")} Simuler une journée</button><a class="btn ghost" href="#home">Accueil</a></div></div>`;bindToday(root,null);return;}
   const day=ltDay(n,now);const ttl=$("#ltTtl");if(ttl)ttl.textContent=`Ma journée · J${n}`;
-  root.innerHTML=ltHeader(day,now)+ltMain(day,now)+ltActions(day)+ltStats(day)+ltMapCard(day)+ltSyncCard()+`<div class="sec"><h2 style="font-size:16px">Étapes du jour</h2><a href="#program" data-ltday="${n}">Programme</a></div>`+ltList(day,now)+`<p class="xs faint" style="text-align:center">Heures affichées dans le fuseau de chaque étape · recalcul à chaque ouverture et toutes les 30 s.${SIM.on?" · <b>Simulation</b> : rien n'est enregistré.":""}</p>`;
-  bindToday(root,day);if(S.ui.ltMap)setTimeout(()=>{try{buildMap("ltMap",{days:[n],compact:true,showParkings:true});}catch(e){}},60);
-  clearInterval(LT.timer);LT.timer=setInterval(()=>{if(location.hash!=="#today"){clearInterval(LT.timer);return;}const c=$("#ltClock");const z=ltZone(ltNow());if(c)c.textContent=fmtT(ltNow(),z.tz);if(Date.now()-LT.lastRender>5*60e3||boundaryCrossed(day))RENDER.today();},30000);LT.lastRender=Date.now();
-  if(!WX||Date.now()-WX.t>3*3600e3)fetchWeather().then(w=>{if(w&&location.hash==="#today")RENDER.today();});};
+  const extra=(typeof planRowHTML==="function")?planRowHTML(day,now):"";
+  root.innerHTML=ltHeader(day,now)+simPanel()+ltHero(day,now)+ltActions(day)+extra+ltMapCard(day)+ltTimeline(day,now)+ltStats(day)+ltSyncCard()+`<p class="xs faint" style="text-align:center">Heures affichées dans le fuseau de chaque étape · recalcul à chaque ouverture et toutes les 30 s.${SIM.on?" · <b>Simulation</b> : rien n'est enregistré.":""}</p>`;
+  bindToday(root,day);if(S.ui.ltMap!==false)setTimeout(()=>{try{const el=$("#ltMap");if(!el||el._leaflet_id)return;buildMap("ltMap",{days:[n],compact:true,showParkings:true});}catch(e){}},60);
+  clearInterval(LT.timer);LT.timer=setInterval(()=>{if(location.hash!=="#today"){clearInterval(LT.timer);return;}const c=$("#ltClock");const z=ltZone(ltNow());if(c)c.textContent=fmtT(ltNow(),z.tz);const sn=$("#simNow");if(sn)sn.textContent=fmtT(ltNow(),z.tz);if(Date.now()-LT.lastRender>5*60e3||boundaryCrossed(day))RENDER.today();},30000);LT.lastRender=Date.now();
+  if(!SIM.on&&(!WX||Date.now()-WX.t>3*3600e3))fetchWeather().then(w=>{if(w&&location.hash==="#today")RENDER.today();});};
 function boundaryCrossed(day){const now=ltNow();const d2=ltDay(day.n,now);return (d2.cur?.a.id||null)!==(day.cur?.a.id||null)||(d2.next?.a.id||null)!==(day.next?.a.id||null);}
 /* ---------- interactions ---------- */
 function ltToast(msg,undo){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button id="toastUndo">Annuler</button>`:""}`;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),undo?6500:2200);const b=$("#toastUndo");if(b)b.onclick=()=>{t.classList.remove("show");undo();};}
@@ -3040,7 +3167,8 @@ function setDone(id,val){const was={done:!!S.done[id],skip:isSkipped(id)};if(val
 function setSkip(id){const was={done:!!S.done[id],skip:isSkipped(id)};skipMap()[id]=true;delete S.done[id];save();return()=>{delete skipMap()[id];if(was.done)S.done[id]=true;save();rerenderAll();};}
 function rerenderAll(){if(location.hash==="#today")RENDER.today();else if(location.hash==="#program")RENDER.program();else if(location.hash==="#home")RENDER.home();}
 function bindToday(root,day){root.onclick=async e=>{const t=e.target;const b=t.closest("[data-lt]");const dg=t.closest("[data-ltday],[data-ltmapgo]");if(dg){if(dg.dataset.ltday){S.ui.day=+dg.dataset.ltday;}if(dg.dataset.ltmapgo){S.ui.mapSel=String(dg.dataset.ltmapgo);}save();return;}
-  if(!b)return;const k=b.dataset.lt,id=b.dataset.id;const a=id?getAct(id):null;
+  const sb=t.closest("[data-sim]");if(sb)return simAction(sb.dataset.sim,day);
+  if(!b)return;const k=b.dataset.lt,id=b.dataset.id;const a=id?getAct(id):null;if(k==="go")return;
   if(k==="simulate")return openSimSheet();
   if(k==="loc"){const p=await ltLocate();RENDER.today();return;}
   if(k==="fiche"){if(t.closest(".chk"))return;return openPlaceSheet(id);}
@@ -3108,18 +3236,35 @@ function openPhotoSheet(day,actId){if(SIM.on){toast("Simulation : ajout de photo
     <div class="btnrow"><button class="btn" id="phOk" disabled>Enregistrer sur l'appareil</button><button class="btn ghost" id="cancelSheet">Annuler</button></div></div>`);
   $("#cancelSheet").onclick=closeSheet;let img=null;$("#phFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{img=await shrinkImage(f);$("#phInfo").textContent=`${img.w}×${img.h} px · ≈ ${fmtSize?fmtSize(Math.round(img.dataUrl.length*0.75)):Math.round(img.dataUrl.length*0.75/1024)+" ko"} après réduction`;$("#phOk").disabled=false;}catch(err){$("#phInfo").textContent="Image illisible.";}};
   $("#phOk").onclick=async()=>{if(!img)return;const act=$("#phAct").value;try{await mediaPut({id:"p"+uid(),act,caption:$("#phCap").value.trim(),at:new Date().toISOString(),data:img.dataUrl,w:img.w,h:img.h});closeSheet();toast("Photo enregistrée sur cet appareil (non synchronisée)");if(actId)openNoteSheet(actId);}catch(e){toast("Espace insuffisant ou stockage refusé : photo non enregistrée");}};}
-/* ---- simulation : état cloné, aucune écriture (localStorage, coffre, budget réel) ---- */
-function openSimSheet(){ltInit();const z=(n)=>actTZ(dayActs(n)[0]||{});openSheet(`<h2>Simuler une journée</h2><p class="small muted">Choisissez le jour et l'heure : l'écran « Ma journée » se comporte comme à cet instant, l'horloge avance normalement. <b>Toutes les modifications faites en simulation sont jetées</b> : rien n'est écrit dans le coffre, le budget réel ou vos données.</p>
-  <div class="form"><div><label for="simDay">Jour</label><select id="simDay">${DAYS.map(d=>`<option value="${d.n}" ${d.n===3?"selected":""}>J${d.n} · ${esc(fmtDate(d.date,{weekday:"long",day:"numeric"}))} · ${esc(d.title.slice(0,40))}</option>`).join("")}</select></div><div><label for="simTime">Heure locale de la première étape du jour</label><input id="simTime" type="time" value="08:15"></div><div class="xs muted" id="simTz">${esc(TZ_LABEL[z(3)])}</div>
-  <div class="btnrow"><button class="btn" id="simGo">Démarrer la simulation</button><button class="btn ghost" id="cancelSheet">Annuler</button></div></div>`);
-  $("#cancelSheet").onclick=closeSheet;$("#simDay").onchange=()=>{$("#simTz").textContent=TZ_LABEL[z(+$("#simDay").value)];};
-  $("#simGo").onclick=()=>{const n=+$("#simDay").value;const t=$("#simTime").value||"08:15";closeSheet();startSim(n,t);};}
-function startSim(n,hhmm){if(SIM.on)quitSim(true);SIM.real=S;SIM.realJSON=JSON.stringify(S);S=JSON.parse(SIM.realJSON);SIM.on=true;SIM.dayN=n;const tz=actTZ(dayActs(n)[0]||{});SIM.base=zoned(DAYS[n-1].date,hhmm,tz).getTime();SIM.t0=Date.now();
+/* ---- simulation : état cloné, aucune écriture (localStorage, coffre, budget réel) ; horloge de l'appareil intacte ---- */
+function openSimSheet(){ltInit();const z=(n)=>actTZ(dayActs(n)[0]||{});const cur=SIM.on?SIM.dayN:3;openSheet(`<h2>Simuler une journée</h2><p class="small muted">L'écran « Ma journée » se comporte comme à l'instant choisi ; l'horloge de la simulation avance normalement, celle de l'appareil n'est pas touchée. <b>Toutes les modifications faites en simulation sont jetées</b> : rien n'est écrit dans le coffre, le budget réel ou vos données.</p>
+  <div class="form"><div><label>Jour</label><div class="segmented wrap" id="simDays">${DAYS.map(d=>`<button data-d="${d.n}" class="${d.n===cur?"on":""}" title="${esc(d.title)}">J${d.n}</button>`).join("")}</div><div class="xs muted" id="simDayTxt"></div></div>
+  <div><label for="simTime">Heure locale (fuseau de la première étape du jour)</label><input id="simTime" type="time" value="${SIM.hhmm||"08:15"}"><div class="segmented" style="margin-top:6px" id="simQuick"><button data-q="08:15">08:15</button><button data-q="09:30">09:30</button><button data-q="12:00">12:00</button><button data-q="15:30">15:30</button><button data-q="19:00">19:00</button></div><div class="xs muted" id="simTz"></div></div>
+  <div class="btnrow"><button class="btn" id="simGo">${SIM.on?"Relancer la simulation":"Démarrer la simulation"}</button><button class="btn ghost" id="cancelSheet">Annuler</button></div></div>`);
+  let n=cur;const upd=()=>{const d=DAYS[n-1];$("#simDayTxt").textContent=`${fmtDate(d.date,{weekday:"long",day:"numeric",month:"long"})} · ${d.title}`;$("#simTz").textContent=TZ_LABEL[z(n)];};upd();
+  $("#simDays").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;n=+b.dataset.d;$$("#simDays button").forEach(x=>x.classList.toggle("on",x===b));upd();};
+  $("#simQuick").onclick=e=>{const b=e.target.closest("[data-q]");if(b)$("#simTime").value=b.dataset.q;};
+  $("#cancelSheet").onclick=closeSheet;$("#simGo").onclick=()=>{const t=$("#simTime").value||"08:15";closeSheet();startSim(n,t);};}
+function startSim(n,hhmm){if(SIM.on)quitSim(true);SIM.real=S;SIM.realJSON=JSON.stringify(S);S=JSON.parse(SIM.realJSON);SIM.on=true;SIM.dayN=n;SIM.hhmm=hhmm;SIM.delay=0;SIM.closed={};SIM.weather=null;const tz=actTZ(dayActs(n)[0]||{});SIM.base=zoned(DAYS[n-1].date,hhmm,tz).getTime();SIM.t0=Date.now();
   let bar=$("#simBar");if(!bar){bar=document.createElement("div");bar.id="simBar";bar.className="simbar";document.body.appendChild(bar);}
-  bar.innerHTML=`<span>🎛 Simulation · J${n} · <b class="num" id="simClock">${fmtT(ltNow(),tz)}</b> · ${esc(tz===TZ_TR?tzCity(tz):"UTC"+HOME_OFF.replace(/:00$/,""))}</span><button id="simQuit">Quitter</button>`;document.documentElement.classList.add("sim");$("#simQuit").onclick=()=>quitSim();
+  const paint=()=>{const z=ltZone(ltNow());bar.innerHTML=`<span>🎛 Simulation · J${SIM.dayN} · <b class="num" id="simClock">${fmtT(ltNow(),z.tz)}</b> · ${esc(z.tz===TZ_TR?tzCity(z.tz):"UTC"+HOME_OFF.replace(/:00$/,""))}${SIM.delay?` · retard +${SIM.delay}`:""}${SIM.weather?" · météo fictive":""}</span><button id="simQuit">Quitter</button>`;$("#simQuit").onclick=()=>quitSim();};paint();SIM.paint=paint;document.documentElement.classList.add("sim");
   clearInterval(SIM.timer);SIM.timer=setInterval(()=>{const c=$("#simClock");if(c)c.textContent=fmtT(ltNow(),ltZone(ltNow()).tz);},15000);
-  go("today");toast(`Simulation J${n} · ${hhmm} — rien n'est enregistré`);}
-function quitSim(silent){if(!SIM.on)return;S=SIM.real;SIM.on=false;SIM.real=null;clearInterval(SIM.timer);const bar=$("#simBar");if(bar)bar.remove();document.documentElement.classList.remove("sim");if(!silent){route();toast("Simulation terminée : état réel inchangé");}}
+  go("today");if(location.hash==="#today")RENDER.today();toast(`Simulation J${n} · ${hhmm} — données fictives, rien n'est enregistré`);}
+function quitSim(silent){if(!SIM.on)return;S=SIM.real;SIM.on=false;SIM.real=null;SIM.delay=0;SIM.closed={};SIM.weather=null;clearInterval(SIM.timer);const bar=$("#simBar");if(bar)bar.remove();document.documentElement.classList.remove("sim");if(!silent){route();toast("Simulation terminée : état réel inchangé");}}
+function simShift(m){SIM.base+=m*60000;if(SIM.paint)SIM.paint();RENDER.today();}
+function simAction(code,day){if(!SIM.on)return;
+  if(code.startsWith("t:"))return simShift(+code.slice(2));
+  if(code==="next"){const now=ltNow();const d=day||ltDay(SIM.dayN,now);const r=d.rows.find(x=>x.st>now&&x.k!=="done"&&x.k!=="skip")||null;if(!r){toast("Plus d'étape après cet instant");return;}SIM.base+=(r.st-now)+1000;if(SIM.paint)SIM.paint();RENDER.today();toast(`Avance à ${fmtT(r.st,ltZone(r.st).tz)} · ${r.a.title.slice(0,30)}`);return;}
+  if(code==="delay"){const seq=[0,15,30,60,90];SIM.delay=seq[(seq.indexOf(SIM.delay)+1)%seq.length];if(SIM.paint)SIM.paint();RENDER.today();toast(SIM.delay?`Retard simulé : vous ne pouvez pas partir avant ${SIM.delay} min`:"Retard simulé annulé");return;}
+  if(code==="wx"){const seq=[null,"snow","rain","fog","wind"];SIM.weather=seq[(seq.indexOf(SIM.weather)+1)%seq.length];if(SIM.paint)SIM.paint();RENDER.today();return;}
+  if(code==="close")return openSimClosures(day);
+  if(code==="reset"){const n=SIM.dayN,h=SIM.hhmm;startSim(n,h);toast("Simulation réinitialisée (état réel recopié, retard / fermetures / météo effacés)");return;}
+  if(code==="pick")return openSimSheet();
+  if(code==="quit")return quitSim();}
+function openSimClosures(day){const d=day||ltDay(SIM.dayN,ltNow());openSheet(`<h2>Simuler une fermeture</h2><p class="small muted">Marquez une étape comme fermée <b>dans la simulation seulement</b> (aucune information réelle n'est inventée : c'est une hypothèse de test). L'étape est exclue de « prochaine étape » et signalée en rouge.</p><div class="list" id="simCl">${d.rows.filter(r=>r.k!=="done"&&r.k!=="skip").map(r=>`<label class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="small">${fmtT(r.st,r.startTZ)} · ${esc(r.a.title.slice(0,40))}</span><input type="checkbox" data-cl="${esc(r.a.id)}" ${SIM.closed[r.a.id]?"checked":""}></label>`).join("")}</div><div class="btnrow" style="margin-top:10px"><button class="btn" id="simClOk">Appliquer</button><button class="btn ghost" id="cancelSheet">Annuler</button></div>`);
+  $("#cancelSheet").onclick=closeSheet;$("#simClOk").onclick=()=>{SIM.closed={};$$("#simCl input:checked").forEach(i=>SIM.closed[i.dataset.cl]=true);closeSheet();if(SIM.paint)SIM.paint();RENDER.today();};}
+/* effets visuels réduits (préférence locale de l'appareil) */
+function applyFx(){document.documentElement.classList.toggle("nofx",!!(S&&S.ui&&S.ui.fx===false));}
 /* garde-fous : en simulation, aucune écriture ni synchronisation */
 const _save_p04=save;save=function(){if(SIM.on)return;_save_p04();};
 if(typeof syncTrack==="function"){const _st_p04=syncTrack;syncTrack=function(f){if(SIM.on)return 0;return _st_p04(f);};}
@@ -3134,7 +3279,7 @@ function liveCardHTML(){ltInit();const now=ltNow();const ph=tripPhase(now);
 const _home_p04=RENDER.home;RENDER.home=async function(){await _home_p04();const root=$("#pg-home");if(!root||root.querySelector(".lt-home"))return;const hero=root.querySelector(".hero");if(hero)hero.insertAdjacentHTML("afterend",liveCardHTML());
   const prev=root.onclick;root.onclick=e=>{const s=e.target.closest("[data-ltsim]");if(s){e.preventDefault();openSimSheet();return;}if(prev)prev(e);};};
 /* ouverture par défaut pendant le séjour (une fois par session, retour à l'accueil classique toujours possible) */
-const _boot_p04=boot;boot=function(h){_boot_p04(h);if(!PACK||!S)return;try{if(tripPhase()==="during"&&S.ui.liveDefault!==false&&!sessionStorage.getItem("tr2027_lt_seen")&&(!location.hash||location.hash==="#home")){sessionStorage.setItem("tr2027_lt_seen","1");go("today");}}catch(e){}};
+const _boot_p04=boot;boot=function(h){_boot_p04(h);if(!PACK||!S)return;try{applyFx();}catch(e){}try{if(tripPhase()==="during"&&S.ui.liveDefault!==false&&!sessionStorage.getItem("tr2027_lt_seen")&&(!location.hash||location.hash==="#home")){sessionStorage.setItem("tr2027_lt_seen","1");go("today");}}catch(e){}};
 /* notification « Ma journée » pendant le séjour */
 if(typeof buildNotifs==="function"){const _bn_p04=buildNotifs;buildNotifs=function(){const out=_bn_p04();try{const now=ltNow();if(tripPhase(now)==="during"){const n=ltDayN(now);if(n){const day=ltDay(n,now);if(day.missed.length)out.unshift({id:"lt-missed-"+n+"-"+day.missed.length,g:"confirm",ic:"clock",t:`${day.missed.length} étape${day.missed.length>1?"s":""} de J${n} non pointée${day.missed.length>1?"s":""}`,s:day.missed.map(r=>r.a.title.slice(0,30)).join(" · "),href:"#today"});}}}catch(e){}return out;};}
 </script>
