@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="b202701011428">
+<meta name="build" content="b202701011517">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Türkiye 2027</title>
 <meta name="claude:search" content="Carnet de voyage interactif et privé : programme jour par jour, cartes, météo, budget, checklists, guide gastronomique, module ski et assistant pratique, hors ligne, sur iPhone. Les données du voyage sont importées localement.">
@@ -19,6 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" crossorigin="">
 <style>
 :root{
   /* Palette : nuit alpine, glace, neige, cuivre turc. Layout : une colonne mobile (max 560px), barre d'onglets fixe en bas. */
@@ -367,6 +369,42 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:10px 0}
 .quick .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--surface-2)}
 claude-share{display:inline-block}
 @media (min-width:600px){.daysum .stat .v{font-size:17px}.daysum .stat .l{font-size:10.5px}}
+/* ---- Package 01 : cartographie & navigation ---- */
+.tr-ctl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tr-ctl button{width:36px;height:36px;border-radius:10px;background:var(--surface);box-shadow:var(--shadow);font-size:17px;display:grid;place-items:center;color:var(--text);border:1px solid var(--line)}
+.tr-ctl button.busy{opacity:.5}
+.tr-ctl .compass i{display:block;font-style:normal;color:#ec4647;transition:transform .2s;font-size:16px;line-height:1}
+.map.map-full{position:fixed;inset:0;z-index:70;height:100vh;height:100dvh;border-radius:0}
+body.noscroll{overflow:hidden}
+.map .notiles-banner{display:none;position:absolute;left:8px;right:8px;top:8px;z-index:450;background:var(--surface);color:var(--text);font-size:12px;font-weight:600;padding:8px 10px;border-radius:10px;box-shadow:var(--shadow);text-align:center}
+.map.notiles .notiles-banner{display:block}
+.map.notiles .leaflet-container{background-color:var(--surface-2);background-image:repeating-linear-gradient(0deg,transparent 0 39px,var(--line) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,var(--line) 39px 40px)}
+.cl{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;font-weight:800;font-size:13px;font-family:var(--display)}
+.mk.pk{border-radius:7px;transform:none;background:#13223A} .mk.pk>span{transform:none}
+.mk.car{border-radius:50%;transform:none;background:#13223A} .mk.car>span{transform:none;font-size:14px}
+.mk.done{background:#008a17!important;opacity:.85}
+.me{width:18px;height:18px;border-radius:50%;background:#257de0;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,125,224,.25)}
+.leaflet-tooltip.segtip{font-family:var(--body);font-size:12px;border-radius:10px;padding:6px 9px;box-shadow:var(--shadow);border:0}
+.segtip b{display:block;font-size:12.5px}
+.navpanel .navgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.navgrid button,.navgrid a{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:14px;background:var(--surface-2);font-size:13px;font-weight:700;color:var(--text);text-align:left;text-decoration:none;min-height:54px;line-height:1.15}
+.navgrid button:disabled{opacity:.45}
+.navgrid button.on{background:var(--navy);color:#fff}
+.navgrid span{display:flex;flex-direction:column} .navgrid small{font-weight:600;color:var(--muted);font-size:11px;margin-top:2px} .navgrid button.on small{color:#cfe0ff}
+.legend.inter span{cursor:pointer;padding:4px 8px;border-radius:999px;background:var(--surface-2)} .legend.inter span.off{opacity:.4;text-decoration:line-through}
+.okgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px;font-size:13px;font-weight:600} .okgrid span{display:flex;flex-direction:column} .okgrid small{font-weight:500;color:var(--muted);font-size:11px}
+details.daymap{margin-top:10px;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:0 14px 12px}
+details.daymap summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;font-weight:800;font-family:var(--display)} details.daymap summary::-webkit-details-marker{display:none}
+details.daymap summary::after{content:"▾";color:var(--muted)} details.daymap[open] summary::after{content:"▴"}
+details.daymap .map{height:260px}
+.fiche .fph{position:relative;height:170px;border-radius:16px;overflow:hidden;background:var(--surface-2);margin-bottom:10px} .fiche .fph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s} .fiche .fph img.on{opacity:1}
+.fiche .fph .ill{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)} .fiche .fph .ill svg{width:48px;height:48px}
+.fiche .num-badge{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--display);z-index:2}
+.fiche .fph .pill{position:absolute;right:10px;top:10px;z-index:2}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} .fgrid div{background:var(--surface-2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px} .fgrid b{font-size:13.5px} .fgrid span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.btn.good{background:var(--good);color:#fff}
+.act.flash{outline:3px solid var(--accent);outline-offset:3px;border-radius:18px}
+.schema .tm{font-size:10px;fill:var(--text);font-weight:700}
 </style>
 </head>
 <body>
@@ -443,6 +481,8 @@ claude-share{display:inline-block}
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" crossorigin=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-polylinedecorator/1.6.0/leaflet.polylineDecorator.min.js" crossorigin=""></script>
 <script>
 /* ===================== DONNÉES DU VOYAGE (chargées depuis un carnet privé) =====================
    L'application publique ne contient aucune donnée de voyage. Le carnet (fichier JSON privé,
@@ -564,7 +604,6 @@ function dayActs(n){
 }
 function allActs(){return DAYS.flatMap(d=>dayActs(d.n));}
 function actDate(a){const d=DAYS[a.day-1].date;const tz=(a.coords&&a.coords[1]<0)?"+01:00":"+03:00";return new Date(`${d}T${a.start||"00:00"}:00${tz}`);}
-function daySummary(n){const acts=dayActs(n);return{dist:acts.reduce((s,a)=>s+(a.transport==="plane"?0:(+a.dist||0)),0),budget:acts.reduce((s,a)=>s+(+a.price||0),0),drive:acts.filter(a=>a.transport==="car").reduce((s,a)=>s+(+a.travel||0),0),walk:acts.filter(a=>a.transport==="walk").reduce((s,a)=>s+(+a.travel||0),0),count:acts.length,done:acts.filter(a=>S.done[a.id]).length};}
 
 /* ===================== ROUTAGE ===================== */
 const VIEWS=["home","program","map","budget","more","bookings","checklists","food","ski","assistant","settings","sources"];
@@ -704,7 +743,7 @@ RENDER.program=function(){
   const root=$("#pg-program");const n=S.ui.day||1;const d=DAYS[n-1];const acts=dayActs(n);const sm=daySummary(n);
   const tabs=`<div class="daytabs">${DAYS.map(x=>`<button class="daytab ${x.n===n?"on":""}" style="--dc:${dayColor(x.n)}" data-day="${x.n}"><b>J${x.n}</b><span>${fmtDate(x.date,{weekday:"short",day:"numeric"})}</span></button>`).join("")}</div>`;
   const head=`<div class="dayhead" style="--dc:${dayColor(n)}"><div class="art">${photoImg(d.photo,d.title)}</div><div class="shade"></div><div class="inner"><div class="xs" style="opacity:.85;font-weight:700;letter-spacing:.08em;text-transform:uppercase">${esc(d.label)} · Jour ${n}/7</div><h2>${esc(d.title)}</h2><div class="small" style="opacity:.9">${esc(d.sub)}</div></div></div>`;
-  const sum=`<div class="daysum"><div class="stat"><div class="v num">${km(sm.dist)}</div><div class="l">Distance</div></div><div class="stat"><div class="v num">${money(sm.budget)}</div><div class="l">Budget est.</div></div><div class="stat"><div class="v num">${mins(sm.drive)}</div><div class="l">Conduite</div></div><div class="stat"><div class="v num">${mins(sm.walk)}</div><div class="l">Marche</div></div><div class="stat"><div class="v num">${sm.done}/${sm.count}</div><div class="l">Activités</div></div></div>`;
+  const sum=`<div class="daysum"><div class="stat"><div class="v num">${km(sm.dist)}</div><div class="l">Distance</div></div><div class="stat"><div class="v num">${money(sm.budget)}</div><div class="l">Budget est.</div></div><div class="stat"><div class="v num">${mins(sm.drive)}</div><div class="l">Conduite</div></div><div class="stat"><div class="v num">${mins(sm.walk)}</div><div class="l">Marche${sm.stroll?" <span class='tag-est'>est.</span>":""}</div></div><div class="stat"><div class="v num">${sm.done}/${sm.count}</div><div class="l">Activités</div></div></div>`;
   const tl=`<div class="tl">${acts.map((a,i)=>actCard(a,i,n,acts)).join("")}</div>
   <div class="btnrow addact"><button class="btn ghost" id="addHere">＋ Ajouter une activité</button><a class="btn outline" href="${dayRouteUrl(acts)}" target="_blank" rel="noopener">${ICONS.nav} Itinéraire du jour</a></div>`;
   root.innerHTML=tabs+head+sum+`<div class="row between"><h2 style="font-size:18px">Timeline</h2><a href="#map" class="small" style="font-weight:700" id="seeMap">Voir sur la carte</a></div>`+tl+`<div class="sec"><h2 style="font-size:16px">Schéma des déplacements</h2></div>`+schema(acts,n);
@@ -724,7 +763,7 @@ RENDER.program=function(){
 const OPEN=new Set();
 function actCard(a,i,n,acts){
   const done=!!S.done[a.id];const prev=acts[i-1];
-  const leg=i>0&&(a.travel||a.dist)?`<div class="leg">${a.transport==="walk"?"🚶":a.transport==="cable"?"🚡":a.transport==="plane"?"✈️":"🚗"} ${mins(a.travel)}</div>`:"";
+  const leg=(a.travel||a.dist)?`<div class="leg">${a.transport==="walk"?"🚶":a.transport==="cable"?"🚡":a.transport==="plane"?"✈️":"🚗"} ${mins(a.travel)}${a.dist&&a.transport!=="plane"?" · "+km(a.dist):""}${a.legSrc==="est"?" <span class='tag-est'>est.</span>":""}</div>`:"";
   return `<article class="act ${done?"done":""} ${OPEN.has(a.id)?"open":""}" style="--dc:${dayColor(n)}" id="act-${esc(a.id)}">
     ${leg}<div class="node">${a.type==="hotel"||a.type==="food"?(ICONS[a.type]):`<span>${i+1}</span>`}</div>
     <div class="photo"><div class="ill">${ICONS[a.type]||ICONS.visit}</div>${photoImg(a.photo,a.title)}<span class="time">${esc(a.start)}${a.end?" – "+esc(a.end):""}</span>${a.price?`<span class="price">${money(a.price)}${a.est?" <span class='tag-est'>est.</span>":""}</span>`:""}</div>
@@ -742,20 +781,7 @@ function actCard(a,i,n,acts){
       <div class="actions"><a class="btn sm" href="${gmaps(a.q)}" target="_blank" rel="noopener">${ICONS.nav} Google Maps</a><a class="btn sm ghost" href="${amaps(a.q)}" target="_blank" rel="noopener">Plans</a>${a.book?`<a class="btn sm outline" href="${esc(a.book)}" target="_blank" rel="noopener">Réserver / infos</a>`:""}</div>
     </div></article>`;
 }
-function dayRouteUrl(acts){const pts=[];acts.forEach(a=>{const q=a.q;if(q&&q!==pts[pts.length-1])pts.push(q);});if(pts.length<2)return gmaps(pts[0]||TRIP.baseCity||"");const origin=pts[0],dest=pts[pts.length-1];const wp=pts.slice(1,-1).slice(-9);return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}${wp.length?"&waypoints="+encodeURIComponent(wp.join("|")):""}&travelmode=driving`;}
 function moveAct(id,dir,n){const ids=dayActs(n).map(a=>a.id);const i=ids.indexOf(id);const j=i+dir;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];S.order[n]=ids;save();RENDER.program();}
-function schema(acts,n){
-  const nodes=[];acts.forEach(a=>{const last=nodes[nodes.length-1];if(last&&last.q===a.q){last.titles.push(a.title);return;}nodes.push({q:a.q,titles:[a.title],place:a.place,travel:a.travel,dist:a.dist,transport:a.transport,type:a.type});});
-  const W=Math.max(340,nodes.length*118),y=60;const col=dayColor(n);
-  const short=s=>s.length>16?s.slice(0,15)+"…":s;
-  let svg=`<svg viewBox="0 0 ${W} 120" width="${W}" height="120" role="img" aria-label="Schéma des déplacements du jour ${n}">`;
-  nodes.forEach((nd,i)=>{const x=60+i*118;if(i>0){const px=60+(i-1)*118;svg+=`<line x1="${px+16}" y1="${y}" x2="${x-16}" y2="${y}" stroke="${col}" stroke-width="3" stroke-dasharray="${nd.transport==="walk"?"4 5":nd.transport==="plane"?"2 6":"0"}" stroke-linecap="round"/>`;if(nd.travel)svg+=`<text x="${(px+x)/2}" y="${y-12}" text-anchor="middle" class="seg">${nd.transport==="walk"?"🚶":nd.transport==="cable"?"🚡":nd.transport==="plane"?"✈️":"🚗"} ${mins(nd.travel)}${nd.dist&&nd.transport!=="plane"?" · "+km(nd.dist):""}</text>`;}
-    const ic=nd.type==="hotel"?"🛏️":nd.type==="food"?"🍽️":nd.type==="flight"?"✈️":nd.type==="ski"?"⛷️":nd.type==="spa"?"🧖":nd.type==="shop"?"🛍️":nd.type==="nature"?"🏔️":"";
-    svg+=`<circle cx="${x}" cy="${y}" r="16" fill="${col}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="var(--display)">${ic||i+1}</text>`;
-    svg+=`<text x="${x}" y="${y+36}" text-anchor="middle" class="t">${esc(short(nd.titles[0].replace(/^(Route|Check-in|Check-out|Vol|Arrivée|Déjeuner|Dîner|Petit-déjeuner)\s*:?\s*/i,"")))}</text><text x="${x}" y="${y+50}" text-anchor="middle" class="s">${esc(short(nd.place.split(",")[0].split("·")[0]))}</text>`;});
-  svg+=`</svg>`;
-  return `<div class="schema">${svg}<div class="xs faint" style="margin-top:6px">Trait plein : voiture · pointillés : à pied · ✈️ avion. Distances et temps indicatifs, consultables hors ligne.</div></div>`;
-}
 /* Éditeur d'activité */
 function openActEditor(id,n){
   const a=id?getAct(id):{day:n,start:"12:00",end:"13:00",type:"visit",title:"",place:"",desc:"",dur:60,dist:0,travel:0,transport:"car",price:0,open:"",parking:"",tips:"",alt:"",q:"",photo:""};
@@ -1125,6 +1151,256 @@ function boot(hot){
   {const m=(()=>{try{const x=sessionStorage.getItem("tr2027_msg");sessionStorage.removeItem("tr2027_msg");return x;}catch(e){return null;}})();if(m)toast(m);}
   if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.claude?.use){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{reg.addEventListener("updatefound",()=>{const w=reg.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)toast("Nouvelle version installée : elle s'appliquera à la prochaine ouverture");});});}).catch(()=>{});}
 }
+</script>
+<script>
+/* ===================== PACKAGE 01 · CARTOGRAPHIE, DÉPLACEMENTS & NAVIGATION =====================
+   Source unique : PACK.legs (trajets calculés sur les vraies routes, coordonnées vérifiées) ;
+   recalcul en ligne (Valhalla / OSRM) quand l'ordre du jour change ; secours hors ligne en ligne droite (est.). */
+const MODE={car:{ic:"🚗",l:"Voiture"},walk:{ic:"🚶",l:"À pied"},cable:{ic:"🚡",l:"Téléphérique"},plane:{ic:"✈️",l:"Avion"},ski:{ic:"⛷️",l:"Ski"},none:{ic:"·",l:"—"}};
+const GEO={pos:null,acc:null,t:0,heading:null,watch:null};
+const RKEY="tr2027_routes_v1";let RT_ROUTES={};try{RT_ROUTES=JSON.parse(localStorage.getItem(RKEY)||"{}")}catch(e){}
+function saveRoutes(){try{localStorage.setItem(RKEY,JSON.stringify(RT_ROUTES))}catch(e){}}
+const hav=(a,b)=>{if(!a||!b)return 0;const R=6371.0088,dl=(b[0]-a[0])*Math.PI/180,dn=(b[1]-a[1])*Math.PI/180,x=Math.sin(dl/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+function decodePoly(s,prec=5){const f=Math.pow(10,prec);let i=0,lat=0,lon=0;const out=[];while(i<s.length){let sh=0,r=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);lat+=(r&1)?~(r>>1):(r>>1);sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);lon+=(r&1)?~(r>>1):(r>>1);out.push([lat/f,lon/f]);}return out;}
+function encodePoly(pts){let lat=0,lon=0,s="";const en=v=>{v=v<0?~(v<<1):(v<<1);let o="";while(v>=32){o+=String.fromCharCode((32|(v&31))+63);v>>=5;}return o+String.fromCharCode(v+63);};pts.forEach(p=>{const la=Math.round(p[0]*1e5),lo=Math.round(p[1]*1e5);s+=en(la-lat)+en(lo-lon);lat=la;lon=lo;});return s;}
+const hotelById=id=>(HOTELS||[]).find(h=>h.id===id);
+const nightHotel=n=>{const d=DAYS[n-1];return d?hotelById(d.hotel):null;};
+const actPos=a=>a&&Array.isArray(a.coords)&&a.coords.length===2&&isFinite(a.coords[0])?a.coords:null;
+function refPos(ref){if(!ref)return null;if(String(ref).startsWith("hotel:"))return hotelById(ref.slice(6))?.coords||null;return actPos(getAct(ref));}
+function refName(ref){if(!ref)return"";if(String(ref).startsWith("hotel:")){const h=hotelById(ref.slice(6));return h?h.name.split(" (")[0].split(" ·")[0]:"Hôtel";}const a=getAct(ref);return a?a.title:"";}
+const legLabel=l=>`${MODE[l.mode]?.ic||"·"} ${l.km!=null?km(l.km):""}${l.min!=null?" · "+mins(l.min):""}${l.src==="est"||l.src==="greatcircle"&&l.mode!=="plane"?" <span class='tag-est'>est.</span>":""}`;
+/* ---- legs du jour : carnet si l'ordre est d'origine, recalcul en ligne si modifié, sinon estimation ---- */
+function daySig(n){return dayActs(n).map(a=>a.id).join(">");}
+function origSig(n){return ACTS.filter(a=>a.day===n).map(a=>a.id).join(">");}
+function synthLegs(n){const acts=dayActs(n);const legs=[];const ph=n>1?nightHotel(n-1):null;const seq=(ph?[{id:"hotel:"+ph.id,coords:ph.coords,transport:"none"}]:[]).concat(acts);let prev=seq[0];
+  for(let i=1;i<seq.length;i++){const b=seq[i];const A=prev.coords||actPos(prev),B=actPos(b);if(!A||!B){prev=b;continue;}const d=hav(A,B);if(d>0.06){let mode=["car","walk","plane","cable"].includes(b.transport)?b.transport:(d>1.5?"car":"walk");if(prev.transport==="plane"&&d>300)mode="plane";const kmv=mode==="plane"?Math.round(d):+(d*1.3).toFixed(1);const min=mode==="plane"?(+b.travel||+prev.travel||0):Math.round(kmv/(mode==="walk"?4.5:mode==="cable"?12:45)*60);legs.push({id:"S"+n+"_"+i,day:n,from:prev.id,to:b.id,mode,km:kmv,min,geom:encodePoly([A,B]),src:"est",dir:"out",synth:true});}
+    if(b.roundTrip&&legs.length){const l=legs[legs.length-1];legs.push(Object.assign({},l,{id:l.id+"r",from:b.id,to:prev.id,dir:"back",return:true}));continue;}prev=b;}
+  const nh=nightHotel(n);const last=seq[seq.length-1];const LP=last&&(last.coords||actPos(last));if(nh&&LP&&hav(LP,nh.coords)>0.06){const d=hav(LP,nh.coords);legs.push({id:"S"+n+"_h",day:n,from:last.id,to:"hotel:"+nh.id,toHotel:nh.id,mode:"car",km:+(d*1.3).toFixed(1),min:Math.round(d*1.3/45*60),geom:encodePoly([LP,nh.coords]),src:"est",dir:"back",implicit:true,synth:true});}
+  return legs;}
+function dayLegs(n){const sig=daySig(n);const rt=RT_ROUTES[n];if(rt&&rt.sig===sig)return rt.legs;if(PACK.legs&&sig===origSig(n))return PACK.legs.filter(l=>l.day===n);return synthLegs(n);}
+function legsState(n){const sig=daySig(n);if(RT_ROUTES[n]&&RT_ROUTES[n].sig===sig)return"online";if(PACK.legs&&sig===origSig(n))return"pack";return"synth";}
+function legIn(id,n){return dayLegs(n).find(l=>l.to===id&&!l.return);}
+function daySummary(n){const acts=dayActs(n);const legs=dayLegs(n);const sum=(f)=>legs.filter(f).reduce((s,l)=>s+(+l.km||0),0);const smin=(f)=>legs.filter(f).reduce((s,l)=>s+(+l.min||0),0);
+  const stroll=acts.reduce((s,a)=>s+(+a.stroll||0),0);
+  return{dist:sum(l=>l.mode!=="plane"),flightKm:sum(l=>l.mode==="plane"),budget:acts.reduce((s,a)=>s+(+a.price||0),0),drive:smin(l=>l.mode==="car"),walkLegs:smin(l=>l.mode==="walk"),stroll,walk:smin(l=>l.mode==="walk")+stroll,cable:smin(l=>l.mode==="cable"),count:acts.length,done:acts.filter(a=>S.done[a.id]).length,legs:legs.length,est:legs.some(l=>l.src==="est")||stroll>0,state:legsState(n)};}
+/* ---- routage en ligne (gratuit) : Valhalla FOSSGIS (voiture + piéton), OSRM démo en secours (voiture) ---- */
+async function routeLeg(mode,A,B){
+  if(!navigator.onLine)return null;
+  try{const r=await fetch("https://valhalla1.openstreetmap.de/route",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({locations:[{lat:A[0],lon:A[1]},{lat:B[0],lon:B[1]}],costing:mode==="walk"?"pedestrian":"auto",units:"kilometers"})});
+    if(r.ok){const j=await r.json();const t=j.trip;if(t){return{km:+t.summary.length.toFixed(1),min:Math.round(t.summary.time/60),geom:encodePoly(decodePoly(t.legs[0].shape,6)),src:"valhalla"};}}}catch(e){}
+  if(mode==="car"){try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${A[1]},${A[0]};${B[1]},${B[0]}?overview=full&geometries=polyline`);if(r.ok){const j=await r.json();const x=j.routes?.[0];if(x)return{km:+(x.distance/1000).toFixed(1),min:Math.round(x.duration/60),geom:x.geometry,src:"osrm"};}}catch(e){}}
+  return null;}
+async function recalcDay(n,quiet){
+  if(!navigator.onLine){toast("Hors ligne : recalcul impossible, estimation en ligne droite conservée");return false;}
+  toast("Calcul des itinéraires sur les vraies routes…");
+  const base=synthLegs(n);const out=[];let ok=0;
+  for(const l of base){if(l.return){out.push(Object.assign({},out[out.length-1]||l,{id:l.id,from:l.from,to:l.to,dir:"back",return:true}));continue;}
+    if(l.mode==="car"||l.mode==="walk"){const A=refPos(l.from),B=refPos(l.to);const r=await routeLeg(l.mode,A,B);if(r){out.push(Object.assign({},l,r,{synth:false}));ok++;continue;}}
+    out.push(l);}
+  RT_ROUTES[n]={sig:daySig(n),legs:out,at:new Date().toISOString()};saveRoutes();
+  if(!quiet)toast(ok?`Itinéraire recalculé : ${ok} trajet(s) sur route réelle`:"Routeur indisponible : estimation conservée");
+  return ok>0;}
+/* ---- position, voiture, prochaine activité ---- */
+function locate(){return new Promise(res=>{if(!navigator.geolocation){toast("Géolocalisation non disponible");return res(null);}
+  navigator.geolocation.getCurrentPosition(p=>{GEO.pos=[p.coords.latitude,p.coords.longitude];GEO.acc=p.coords.accuracy;GEO.t=Date.now();if(p.coords.heading!=null)GEO.heading=p.coords.heading;res(GEO.pos);},err=>{toast(err.code===1?"Autorisez la localisation dans Réglages › Safari › Position":"Position introuvable pour l'instant");res(null);},{enableHighAccuracy:true,timeout:12000,maximumAge:20000});});}
+function todayN(){const t=new Date().toLocaleDateString("sv-SE",{timeZone:TRIP.tz||Intl.DateTimeFormat().resolvedOptions().timeZone});const d=DAYS.find(x=>x.date===t);return d?d.n:null;}
+function nextActFor(n){const acts=dayActs(n);const tn=todayN();const now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TRIP.tz||Intl.DateTimeFormat().resolvedOptions().timeZone});
+  return acts.find(a=>!S.done[a.id]&&(tn!==n||(a.end||a.start)>=now))||acts.find(a=>!S.done[a.id])||acts[acts.length-1];}
+function parkingFor(a){if(!a)return null;const p=(PACK.parkings||[]).find(p=>(p.for||[]).includes(a.id));if(p)return p;if(a.parking)return{name:a.parking.split(".")[0].slice(0,60),q:a.parking.split(".")[0].slice(0,60)+" "+(TRIP.baseCity||""),text:true};return null;}
+const gwalk=(ll)=>`https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=walking`;
+const gdrive=(ll)=>`https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=driving`;
+const awalk=(ll)=>`https://maps.apple.com/?daddr=${ll[0]},${ll[1]}&dirflg=w`;
+/* ---- itinéraire routier du jour (voiture uniquement : jamais de vol dans Google Maps) ---- */
+function dayRouteUrl(acts,n){const legs=dayLegs(n||(acts[0]&&acts[0].day)||1).filter(l=>l.mode==="car"&&!l.return);if(!legs.length){const a=acts.find(x=>x.q);return a?gmaps(a.q):"#";}
+  const pts=[];const push=ref=>{const p=refPos(ref);if(p&&!(pts.length&&hav(pts[pts.length-1],p)<0.05))pts.push(p);};push(legs[0].from);legs.forEach(l=>push(l.to));
+  if(pts.length<2)return gdrive(pts[0]||refPos(legs[0].to));const f=p=>p[0].toFixed(5)+","+p[1].toFixed(5);const wp=pts.slice(1,-1).slice(-9);
+  return `https://www.google.com/maps/dir/?api=1&origin=${f(pts[0])}&destination=${f(pts[pts.length-1])}${wp.length?"&waypoints="+encodeURIComponent(wp.map(f).join("|")):""}&travelmode=driving`;}
+/* ===================== CONSTRUCTEUR DE CARTE ===================== */
+const BASEMAPS={osm:["OpenStreetMap","https://tile.openstreetmap.org/{z}/{x}/{y}.png","© OpenStreetMap",19],voyager:["CARTO Voyager","https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png","© OpenStreetMap · © CARTO",20],topo:["OpenTopoMap (relief)","https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png","© OpenStreetMap · SRTM · © OpenTopoMap (CC-BY-SA)",17],sat:["Satellite (Esri)","https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}","Tiles © Esri · Maxar · Earthstar Geographics",18]};
+const CATS={all:["Tout",()=>true],food:["🍽️ Repas",a=>a.type==="food"],visit:["🕌 Visites",a=>["visit","shop","spa"].includes(a.type)],nature:["🏔️ Nature & ski",a=>["nature","ski"].includes(a.type)],hotel:["🛏️ Hôtels",a=>a.type==="hotel"],transit:["✈️ Transports",a=>["flight","drive","transit"].includes(a.type)]};
+function legStyle(l,color){const base={color,weight:5,opacity:.9,lineCap:"round",lineJoin:"round"};if(l.mode==="walk")Object.assign(base,{weight:4,dashArray:"1 9"});if(l.mode==="cable")Object.assign(base,{weight:3,dashArray:"7 7"});if(l.mode==="plane")Object.assign(base,{weight:2,dashArray:"10 10",opacity:.55});if(l.dir==="back"&&l.mode==="car")Object.assign(base,{dashArray:"14 10",opacity:.6,weight:4});if(l.src==="est")base.opacity=Math.min(base.opacity,.55);return base;}
+function mkIcon(label,color,cls){return L.divIcon({className:"",html:`<div class="mk ${cls||""}" style="--c:${color}"><span>${label}</span></div>`,iconSize:[30,30],iconAnchor:cls?[15,15]:[15,30],popupAnchor:[0,-24]});}
+function buildMap(elId,o){
+  o=Object.assign({days:"all",cat:"all",remaining:false,compact:false,hiddenDays:[]},o||{});
+  const el=document.getElementById(elId);if(!el||typeof L==="undefined")return null;const box=el.closest(".map");
+  let map;try{map=L.map(el,{zoomControl:false,attributionControl:true,tap:false,zoomSnap:.5});}catch(e){box&&box.classList.add("offline");return null;}
+  MAPS.push(map);L.control.zoom({position:"topleft"}).addTo(map);L.control.scale({imperial:false,position:"bottomleft"}).addTo(map);
+  const layers={};Object.entries(BASEMAPS).forEach(([k,b])=>{layers[b[0]]=L.tileLayer(b[1],{maxZoom:b[3],attribution:b[2],subdomains:"abcd".slice(0,k==="voyager"?4:3),crossOrigin:true});});
+  const baseKey=BASEMAPS[S.ui.base]?S.ui.base:"osm";const tiles=layers[BASEMAPS[baseKey][0]].addTo(map);
+  let ok=false,errs=0;const onErr=()=>{errs++;if(!ok&&errs>=3)box&&box.classList.add("notiles");};Object.values(layers).forEach(t=>{t.on("tileload",()=>{ok=true;box&&box.classList.remove("notiles");});t.on("tileerror",onErr);});setTimeout(()=>{if(!ok)box&&box.classList.add("notiles");},7000);
+  if(!o.compact){L.control.layers(layers,null,{position:"topright",collapsed:true}).addTo(map);map.on("baselayerchange",e=>{const k=Object.keys(BASEMAPS).find(k=>BASEMAPS[k][0]===e.name);if(k){S.ui.base=k;save();}});}
+  const group=(typeof L.markerClusterGroup==="function")?L.markerClusterGroup({disableClusteringAtZoom:o.compact?14:15,maxClusterRadius:38,spiderfyOnMaxZoom:true,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:"",html:`<div class="cl"><span>${c.getChildCount()}</span></div>`,iconSize:[34,34],iconAnchor:[17,17]})}):L.layerGroup();
+  const lines=L.layerGroup().addTo(map);const deco=L.layerGroup().addTo(map);const extra=L.layerGroup().addTo(map);
+  const bounds=[];const markers={};const days=o.days==="all"?DAYS.map(d=>d.n):o.days;const catF=CATS[o.cat]?CATS[o.cat][1]:()=>true;
+  const idx={};days.forEach(n=>dayActs(n).forEach((a,i)=>idx[a.id]=i+1));
+  const H=(typeof o.onSelect==="function")?o.onSelect:(id=>openPlaceSheet(id));
+  days.forEach(n=>{if(o.hiddenDays.includes(n))return;const col=dayColor(n);const acts=dayActs(n);
+    dayLegs(n).forEach(l=>{if(o.remaining&&!String(l.to).startsWith("hotel:")&&S.done[l.to])return;let pts;try{pts=decodePoly(l.geom||"");}catch(e){pts=[];}if(pts.length<2){const A=refPos(l.from),B=refPos(l.to);if(A&&B)pts=[A,B];else return;}
+      const pl=L.polyline(pts,legStyle(l,col)).addTo(lines);pts.forEach(p=>bounds.push(p));
+      const tip=`<b>J${n} · ${esc(refName(l.from))} → ${esc(refName(l.to))}</b>${legLabel(l)}${l.dir==="back"?" · retour":""}${l.src==="est"?"<br><small>estimation (ligne droite)</small>":l.implicit?"<br><small>retour à l'hôtel</small>":""}`;
+      pl.bindTooltip(tip,{sticky:true,className:"segtip",direction:"top"});
+      const A=refPos(l.from),B=refPos(l.to);pl.bindPopup(`${tip}<div class="btnrow" style="margin-top:8px"><a class="btn sm" href="${l.mode==="walk"?gwalk(B):gdrive(B)}" target="_blank" rel="noopener">${ICONS.nav} Naviguer vers l'arrivée</a></div>`);
+      if(typeof L.polylineDecorator==="function"&&l.mode!=="plane"){L.polylineDecorator(pl,{patterns:[{offset:"12%",repeat:o.compact?70:90,symbol:L.Symbol.arrowHead({pixelSize:o.compact?8:10,polygon:false,pathOptions:{stroke:true,color:col,weight:2.2,opacity:l.dir==="back"?.6:.95}})}]}).addTo(deco);}});
+    acts.forEach((a,i)=>{const p=actPos(a);if(!p||!catF(a))return;if(o.remaining&&S.done[a.id])return;const cls=a.type==="hotel"?"hotel":a.type==="food"?"food":(S.done[a.id]?"done":"");const lab=a.type==="hotel"?"🛏️":String(i+1);
+      const m=L.marker(p,{icon:mkIcon(lab,a.type==="hotel"?"#6a4ce2":col,cls),title:a.title,zIndexOffset:a.type==="hotel"?50:100+i});m.on("click",()=>H(a.id));markers[a.id]=m;group.addLayer(m);bounds.push(p);});});
+  if(o.days==="all"||o.cat==="all"||o.cat==="hotel"){HOTELS.forEach(h=>{if(!h.coords)return;if(days.some(n=>DAYS[n-1].hotel===h.id)&&!Object.values(markers).some(m=>hav([m.getLatLng().lat,m.getLatLng().lng],h.coords)<0.03)){const m=L.marker(h.coords,{icon:mkIcon("🛏️",h.color||"#6a4ce2","hotel"),zIndexOffset:40}).bindPopup(`<b>${esc(h.name)}</b>${esc(h.nights||"")}${h.geo?.src==="approx"?"<br><small>position indicative (hôtel à choisir)</small>":""}<div class="btnrow" style="margin-top:8px"><a class="btn sm" href="${gmaps(h.q)}" target="_blank" rel="noopener">${ICONS.nav} Naviguer</a></div>`);extra.addLayer(m);bounds.push(h.coords);}});}
+  if(o.showParkings||o.cat==="parking"){(PACK.parkings||[]).forEach(p=>{if(!p.coords)return;if(o.days!=="all"&&!(p.for||[]).some(id=>days.includes(+String(id).match(/^d(\d+)/)?.[1])))return;const m=L.marker(p.coords,{icon:mkIcon("P","#13223A","pk"),zIndexOffset:30}).bindPopup(`<b>🅿️ ${esc(p.name)}</b>${esc(p.note||"")}${p.src==="approx"?"<br><small>position indicative</small>":""}<div class="btnrow" style="margin-top:8px"><a class="btn sm" href="${gdrive(p.coords)}" target="_blank" rel="noopener">${ICONS.nav} Y aller</a></div>`);extra.addLayer(m);});}
+  map.addLayer(group);
+  if(S.car?.coords){extra.addLayer(L.marker(S.car.coords,{icon:mkIcon("🚘","#13223A","car"),zIndexOffset:200}).bindPopup(`<b>Ma voiture</b>garée ${new Date(S.car.at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"})}${S.car.note?"<br>"+esc(S.car.note):""}<div class="btnrow" style="margin-top:8px"><a class="btn sm" href="${awalk(S.car.coords)}" target="_blank" rel="noopener">Plans (à pied)</a><a class="btn sm ghost" href="${gwalk(S.car.coords)}" target="_blank" rel="noopener">Google Maps</a></div>`));}
+  let me=null,meC=null;const showMe=()=>{if(!GEO.pos)return;if(me){me.setLatLng(GEO.pos);meC.setLatLng(GEO.pos).setRadius(GEO.acc||30);}else{me=L.marker(GEO.pos,{icon:L.divIcon({className:"",html:`<div class="me"></div>`,iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:500}).addTo(extra);meC=L.circle(GEO.pos,{radius:GEO.acc||30,color:"#257de0",weight:1,fillOpacity:.12}).addTo(extra);}};
+  if(GEO.pos&&Date.now()-GEO.t<10*60e3)showMe();
+  const home=HOTELS[0]?.coords;const near=home&&o.days==="all"?bounds.filter(p=>hav(p,home)<400):bounds;const fit=()=>{if(near.length)map.fitBounds(near,{padding:o.compact?[22,22]:[34,34],maxZoom:o.compact?15:16});else map.setView(HOTELS[0]?.coords||[40.19,29.06],11);};fit();
+  /* contrôles personnalisés : plein écran, ma position, recentrer, boussole */
+  const C=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","tr-ctl");d.innerHTML=`<button data-c="full" title="Plein écran" aria-label="Plein écran">⛶</button><button data-c="loc" title="Ma position" aria-label="Ma position">◎</button><button data-c="fit" title="Recentrer" aria-label="Recentrer">⌖</button>${o.compact?"":`<button data-c="north" class="compass" title="Boussole" aria-label="Boussole"><i>▲</i></button>`}`;L.DomEvent.disableClickPropagation(d);
+    d.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;
+      if(c==="full"){const full=box.classList.toggle("map-full");document.body.classList.toggle("noscroll",full);b.textContent=full?"✕":"⛶";setTimeout(()=>{map.invalidateSize();if(!full)fit();},220);}
+      if(c==="loc"){b.classList.add("busy");const p=await locate();b.classList.remove("busy");if(p){showMe();map.setView(p,Math.max(map.getZoom(),15));toast(`Position trouvée (± ${Math.round(GEO.acc||0)} m)`);}}
+      if(c==="fit")fit();
+      if(c==="north"){map.setView(map.getCenter());enableCompass(d.querySelector(".compass i"));}};return d;}});
+  new C({position:"topright"}).addTo(map);
+  const cmp=el.closest(".map")?.querySelector(".compass i");if(cmp&&GEO.heading!=null)cmp.style.transform=`rotate(${-GEO.heading}deg)`;
+  setTimeout(()=>map.invalidateSize(),150);
+  return{map,fit,showMe,focus(id){const m=markers[id];if(!m)return false;const ll=m.getLatLng();if(group.zoomToShowLayer)group.zoomToShowLayer(m,()=>{map.setView(ll,Math.max(map.getZoom(),15));m.openPopup&&m.fire("click");});else{map.setView(ll,16);}return true;}};
+}
+function enableCompass(arrow){const handler=e=>{let h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.alpha!=null?360-e.alpha:null);if(h==null)return;GEO.heading=h;document.querySelectorAll(".compass i").forEach(a=>a.style.transform=`rotate(${-h}deg)`);};
+  const go=()=>{window.addEventListener("deviceorientation",handler,true);toast("Boussole activée : la flèche indique le nord");};
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){DeviceOrientationEvent.requestPermission().then(s=>{if(s==="granted")go();else toast("Boussole refusée");}).catch(()=>toast("Boussole indisponible"));}else if("ondeviceorientation" in window)go();else toast("Boussole non prise en charge sur cet appareil");}
+/* ===================== FICHE D'UN LIEU ===================== */
+function openPlaceSheet(id){const a=getAct(id);if(!a)return;const n=a.day;const acts=dayActs(n);const i=acts.findIndex(x=>x.id===id);const l=legIn(id,n);const p=actPos(a);const pk=parkingFor(a);const done=!!S.done[id];
+  const tn=todayN();const now=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",hour12:false});const status=done?["✅","Réalisée","st-done"]:(tn===n&&a.start<=now&&(a.end||"23:59")>=now)?["🟡","En cours","st-paid"]:["⚪","À faire","st-todo"];
+  const dme=GEO.pos&&p?hav(GEO.pos,p):null;
+  openSheet(`<div class="fiche"><div class="fph">${photoImg(a.photo||a.title,a.title)}<div class="ill">${ICONS[a.type]||ICONS.visit}</div><span class="num-badge" style="background:${dayColor(n)}">${i+1}</span><span class="pill ${status[2]}">${status[0]} ${status[1]}</span></div>
+    <h2>${esc(a.title)}</h2><div class="small muted">${esc(a.place||"")}${a.geo?.approx?" · <span class='tag-est'>position indicative</span>":""}</div>
+    <div class="fgrid"><div><b>${esc(a.start)}${a.end?" – "+esc(a.end):""}</b><span>Heure de visite</span></div><div><b>${mins(a.dur)}</b><span>Durée prévue</span></div><div><b>${l?legLabel(l):"—"}</b><span>Trajet depuis l'étape précédente</span></div><div><b>${dme!=null?km(dme):"—"}</b><span>${dme!=null?"Depuis ma position (vol d'oiseau)":"Position inconnue · ◎ sur la carte"}</span></div><div><b>${a.price?money(a.price):"Gratuit / inclus"}${a.est&&a.price?" <span class='tag-est'>est.</span>":""}</b><span>Prix pour 2</span></div><div><b>${pk?esc(pk.name.slice(0,40)):"—"}</b><span>Parking recommandé</span></div></div>
+    ${a.desc?`<p class="small" style="margin:10px 0 0">${esc(a.desc)}</p>`:""}
+    <div class="btnrow" style="margin-top:12px"><a class="btn" href="${gmaps(a.q)}" target="_blank" rel="noopener">${ICONS.nav} Google Maps</a><a class="btn ghost" href="${amaps(a.q)}" target="_blank" rel="noopener"> Plans</a>${pk?`<a class="btn outline" href="${pk.coords?gdrive(pk.coords):gsearch(pk.q)}" target="_blank" rel="noopener">🅿️ Parking</a>`:""}</div>
+    <div class="btnrow" style="margin-top:8px"><button class="btn ${done?"ghost":"good"}" id="fDone">${done?"↩︎ Remettre à faire":"✅ Activité réalisée"}</button><button class="btn ghost" id="fProg">Voir dans le programme</button></div></div>`);
+  $("#fDone").onclick=()=>{S.done[id]=!S.done[id];save();closeSheet();toast(S.done[id]?"Activité réalisée ✅":"Activité à faire");const h=(location.hash||"#home").slice(1);RENDER[h]&&RENDER[h]();};
+  $("#fProg").onclick=()=>{closeSheet();S.ui.day=n;save();location.hash="#program";setTimeout(()=>{const c=document.getElementById("act-"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600);}},250);};}
+/* ===================== PANNEAU DE NAVIGATION ===================== */
+function navPanel(n){const nx=nextActFor(n);const pk=parkingFor(nx);const h=nightHotel(n);const st=legsState(n);
+  return `<div class="card tight navpanel"><div class="row between"><h3 style="margin:0">Navigation · J${n}</h3><span class="xs muted">${st==="pack"?"trajets du carnet":st==="online"?"recalculé en ligne":"<span class='tag-est'>estimation</span>"}</span></div>
+  <div class="navgrid">
+   <button data-nav="loc">📍<span>Ma position</span></button>
+   <a href="${nx?gmaps(nx.q):"#"}" target="_blank" rel="noopener">▶︎<span>Prochaine activité<small>${esc((nx?.title||"").slice(0,26))}</small></span></a>
+   ${pk?`<a href="${pk.coords?gdrive(pk.coords):gsearch(pk.q)}" target="_blank" rel="noopener">🅿️<span>Parking recommandé<small>${esc(pk.name.slice(0,26))}</small></span></a>`:`<button disabled>🅿️<span>Parking<small>non renseigné</small></span></button>`}
+   ${h?`<a href="${gmaps(h.q)}" target="_blank" rel="noopener">🛏️<span>Retour à l'hôtel<small>${esc(h.name.split(" (")[0].slice(0,26))}</small></span></a>`:`<button disabled>🛏️<span>Hôtel<small>pas de nuit</small></span></button>`}
+   <button data-nav="carsave">💾<span>Enregistrer ma voiture</span></button>
+   <button data-nav="carfind" ${S.car?.coords?"":"disabled"}>🚘<span>Retrouver ma voiture${S.car?.coords?`<small>${GEO.pos?km(hav(GEO.pos,S.car.coords))+" à vol d'oiseau":"position enregistrée"}</small>`:"<small>aucune position</small>"}</span></button>
+   <button data-nav="add">➕<span>Ajouter une destination</span></button>
+   <button data-nav="recalc">🔄<span>Recalculer le parcours</span></button>
+   <button data-nav="optimize">🧭<span>Optimiser l'ordre</span></button>
+   <button data-nav="remaining" class="${S.ui.remainingOnly?"on":""}">☑︎<span>${S.ui.remainingOnly?"Toutes les activités":"Activités restantes seulement"}</span></button>
+  </div></div>`;}
+async function navAction(c,n,rerender){
+  if(c==="loc"){const p=await locate();if(p){toast(`Position : ± ${Math.round(GEO.acc||0)} m`);rerender();}return;}
+  if(c==="carsave"){const p=GEO.pos&&Date.now()-GEO.t<120e3?GEO.pos:await locate();if(!p)return;openSheet(`<h2>Enregistrer ma voiture</h2><p class="muted small">Position actuelle (± ${Math.round(GEO.acc||0)} m). Ajoutez un repère : étage, allée, rue…</p><div class="form"><div><label for="carNote">Repère</label><input id="carNote" placeholder="Ex. Zafer Plaza, niveau -2, allée C" value="${esc(S.car?.note||"")}"></div><div class="btnrow"><button class="btn" id="carOk">Enregistrer</button><button class="btn ghost" id="carNo">Annuler</button></div></div>`);
+    $("#carNo").onclick=closeSheet;$("#carOk").onclick=()=>{S.car={coords:p,acc:GEO.acc,at:new Date().toISOString(),note:$("#carNote").value.trim()};save();closeSheet();toast("Position de la voiture enregistrée");rerender();};return;}
+  if(c==="carfind"){if(!S.car?.coords)return;const p=GEO.pos||await locate();const d=p?hav(p,S.car.coords):null;openSheet(`<h2>🚘 Retrouver ma voiture</h2><p class="muted small">Garée le ${new Date(S.car.at).toLocaleString("fr-FR",{weekday:"long",hour:"2-digit",minute:"2-digit"})}${S.car.note?" · "+esc(S.car.note):""}.</p>${d!=null?`<p><b>${km(d)}</b> à vol d'oiseau${d<2?" · ≈ "+mins(d/4.5*60)+" à pied":""}</p>`:""}<div class="btnrow"><a class="btn" href="${awalk(S.car.coords)}" target="_blank" rel="noopener">Plans (à pied)</a><a class="btn ghost" href="${gwalk(S.car.coords)}" target="_blank" rel="noopener">Google Maps</a><button class="btn outline" id="carClear">Oublier</button></div>`);$("#carClear").onclick=()=>{delete S.car;save();closeSheet();rerender();};return;}
+  if(c==="add"){openAddDestination(n,rerender);return;}
+  if(c==="recalc"){await recalcDay(n);rerender();return;}
+  if(c==="optimize"){await optimizeDay(n,rerender);return;}
+  if(c==="remaining"){S.ui.remainingOnly=!S.ui.remainingOnly;save();rerender();return;}
+}
+function openAddDestination(n,rerender){openSheet(`<h2>Ajouter une destination · J${n}</h2><p class="muted small">Recherche dans OpenStreetMap (en ligne). La destination est ajoutée en fin de journée ; réordonnez-la ensuite dans le programme.</p><div class="form"><div><label for="dq">Lieu</label><input id="dq" placeholder="Nom du lieu, ville" autocomplete="off"></div><div class="btnrow"><button class="btn" id="dgo">Rechercher</button><button class="btn ghost" id="dno">Annuler</button></div><div id="dres" class="list" style="margin-top:8px"></div></div>`);
+  $("#dno").onclick=closeSheet;const run=async()=>{const q=$("#dq").value.trim();if(!q)return;$("#dres").innerHTML=`<div class="small muted">Recherche…</div>`;
+    try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=fr&q=${encodeURIComponent(q)}`);const j=await r.json();if(!j.length){$("#dres").innerHTML=`<div class="small muted">Aucun résultat. Précisez la ville.</div>`;return;}
+      $("#dres").innerHTML=j.map((x,i)=>`<button class="ck" style="width:100%;text-align:left" data-pick="${i}"><span class="t"><b>${esc(x.name||x.display_name.split(",")[0])}</b><div class="xs muted">${esc(x.display_name.slice(0,80))}</div></span></button>`).join("");
+      $("#dres").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;const x=j[+b.dataset.pick];const acts=dayActs(n);const last=acts[acts.length-1];const nid="c"+uid();
+        S.custom.push({id:nid,day:n,start:last?last.end||last.start:"12:00",end:"",type:"visit",title:x.name||x.display_name.split(",")[0],place:x.display_name.split(",").slice(1,3).join(",").trim(),desc:"Destination ajoutée depuis la carte.",dur:60,dist:0,travel:0,transport:"car",price:0,q:(x.name||"")+", "+x.display_name.split(",").slice(1,2).join(""),coords:[+x.lat,+x.lon],photo:"",geo:{src:"osm"}});
+        if(S.order[n])S.order[n].push(nid);save();closeSheet();toast("Destination ajoutée · recalcul du parcours");recalcDay(n,true).then(()=>rerender());};}
+    catch(e){$("#dres").innerHTML=`<div class="small muted">Recherche indisponible hors ligne.</div>`;}};
+  $("#dgo").onclick=run;$("#dq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();run();}};}
+async function optimizeDay(n,rerender){const acts=dayActs(n).filter(a=>actPos(a));if(!navigator.onLine){toast("Hors ligne : optimisation impossible");return;}
+  const fixed=a=>["flight","hotel","transit"].includes(a.type)||a.roundTrip;const first=acts[0],last=acts[acts.length-1];const mid=acts.slice(1,-1);const movable=mid.filter(a=>!fixed(a));
+  if(movable.length<2){toast("Rien à optimiser : moins de deux étapes déplaçables");return;}
+  const seq=[first,...movable,last];const coords=seq.map(a=>actPos(a));const cur=()=>daySummary(n);
+  toast("Calcul de l'ordre optimal…");
+  try{const r=await fetch(`https://router.project-osrm.org/trip/v1/driving/${coords.map(c=>c[1]+","+c[0]).join(";")}?source=first&destination=last&roundtrip=false&overview=false`);const j=await r.json();if(j.code!=="Ok")throw 0;
+    const order=j.waypoints.map((w,i)=>({i,wi:w.waypoint_index})).sort((a,b)=>a.wi-b.wi).map(x=>seq[x.i]);const newMid=order.slice(1,-1);
+    const fixedMid=mid.filter(fixed);const newOrder=[first.id,...newMid.map(a=>a.id),...fixedMid.map(a=>a.id),last.id];const same=newOrder.join()===acts.map(a=>a.id).join();
+    const before=cur();openSheet(`<h2>🧭 Ordre des visites</h2><p class="muted small">Optimisation routière (OSRM, voiture) des étapes déplaçables ; vols, hôtels et transits restent fixes.</p><div class="small"><b>Ordre actuel</b> : ${km(before.dist)} · ${mins(before.drive+before.walkLegs)}</div><div class="small" style="margin-top:4px"><b>Ordre proposé</b> : ${km(j.trips[0].distance/1000)} · ${mins(j.trips[0].duration/60)} (voiture)</div><ol class="small" style="margin:10px 0 0 18px">${order.map(a=>`<li>${esc(a.title)}</li>`).join("")}</ol>${same?`<p class="small muted">L'ordre actuel est déjà optimal.</p>`:""}<div class="btnrow" style="margin-top:12px">${same?"":`<button class="btn" id="optOk">Appliquer cet ordre</button>`}<button class="btn ghost" id="optNo">Fermer</button></div>`);
+    $("#optNo").onclick=closeSheet;const ok=$("#optOk");if(ok)ok.onclick=async()=>{S.order[n]=newOrder;save();closeSheet();await recalcDay(n,true);toast("Ordre appliqué et parcours recalculé");rerender();};}
+  catch(e){toast("Service d'optimisation indisponible");}}
+/* ===================== HORS LIGNE ===================== */
+async function offlineStatus(){const legs=PACK.legs||[];const withGeom=legs.filter(l=>l.geom).length;const acts=ACTS.filter(a=>actPos(a)).length;let tiles=null,hosts={};
+  try{if("caches" in window){const ks=await caches.keys();for(const k of ks){if(!k.endsWith("-rt"))continue;const c=await caches.open(k);const reqs=await c.keys();reqs.forEach(r=>{const h=new URL(r.url).host;if(/openstreetmap|cartocdn|opentopomap|arcgisonline/.test(h)){tiles=(tiles||0)+1;hosts[h]=(hosts[h]||0)+1;}});}}}catch(e){}
+  return{online:navigator.onLine,legs:legs.length,withGeom,acts,total:ACTS.length,parkings:(PACK.parkings||[]).length,tiles,hosts,sw:!!navigator.serviceWorker?.controller};}
+function offlineCard(st){const ok=v=>v?"✅":"—";return `<div class="card tight offline-card"><div class="row between"><h3 style="margin:0">Disponibilité hors ligne</h3><span class="pill ${st.online?"st-confirmed":"st-organize"}">${st.online?"🟢 En ligne":"🟠 Hors ligne"}</span></div>
+  <div class="okgrid"><span>${ok(st.withGeom)} Tracés routiers<small>${st.withGeom}/${st.legs} dans le carnet</small></span><span>${ok(st.acts)} Coordonnées des lieux<small>${st.acts}/${st.total} activités</small></span><span>✅ Itinéraires & schémas<small>vectoriels, sans réseau</small></span><span>${ok(st.parkings)} Parkings<small>${st.parkings} repérés</small></span><span>${st.sw?"✅":"⚠️"} Application<small>${st.sw?"en cache sur l'appareil":"cache non actif (ouvrir en ligne une fois)"}</small></span><span>${st.tiles?"✅":"◔"} Fond de carte<small>${st.tiles!=null?st.tiles+" tuiles vues en cache":"tuiles non comptabilisées"}</small></span></div>
+  <p class="xs faint" style="margin-top:8px">Sans réseau, la carte affiche tracés, étapes et parkings sur fond neutre ; les tuiles déjà consultées réapparaissent. Aucun téléchargement massif de tuiles OpenStreetMap (politique d'usage respectée).</p></div>`;}
+/* ===================== SCHÉMA DE DÉPLACEMENT DU JOUR (vectoriel, hors ligne) ===================== */
+function schema(acts,n){const legs=dayLegs(n);const col=dayColor(n);const ph=n>1?nightHotel(n-1):null;const nh=nightHotel(n);
+  const nodes=[];const seqStart=legs.length&&String(legs[0].from).startsWith("hotel:")?legs[0].from:null;
+  if(seqStart)nodes.push({ref:seqStart,title:refName(seqStart),sub:"Départ",time:"",kind:"start"});
+  let lastPos=null;acts.forEach((a,i)=>{const p=actPos(a);if(lastPos&&p&&hav(lastPos,p)<0.06&&nodes.length&&nodes[nodes.length-1].kind==="act"){const nd=nodes[nodes.length-1];nd.titles.push(a.title);nd.end=a.end||nd.end;nd.done=nd.done&&!!S.done[a.id];nd.ids.push(a.id);return;}nodes.push({ref:a.id,ids:[a.id],title:a.title,titles:[a.title],sub:(a.place||"").split(",")[0].split("·")[0],start:a.start,end:a.end,kind:"act",type:a.type,done:!!S.done[a.id],num:i+1});lastPos=p||lastPos;});
+  const back=legs.find(l=>l.toHotel);if(back)nodes.push({ref:back.to,title:refName(back.to),sub:"Retour · nuit",kind:"end"});
+  const legFor=(a,b)=>legs.find(l=>l.from===a.ref&&l.to===b.ref&&!l.return)||legs.find(l=>(b.ids||[]).includes(l.to)&&!l.return)||null;
+  const W=Math.max(340,nodes.length*124+20),y=74;const short=s=>s.length>17?s.slice(0,16)+"…":s;
+  let svg=`<svg viewBox="0 0 ${W} 150" width="${W}" height="150" role="img" aria-label="Schéma des déplacements du jour ${n}"><defs><marker id="arr${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="${col}"/></marker></defs>`;
+  nodes.forEach((nd,i)=>{const x=62+i*124;if(i>0){const px=62+(i-1)*124;const l=legFor(nodes[i-1],nd);const dash=l?(l.mode==="walk"?"2 6":l.mode==="cable"?"6 5":l.mode==="plane"?"9 7":(l.dir==="back"?"10 7":"0")):"3 5";
+      svg+=`<line x1="${px+18}" y1="${y}" x2="${x-20}" y2="${y}" stroke="${col}" stroke-width="3" stroke-dasharray="${dash}" stroke-linecap="round" marker-end="url(#arr${n})" opacity="${l&&l.src==="est"?.55:1}"/>`;
+      if(l)svg+=`<text x="${(px+x)/2}" y="${y-22}" text-anchor="middle" class="seg">${MODE[l.mode]?.ic||""} ${l.min!=null?mins(l.min):""}</text><text x="${(px+x)/2}" y="${y-9}" text-anchor="middle" class="s">${l.km!=null&&l.mode!=="plane"?km(l.km):l.mode==="plane"?fmtN(l.km)+" km":""}${l.src==="est"?" est.":""}</text>`;}
+    const ic=nd.kind==="start"?"🛏️":nd.kind==="end"?"🛏️":nd.type==="hotel"?"🛏️":nd.type==="food"?"🍽️":nd.type==="flight"?"✈️":nd.type==="ski"?"⛷️":nd.type==="spa"?"🧖":nd.type==="shop"?"🛍️":nd.type==="nature"?"🏔️":nd.type==="drive"?"🚗":"";
+    const fill=nd.done?"#008a17":nd.kind!=="act"?"#13223A":col;
+    svg+=`<circle cx="${x}" cy="${y}" r="17" fill="${fill}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="var(--display)">${nd.done?"✓":(ic||nd.num||"")}</text>`;
+    if(nd.kind==="act")svg+=`<text x="${x}" y="${y-30}" text-anchor="middle" class="tm">${esc(nd.start||"")}${nd.end?"–"+esc(nd.end):""}</text>`;
+    svg+=`<text x="${x}" y="${y+37}" text-anchor="middle" class="t">${esc(short((nd.titles?nd.titles[0]:nd.title).replace(/^(Route vers|Route|Vol vers|Vol|Transfert vers|Transfert|Check-in|Check-out|Arrivée à|Arrivée|Déjeuner|Dîner|Petit-déjeuner)\s*:?\s*/i,"")))}</text><text x="${x}" y="${y+51}" text-anchor="middle" class="s">${esc(short(nd.sub||""))}</text>`;
+    if(nd.kind==="act"&&nd.titles.length>1)svg+=`<text x="${x}" y="${y+64}" text-anchor="middle" class="s">+${nd.titles.length-1} sur place</text>`;});
+  svg+=`</svg>`;
+  const sm=daySummary(n);const st=legsState(n);
+  return `<div class="schema"><div class="row between" style="margin-bottom:4px"><span class="xs muted">${ph?"Départ : "+esc(ph.name.split(" (")[0]):"Départ : "+esc(acts[0]?.place||"")} → ${nh?"retour : "+esc(nh.name.split(" (")[0].slice(0,24)):"fin : "+esc(acts[acts.length-1]?.place||"")}</span><span class="xs num muted">${sm.done}/${sm.count} ✓</span></div>${svg}<div class="xs faint" style="margin-top:6px">Trait plein : voiture · pointillés : à pied · tirets : retour / téléphérique · ✈️ avion. Heures de début–fin au-dessus des étapes. ${st==="pack"?"Distances et durées calculées sur les vraies routes (carnet), consultables hors ligne.":st==="online"?"Parcours recalculé en ligne, conservé hors ligne.":"Ordre modifié : estimations en ligne droite (« Recalculer le parcours » sur la carte)."}</div></div>`;}
+</script>
+<script>
+/* ===================== VUE CARTE ===================== */
+let MAPH=null,DAYMAP=null;
+function dayTotals(){return DAYS.map(d=>{const s=daySummary(d.n);return{n:d.n,title:d.title,...s};});}
+RENDER.map=function(){
+  const root=$("#pg-map");const sel=S.ui.mapSel||"all";const cat=S.ui.mapCat||"all";const hidden=S.ui.hiddenDays||[];const n=sel==="all"?null:+sel;
+  root.innerHTML=`<div class="filters" id="mapSel"><button class="${sel==="all"?"on":""}" data-sel="all">Voyage complet</button>${DAYS.map(d=>`<button class="${sel===String(d.n)?"on":""}" data-sel="${d.n}" style="${sel===String(d.n)?`background:${dayColor(d.n)}`:""}">J${d.n}</button>`).join("")}</div>
+  <div class="filters" id="catSel">${Object.entries(CATS).map(([k,v])=>`<button class="${cat===k?"on":""}" data-cat="${k}">${v[0]}</button>`).join("")}<button class="${cat==="parking"?"on":""}" data-cat="parking">🅿️ Parkings</button></div>
+  <div class="map tall" id="mapBox"><div id="leafmap" style="height:100%"></div><div class="notiles-banner">Fond de carte indisponible hors ligne · tracés, étapes et parkings restent affichés</div><div class="mapfallback"><div style="font-size:34px">🗺️</div><b>Carte interactive indisponible</b><span>La librairie cartographique n'a pas pu se charger. Schémas et navigation restent utilisables ci-dessous.</span></div></div>
+  <div id="mapInfo"></div>`;
+  const rerender=()=>RENDER.map();
+  root.querySelector("#mapSel").onclick=e=>{const b=e.target.closest("[data-sel]");if(!b)return;S.ui.mapSel=b.dataset.sel;save();rerender();};
+  root.querySelector("#catSel").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;S.ui.mapCat=b.dataset.cat;save();rerender();};
+  const info=$("#mapInfo");
+  if(!n){
+    const tot=dayTotals();const T=tot.reduce((s,d)=>({dist:s.dist+d.dist,drive:s.drive+d.drive,walk:s.walk+d.walkLegs,fl:s.fl+d.flightKm}),{dist:0,drive:0,walk:0,fl:0});
+    info.innerHTML=`<div class="card tight"><div class="row between"><h3 style="margin:0">Légende interactive</h3><span class="xs muted">touchez un jour pour le masquer</span></div><div class="legend inter">${DAYS.map(d=>`<span class="${hidden.includes(d.n)?"off":""}" data-ld="${d.n}"><i style="background:${dayColor(d.n)}"></i>J${d.n} ${esc(d.title.split(" ")[0])}</span>`).join("")}</div>
+      <div class="legend" style="margin-top:8px"><span><i style="background:var(--text);height:3px;border-radius:2px;width:18px"></i>voiture</span><span><i style="background:var(--text);height:3px;width:18px;border-radius:2px;opacity:.5"></i>retour (tirets)</span><span>🚶 pointillés</span><span>🚡 tirets courts</span><span>✈️ tirets longs</span><span>▸ sens du trajet</span></div></div>
+    <div class="card tight"><h3 style="margin:0 0 6px">Distances et durées par jour <span class="xs muted">(routes réelles)</span></h3>${tot.map(d=>`<div class="hopline" style="--dc:${dayColor(d.n)}" data-goday="${d.n}"><span class="n">J${d.n}</span><span class="nm">${esc(d.title)}</span><span class="dist">${d.flightKm?"✈️ "+fmtN(d.flightKm)+" km · ":""}${km(d.dist)} · 🚗 ${mins(d.drive)}${d.walkLegs?" · 🚶 "+mins(d.walkLegs):""}${d.cable?" · 🚡 "+mins(d.cable):""}</span></div>`).join("")}<div class="xs faint" style="margin-top:8px">Total route : ${km(T.dist)} · conduite ${mins(T.drive)} · marche entre étapes ${mins(T.walk)} · vols ${fmtN(T.fl)} km. Marche pendant les visites non comptée (estimations dans chaque journée).</div></div>
+    <div class="btnrow">${(PACK.quickRoutes||[]).map((r,i)=>`<a class="btn ${i?"ghost":""}" href="${gmaps(r.q)}" target="_blank" rel="noopener">${i?"":ICONS.nav+" "}${esc(r.label)}</a>`).join("")}</div>
+    <div class="sec"><h2 style="font-size:16px">Schéma général (hors ligne)</h2></div>${overallSchema()}<div id="offlineBox"></div>`;
+    info.querySelector(".legend.inter").onclick=e=>{const s=e.target.closest("[data-ld]");if(!s)return;const d=+s.dataset.ld;S.ui.hiddenDays=hidden.includes(d)?hidden.filter(x=>x!==d):[...hidden,d];save();rerender();};
+  } else {
+    const acts=dayActs(n);const legs=dayLegs(n);const sm=daySummary(n);
+    info.innerHTML=navPanel(n)+`<div class="card tight"><div class="row between"><h3 style="margin:0">Trajets · J${n}</h3><span class="small muted num">${km(sm.dist)} · 🚗 ${mins(sm.drive)}${sm.walkLegs?" · 🚶 "+mins(sm.walkLegs):""}${sm.cable?" · 🚡 "+mins(sm.cable):""}</span></div><div style="margin-top:6px">${legs.map(l=>`<div class="hopline" style="--dc:${dayColor(n)};${l.dir==="back"?"opacity:.8":""}" data-focus="${esc(String(l.to))}"><span class="n" style="${l.mode==="walk"?"background:#008a17":l.mode==="plane"?"background:#5B6B82":l.mode==="cable"?"background:#f2a600":""}">${MODE[l.mode]?.ic||"·"}</span><span class="nm">${esc(refName(l.to))}${l.dir==="back"?" <span class='xs muted'>(retour)</span>":""}<div class="xs muted" style="font-weight:500">depuis ${esc(refName(l.from))}</div></span><span class="dist">${l.km!=null&&l.mode!=="plane"?km(l.km):l.mode==="plane"?fmtN(l.km)+" km":""}${l.min!=null?" · "+mins(l.min):""}${l.src==="est"?" <span class='tag-est'>est.</span>":""}</span></div>`).join("")||`<div class="small muted">Aucun déplacement ce jour.</div>`}</div>
+      <div class="btnrow" style="margin-top:10px"><a class="btn ghost full" href="${dayRouteUrl(acts,n)}" target="_blank" rel="noopener">🚗 Itinéraire routier du jour dans Google Maps</a></div><p class="xs faint" style="margin-top:6px">Les vols, le téléphérique et le ski ne sont jamais envoyés au GPS : seule la partie routière est transmise.</p></div>
+    <div class="sec"><h2 style="font-size:16px">Schéma du jour (hors ligne)</h2></div>${schema(acts,n)}<div id="offlineBox"></div>`;
+    info.onclick=e=>{const nb=e.target.closest("[data-nav]");if(nb){navAction(nb.dataset.nav,n,rerender);return;}const f=e.target.closest("[data-focus]");if(f&&MAPH){const id=f.dataset.focus;if(id.startsWith("hotel:")){const h=hotelById(id.slice(6));if(h)MAPH.map.setView(h.coords,15);}else MAPH.focus(id);document.getElementById("mapBox").scrollIntoView({behavior:"smooth",block:"start"});}};
+  }
+  info.addEventListener("click",e=>{const g=e.target.closest("[data-goday]");if(g){S.ui.mapSel=g.dataset.goday;save();rerender();}});
+  MAPH=buildMap("leafmap",{days:n?[n]:"all",cat:cat==="parking"?"all":cat,showParkings:cat==="parking"||!!n,remaining:!!S.ui.remainingOnly&&!!n,hiddenDays:n?[]:hidden});
+  offlineStatus().then(st=>{const b=$("#offlineBox");if(b)b.innerHTML=offlineCard(st);});
+};
+/* ===================== CARTE INTÉGRÉE AU PROGRAMME ===================== */
+const _renderProgram=RENDER.program;
+RENDER.program=function(){
+  if(DAYMAP){try{DAYMAP.map.remove();}catch(e){}DAYMAP=null;}
+  _renderProgram();
+  const n=S.ui.day||1;const root=$("#pg-program");const head=root.querySelector(".dayhead");if(!head)return;const sm=daySummary(n);const acts=dayActs(n);
+  const det=document.createElement("details");det.className="daymap";det.open=!!S.ui.dayMapOpen;
+  det.innerHTML=`<summary><span>🗺️ Carte du jour</span><span class="xs muted num">${sm.legs} trajet${sm.legs>1?"s":""} · ${km(sm.dist)} · ${mins(sm.drive+sm.walkLegs+sm.cable)}</span></summary><div class="map" id="dayMapBox"><div id="dayMap" style="height:100%"></div><div class="notiles-banner">Fond de carte indisponible hors ligne · tracés et étapes affichés</div></div>
+    <div class="btnrow" style="margin-top:8px"><a class="btn sm" href="#map" data-godaymap>Grande carte & navigation</a><a class="btn sm outline" href="${dayRouteUrl(acts,n)}" target="_blank" rel="noopener">🚗 Itinéraire routier du jour</a></div><div class="xs faint" style="margin-top:6px">Étapes numérotées dans l'ordre du programme · touchez une étape pour sa fiche · ${sm.state==="pack"?"trajets du carnet (routes réelles)":sm.state==="online"?"parcours recalculé en ligne":"ordre modifié : estimations, recalculez depuis la grande carte"}.</div>`;
+  head.after(det);
+  const build=()=>{if(DAYMAP)return;DAYMAP=buildMap("dayMap",{days:[n],compact:true,showParkings:true});};
+  det.addEventListener("toggle",()=>{S.ui.dayMapOpen=det.open;save();if(det.open){build();setTimeout(()=>DAYMAP&&DAYMAP.map.invalidateSize(),200);}});
+  if(det.open)build();
+  root.querySelectorAll(".act").forEach(card=>{const id=card.id.replace(/^act-/,"");if(!actPos(getAct(id)))return;const ac=card.querySelector(".actions");if(!ac||ac.querySelector("[data-center]"))return;const b=document.createElement("button");b.className="btn sm ghost";b.dataset.center=id;b.textContent="🗺️ Carte";ac.appendChild(b);});
+  root.addEventListener("click",e=>{const g=e.target.closest("[data-godaymap]");if(g){S.ui.mapSel=String(n);save();}
+    const b=e.target.closest("[data-center]");if(!b)return;e.stopPropagation();det.open=true;S.ui.dayMapOpen=true;save();build();det.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{if(DAYMAP){DAYMAP.map.invalidateSize();DAYMAP.focus(b.dataset.center);}},300);},true);
+};
 if(window.claude?.hot?.ready)window.claude.hot.ready(d=>boot(d));else boot(window.claude?.hot?.data);
 </script>
 </body>
