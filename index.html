@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="b202701011636">
+<meta name="build" content="b202701011641">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Türkiye 2027</title>
 <meta name="claude:search" content="Carnet de voyage interactif et privé : programme jour par jour, cartes, météo, budget, checklists, guide gastronomique, module ski et assistant pratique, hors ligne, sur iPhone. Les données du voyage sont importées localement.">
@@ -1747,7 +1747,7 @@ Object.keys(MODE).forEach(k=>{MODE[k].ic=I(MODE_ICON[k]||"pin");});
 Object.assign(ICONS,{flight:I("plane"),drive:I("car"),visit:I("pin"),food:I("food"),hotel:I("bed"),ski:I("ski"),spa:I("spa"),shop:I("shop"),nature:I("mountain"),transit:I("route"),nav:I("nav"),check:I("check"),up:I("chevL","rot90"),down:I("chevR","rot90")});
 /* ---- écran de lancement ---- */
 setTimeout(()=>document.getElementById("splash")?.classList.add("hide"),4000);
-function hideSplash(){const s=document.getElementById("splash");if(!s)return;const t=document.getElementById("splashTitle");if(t&&typeof TRIP!=="undefined"&&TRIP)t.textContent=TRIP.title||t.textContent;setTimeout(()=>s.classList.add("hide"),typeof TRIP!=="undefined"&&TRIP?450:150);}
+function hideSplash(){const s=document.getElementById("splash");if(!s)return;const t=document.getElementById("splashTitle");if(t&&typeof TRIP!=="undefined"&&TRIP)t.textContent=TRIP.title||t.textContent;const d=typeof TRIP!=="undefined"&&TRIP?450:150;setTimeout(()=>s.classList.add("hide"),d);setTimeout(()=>{s.style.display="none";},d+700);}
 /* ---- neige (désactivable, respecte la réduction des animations) ---- */
 let SNOW=null;
 function snowEnabled(){return S.ui.snow!==false&&!matchMedia("(prefers-reduced-motion: reduce)").matches;}
@@ -1817,9 +1817,9 @@ function quickAccess(){const td=todayDayN();const items=[["#program","cal","Prog
 /* ---- couverture : carrousel de photos réelles ---- */
 function heroCarousel(){const keys=(TRIP.heroPhotos&&TRIP.heroPhotos.length?TRIP.heroPhotos:[TRIP.heroPhoto]).filter(k=>packPhoto(k)&&packPhoto(k).url);
   if(!keys.length)return {html:photoImg(TRIP.heroPhoto,TRIP.heroAlt||""),n:0};
-  return {html:`<div class="carousel" id="heroCar">${keys.map((k,i)=>{const p=packPhoto(k);return `<img src="${esc(p.url)}" alt="${esc(p.caption||TRIP.heroAlt||"")}" ${i?'loading="lazy"':""} decoding="async" referrerpolicy="no-referrer" class="${i===0?"on":""}" data-credit="${esc(p.credit||"")}" onload="this.classList.add('ld')" onerror="this.remove()">`;}).join("")}</div><div class="dots">${keys.map((k,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`,n:keys.length};}
+  return {html:`<div class="carousel" id="heroCar">${keys.map((k,i)=>{const p=packPhoto(k);return `<img ${i?`data-src="${esc(p.url)}"`:`src="${esc(p.url)}"`} alt="${esc(p.caption||TRIP.heroAlt||"")}" decoding="async" referrerpolicy="no-referrer" class="${i===0?"on":""}" data-credit="${esc(p.credit||"")}" onload="this.classList.add('ld')" onerror="this.remove()">`;}).join("")}</div><div class="dots">${keys.map((k,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div>`,n:keys.length};}
 let heroTimer=null;
-function startCarousel(){clearInterval(heroTimer);const car=$("#heroCar");if(!car)return;const imgs=()=>$$("img",car);if(imgs().length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let i=0;heroTimer=setInterval(()=>{const im=imgs();if(document.hidden||im.length<2)return;i=(i+1)%im.length;im.forEach((x,j)=>x.classList.toggle("on",j===i));$$(".hero .dots i").forEach((d,j)=>d.classList.toggle("on",j===i));},5000);}
+function startCarousel(){clearInterval(heroTimer);const car=$("#heroCar");if(!car)return;const imgs=()=>$$("img",car);if(imgs().length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let i=0;heroTimer=setInterval(()=>{const im=imgs();if(document.hidden||im.length<2)return;i=(i+1)%im.length;const nx=im[i];if(nx.dataset.src){nx.src=nx.dataset.src;delete nx.dataset.src;}const fol=im[(i+1)%im.length];if(fol&&fol.dataset.src){fol.src=fol.dataset.src;delete fol.dataset.src;}im.forEach((x,j)=>x.classList.toggle("on",j===i));$$(".hero .dots i").forEach((d,j)=>d.classList.toggle("on",j===i));},5000);}
 /* ---- tableau de bord ---- */
 RENDER.home=async function(){
   const root=$("#pg-home");
@@ -2057,7 +2057,7 @@ function hotelCard(h){
       </div>
     </div></article>`;
 }
-function hotelCompare(){const rows=[["Nuits",h=>`${h.nightsN||1}`],["Prix estimé",h=>h.priceEst?money(toTRY(h.priceEst.amount,h.priceEst.cur)):"—"],["Par nuit",h=>h.priceEst?money(toTRY(h.priceEst.amount,h.priceEst.cur)/(h.nightsN||1)):"—"],["Check-in",h=>(h.checkin||"").split(" ")[0]],["Piscine",h=>h.pools?h.pools.split(" (")[0].slice(0,38):"—"],["Spa / hammam",h=>h.spa?"Oui":"—"],["Accès pistes",h=>h.id==="karinna"?"Direct":h.id==="swissotel"?"Navette · 4 km":"—"],["Parking",h=>(h.parking||"").split(" ·")[0].slice(0,26)],["Statut",h=>STATUS[getStatus(h.id,h.status)][1]]];
+function hotelCompare(){const rows=[["Nuits",h=>`${h.nightsN||1}`],["Prix estimé",h=>h.priceEst?money(toTRY(h.priceEst.amount,h.priceEst.cur)):"—"],["Par nuit",h=>h.priceEst?money(toTRY(h.priceEst.amount,h.priceEst.cur)/(h.nightsN||1)):"—"],["Check-in",h=>(h.checkin||"").split(" ")[0]],["Piscine",h=>h.pools?h.pools.split(" (")[0].slice(0,38):"—"],["Spa / hammam",h=>h.spa?"Oui":"—"],["Accès pistes",h=>(h.amen||[]).concat(h.incl||[]).some(a=>/pied des pistes|ski-in|accès direct|propre piste/i.test(a))?"Direct":(h.amen||[]).concat(h.paid||[]).some(a=>/navette/i.test(a))?"Navette":"—"],["Parking",h=>(h.parking||"").split(" ·")[0].slice(0,26)],["Statut",h=>STATUS[getStatus(h.id,h.status)][1]]];
   const maxP=Math.max(...HOTELS.map(h=>h.priceEst?toTRY(h.priceEst.amount,h.priceEst.cur)/(h.nightsN||1):0),1);
   return `<div class="hcmp"><div class="hd"></div>${HOTELS.map(h=>`<div class="hd" style="color:${h.color}">${esc(hotelName(h))}</div>`).join("")}${rows.map(r=>`<div class="rk">${r[0]}</div>${HOTELS.map(h=>`<div class="c">${esc(r[1](h))}${r[0]==="Par nuit"&&h.priceEst?`<span class="bar"><i style="width:${Math.round(toTRY(h.priceEst.amount,h.priceEst.cur)/(h.nightsN||1)/maxP*100)}%;background:${h.color}"></i></span>`:""}</div>`).join("")}`).join("")}</div>`;}
 RENDER.hotels=function(){
