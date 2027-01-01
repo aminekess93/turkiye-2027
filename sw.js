@@ -4,7 +4,7 @@
      récupérée dès la prochaine ouverture en ligne, sans rien toucher aux données
      (elles vivent dans localStorage, jamais dans ce cache).
    - BUILD est changé à chaque publication par deploy.sh : l'ancien cache est alors supprimé. */
-const BUILD = "tr2027-b202701011517";
+const BUILD = "tr2027-b202701011522";
 const CACHE = BUILD;
 const RT = BUILD + "-rt";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-180.png", "./icon-512.png"];
