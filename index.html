@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="b202701011644">
+<meta name="build" content="b202701011646">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Türkiye 2027</title>
 <meta name="claude:search" content="Carnet de voyage interactif et privé : programme jour par jour, cartes, météo, budget, checklists, guide gastronomique, module ski et assistant pratique, hors ligne, sur iPhone. Les données du voyage sont importées localement.">
@@ -1405,7 +1405,7 @@ RENDER.sources=function(){
 };
 
 /* ===================== THÈME, DÉMARRAGE ===================== */
-function applyTheme(){const r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);const dark=S.theme==="dark"||(S.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);const b=$("#themeBtn");if(b)b.innerHTML=dark?ICONS.sun:ICONS.moon;$('meta[name="theme-color"]').setAttribute("content",dark?"#0B1524":"#0E2A47");}
+function applyTheme(){const r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);const dark=S.theme==="dark"||(S.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);const b=$("#themeBtn");if(b)b.innerHTML=dark?ICONS.sun:ICONS.moon;$('meta[name="theme-color"]').setAttribute("content",dark?"#0A1A33":"#F7F9FC");}
 /* ===================== ÉCRAN D'ACCUEIL SANS CARNET ===================== */
 function renderWelcome(){
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="v-home"));
